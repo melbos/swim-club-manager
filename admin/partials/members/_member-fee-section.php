@@ -1,3 +1,4 @@
+    <?php defined( 'ABSPATH' ) || exit; ?>
     <?php /* ════════════════════════════════════════════════ MEMBERSHIP FEES ══ */ ?>
 
     <h2 style="margin-top:0;"><?php esc_html_e( 'Membership Fee Payments', 'sc-plugin' ); ?></h2>

@@ -1,3 +1,4 @@
+    <?php defined( 'ABSPATH' ) || exit; ?>
     <?php /* ════════════════════════════════════════════════ COMPETITION ENTRIES ══ */ ?>
 
     <h2 style="margin-top:0;"><?php esc_html_e( 'Competition Entries', 'sc-plugin' ); ?></h2>

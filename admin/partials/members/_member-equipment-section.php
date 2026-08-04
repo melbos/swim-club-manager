@@ -1,3 +1,4 @@
+    <?php defined( 'ABSPATH' ) || exit; ?>
     <?php /* ════════════════════════════════════════════════ EQUIPMENT ORDERS ══ */ ?>
 
     <h2 style="margin-top:0;"><?php esc_html_e( 'Club Equipment Orders', 'sc-plugin' ); ?></h2>

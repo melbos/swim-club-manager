@@ -1,4 +1,6 @@
     <?php
+        defined( 'ABSPATH' ) || exit;
+
         $is_edit             = ( 'edit' === $action && $member instanceof \WP_Post );
         $can_manage_members  = current_user_can( 'manage_sc_members' );
         $val           = fn( string $key ): string => esc_attr( $meta[ $key ] ?? '' );

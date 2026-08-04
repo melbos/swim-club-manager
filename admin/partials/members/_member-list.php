@@ -1,6 +1,8 @@
     <?php /* ════════════════════════════════════════════════════ LIST ══ */ ?>
 
     <?php
+        defined( 'ABSPATH' ) || exit;
+
         $search        = isset( $_GET['s'] )             ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
         $filter_group  = isset( $_GET['filter_group'] )  ? absint( $_GET['filter_group'] )                 : 0;
         $filter_status = isset( $_GET['filter_status'] ) ? sanitize_key( $_GET['filter_status'] )          : '';

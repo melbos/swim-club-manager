@@ -57,23 +57,32 @@ class EquipmentOrders {
     public static function get_all( string $status_filter = '' ): array {
         global $wpdb;
 
-        $sql = "SELECT o.id, o.member_id, m.post_title AS member_name,
-                       o.equipment_id, e.post_title AS equipment_title,
-                       o.quantity, o.purchase_date, o.price, o.notes, o.status, o.created_at
-                FROM %i o
-                LEFT JOIN {$wpdb->posts} m ON m.ID = o.member_id
-                LEFT JOIN {$wpdb->posts} e ON e.ID = o.equipment_id";
+        $status_filter = ( $status_filter && in_array( $status_filter, self::STATUSES, true ) ) ? $status_filter : '';
 
-        $params = [ self::table() ];
-
-        if ( $status_filter && in_array( $status_filter, self::STATUSES, true ) ) {
-            $sql     .= ' WHERE o.status = %s';
-            $params[] = $status_filter;
+        if ( $status_filter ) {
+            $rows = $wpdb->get_results( $wpdb->prepare(
+                "SELECT o.id, o.member_id, m.post_title AS member_name,
+                        o.equipment_id, e.post_title AS equipment_title,
+                        o.quantity, o.purchase_date, o.price, o.notes, o.status, o.created_at
+                 FROM %i o
+                 LEFT JOIN {$wpdb->posts} m ON m.ID = o.member_id
+                 LEFT JOIN {$wpdb->posts} e ON e.ID = o.equipment_id
+                 WHERE o.status = %s
+                 ORDER BY o.created_at DESC, o.id DESC",
+                self::table(), $status_filter
+            ), ARRAY_A );
+        } else {
+            $rows = $wpdb->get_results( $wpdb->prepare(
+                "SELECT o.id, o.member_id, m.post_title AS member_name,
+                        o.equipment_id, e.post_title AS equipment_title,
+                        o.quantity, o.purchase_date, o.price, o.notes, o.status, o.created_at
+                 FROM %i o
+                 LEFT JOIN {$wpdb->posts} m ON m.ID = o.member_id
+                 LEFT JOIN {$wpdb->posts} e ON e.ID = o.equipment_id
+                 ORDER BY o.created_at DESC, o.id DESC",
+                self::table()
+            ), ARRAY_A );
         }
-
-        $sql .= ' ORDER BY o.created_at DESC, o.id DESC';
-
-        $rows = $wpdb->get_results( $wpdb->prepare( $sql, ...$params ), ARRAY_A );
 
         return array_map( static function ( $row ) {
             $row['id']           = (int) $row['id'];
