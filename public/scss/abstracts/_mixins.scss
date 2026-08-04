@@ -1,0 +1,59 @@
+@use 'variables' as *;
+
+// Base table look + "stack rows as cards" behaviour below $breakpoint-mobile,
+// driven by a `data-colname` attribute on each <td> (used as the ::before
+// label once the table collapses to blocks). sc-public-member-list.php and
+// sc-public-competition-calendar.php had this exact rule set duplicated
+// verbatim before this refactor — only the table class differed.
+@mixin data-table($table-class) {
+  #{$table-class} {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+
+    th,
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid $color-border;
+      text-align: left;
+    }
+
+    thead th {
+      font-weight: 600;
+      background: $color-border-lighter;
+    }
+  }
+
+  @media screen and (max-width: $breakpoint-mobile) {
+    #{$table-class} {
+      thead {
+        display: none;
+      }
+
+      &,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      tr {
+        margin-bottom: 12px;
+        border: 1px solid $color-border;
+        border-radius: $radius-lg;
+        padding: 8px 10px;
+      }
+
+      td {
+        border: none;
+        padding: 3px 0;
+
+        &::before {
+          content: attr(data-colname) ": ";
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}

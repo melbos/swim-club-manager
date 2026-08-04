@@ -1,0 +1,34 @@
+/* Swim Club Manager — Admin styles: Members page (list + edit form). */
+
+/* ── Members table ─────────────────────────────────────────────────────────── */
+
+.sc-members-table .column-primary {
+    width: 22%;
+}
+
+/* ── Member form ────────────────────────────────────────────────────────────── */
+
+.sc-member-form .form-table th {
+    width: 200px;
+}
+
+/* ── Competition entry: result time input ─────────────────────────────────────── */
+
+.sc-result-time {
+    width: 90px;
+}
+
+/* ── Competition entry: relay leg / stroke selects ─────────────────────────────── */
+
+.sc-relay-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.sc-relay-leg,
+.sc-relay-stroke {
+    width: 100%;
+    font-size: 12px;
+}

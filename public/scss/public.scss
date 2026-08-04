@@ -1,0 +1,9 @@
+// Compiled to public/css/public.css — see package.json for the build/watch scripts.
+// One component per [shortcode]; see public/partials/sc-public-*.php for the
+// PHP that renders each one's markup.
+@use 'components/equipment-catalog';
+@use 'components/groups-schedule';
+@use 'components/member-list';
+@use 'components/member-results';
+@use 'components/competition-calendar';
+@use 'components/attendance-stats';

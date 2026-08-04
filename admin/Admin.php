@@ -1,0 +1,209 @@
+<?php
+/**
+ * Admin-area functionality.
+ *
+ * @package SwimClub\Admin
+ */
+
+namespace SwimClub\Admin;
+
+defined( 'ABSPATH' ) || exit;
+
+class Admin {
+
+    private const MENU_SLUG = 'sc-dashboard';
+
+    // ── Enqueue ───────────────────────────────────────────────────────────────
+
+    public function enqueue_styles( string $hook ): void {
+        if ( ! $this->is_plugin_page( $hook ) ) {
+            return;
+        }
+        wp_enqueue_style(
+            'sc-admin',
+            SC_PLUGIN_URL . 'admin/css/sc-admin.css',
+            [],
+            SC_VERSION
+        );
+        foreach ( [ 'members', 'dashboard', 'attendance' ] as $component ) {
+            wp_enqueue_style(
+                "sc-admin-{$component}",
+                SC_PLUGIN_URL . "admin/css/sc-admin-{$component}.css",
+                [ 'sc-admin' ],
+                SC_VERSION
+            );
+        }
+    }
+
+    public function enqueue_scripts( string $hook ): void {
+        if ( ! $this->is_plugin_page( $hook ) ) {
+            return;
+        }
+        wp_enqueue_script(
+            'sc-admin',
+            SC_PLUGIN_URL . 'admin/js/sc-admin.js',
+            [ 'jquery', 'wp-i18n' ],
+            SC_VERSION,
+            true
+        );
+        wp_set_script_translations( 'sc-admin', 'sc-plugin' );
+        wp_localize_script( 'sc-admin', 'scData', [
+            'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+            'restUrl'  => rest_url( 'sc/v1/' ),
+            'nonce'    => wp_create_nonce( 'sc_admin_nonce' ),
+            'season'   => get_option( 'sc_active_season', '2025-26' ),
+            'i18n'     => [
+                'confirmDelete' => __( 'Are you sure you want to delete this?', 'sc-plugin' ),
+                'saved'         => __( 'Changes saved.',                        'sc-plugin' ),
+                'error'         => __( 'An error occurred. Please try again.',  'sc-plugin' ),
+            ],
+        ] );
+    }
+
+    // ── Menus ─────────────────────────────────────────────────────────────────
+
+    public function register_menus(): void {
+        // Swimmer SVG icon (MDI "swim" path, white fill for WP dark sidebar).
+        $icon = 'data:image/svg+xml;base64,' . base64_encode(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -64 640 640">'
+            . '<path fill="#ffffff" d="'
+            . 'M189.61 310.58c3.54 3.26 15.27 9.42 34.39 9.42s30.86-6.16 34.39-9.42c16.02-14.77 34.5-22.58 53.46-22.58h16.3c18.96 0 37.45 7.81 53.46 22.58 3.54 3.26 15.27 9.42 34.39 9.42s30.86-6.16 34.39-9.42c14.86-13.71 31.88-21.12 49.39-22.16l-112.84-80.6 18-12.86c3.64-2.58 8.28-3.52 12.62-2.61l100.35 21.53c25.91 5.53 51.44-10.97 57-36.88 5.55-25.92-10.95-51.44-36.88-57L437.68 98.47c-30.73-6.58-63.02.12-88.56 18.38l-80.02 57.17c-10.38 7.39-19.36 16.44-26.72 26.94L173.75 299c5.47 3.23 10.82 6.93 15.86 11.58z'
+            . 'M624 352h-16c-26.04 0-45.8-8.42-56.09-17.9-8.9-8.21-19.66-14.1-31.77-14.1h-16.3c-12.11 0-22.87 5.89-31.77 14.1C461.8 343.58 442.04 352 416 352s-45.8-8.42-56.09-17.9c-8.9-8.21-19.66-14.1-31.77-14.1h-16.3c-12.11 0-22.87 5.89-31.77 14.1C269.8 343.58 250.04 352 224 352s-45.8-8.42-56.09-17.9c-8.9-8.21-19.66-14.1-31.77-14.1h-16.3c-12.11 0-22.87 5.89-31.77 14.1C77.8 343.58 58.04 352 32 352H16c-8.84 0-16 7.16-16 16v32c0 8.84 7.16 16 16 16h16c38.62 0 72.72-12.19 96-31.84 23.28 19.66 57.38 31.84 96 31.84s72.72-12.19 96-31.84c23.28 19.66 57.38 31.84 96 31.84s72.72-12.19 96-31.84c23.28 19.66 57.38 31.84 96 31.84h16c8.84 0 16-7.16 16-16v-32c0-8.84-7.16-16-16-16z'
+            . 'M112 256c44.18 0 80-35.82 80-80s-35.82-80-80-80-80 35.82-80 80 35.82 80 80 80z'
+            . '"/></svg>'
+        );
+
+        // View-only (Parent) users can't reach the Dashboard (club-wide stats), so
+        // point the top-level menu straight at Members for them instead — clicking
+        // the top-level "Swim Club" link opens whatever page carries its slug.
+        $can_manage = current_user_can( 'manage_sc_members' );
+        $top_slug   = $can_manage ? self::MENU_SLUG : 'sc-members';
+
+        add_menu_page(
+            __( 'Swim Club', 'sc-plugin' ),
+            __( 'Swim Club', 'sc-plugin' ),
+            'view_sc_members',
+            $top_slug,
+            [ $this, $can_manage ? 'render_dashboard' : 'render_members' ],
+            $icon,
+            30
+        );
+
+        $submenus = [
+            [ self::MENU_SLUG,   __( 'Swim Club',           'sc-plugin' ), 'manage_sc_members',      'render_dashboard' ],
+            [ 'sc-members',      __( 'Members',             'sc-plugin' ), 'view_sc_members',        'render_members' ],
+            [ 'sc-attendance',   __( 'Attendance',          'sc-plugin' ), 'manage_sc_attendance',   'render_attendance' ],
+            [ 'sc-groups',       __( 'Groups & Schedules',  'sc-plugin' ), 'manage_sc_groups',       'render_groups' ],
+            [ 'sc-competitions', __( 'Competitions',        'sc-plugin' ), 'manage_sc_competitions', 'render_competitions' ],
+            [ 'sc-equipment',    __( 'Club Equipment',      'sc-plugin' ), 'manage_sc_equipment',    'render_equipment' ],
+            [ 'sc-orders',       __( 'Orders',              'sc-plugin' ), 'manage_sc_equipment',    'render_orders' ],
+            [ 'sc-settings',     __( 'Settings',            'sc-plugin' ), 'manage_options',         'render_settings' ],
+        ];
+
+        foreach ( $submenus as [ $slug, $label, $cap, $cb ] ) {
+            add_submenu_page(
+                $top_slug,
+                $label,
+                $label,
+                $cap,
+                $slug,
+                [ $this, $cb ]
+            );
+        }
+    }
+
+    // ── Page renderers ────────────────────────────────────────────────────────
+
+    public function render_dashboard():    void { $this->render_partial( 'dashboard/sc-admin-dashboard' ); }
+    public function render_members():      void { $this->render_partial( 'members/sc-admin-members-list' ); }
+    public function render_attendance():   void { $this->render_partial( 'attendance/sc-admin-attendance-log' ); }
+    public function render_groups():       void { $this->render_partial( 'groups/sc-admin-groups-schedule' ); }
+    public function render_competitions(): void { $this->render_partial( 'competitions/sc-admin-competitions-calendar' ); }
+    public function render_equipment():    void { $this->render_partial( 'equipment/sc-admin-equipment' ); }
+    public function render_orders():       void { $this->render_partial( 'orders/sc-admin-orders' ); }
+    public function render_settings():     void { $this->render_partial( 'settings/sc-admin-settings' ); }
+
+    // ── Meta boxes ────────────────────────────────────────────────────────────
+
+    public function register_meta_boxes(): void {
+        $boxes = [
+            [
+                'sc_member_details',
+                __( 'Member Details',      'sc-plugin' ),
+                'Meta_Boxes\\Member',
+                'sc_member',
+            ],
+            [
+                'sc_group_details',
+                __( 'Group Details',       'sc-plugin' ),
+                'Meta_Boxes\\Group',
+                'sc_group',
+            ],
+            [
+                'sc_competition_details',
+                __( 'Competition Details', 'sc-plugin' ),
+                'Meta_Boxes\\Competition',
+                'sc_competition',
+            ],
+            [
+                'sc_equipment_details',
+                __( 'Club Equipment Details', 'sc-plugin' ),
+                'Meta_Boxes\\Equipment',
+                'sc_equipment',
+            ],
+        ];
+
+        foreach ( $boxes as [ $id, $title, $class, $screen ] ) {
+            $fqcn = "SwimClub\\Admin\\{$class}";
+            add_meta_box( $id, $title, [ new $fqcn(), 'render' ], $screen, 'normal', 'high' );
+        }
+    }
+
+    public function save_meta_boxes( int $post_id, \WP_Post $post ): void {
+        if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )   return;
+        if ( wp_is_post_revision( $post_id ) )                  return;
+        if ( ! isset( $_POST['sc_meta_nonce'] ) )               return;
+        if ( ! wp_verify_nonce(
+            sanitize_key( $_POST['sc_meta_nonce'] ),
+            'sc_save_meta_' . $post_id
+        ) ) return;
+
+        $map = [
+            'sc_member'      => 'SwimClub\\Admin\\Meta_Boxes\\Member',
+            'sc_group'       => 'SwimClub\\Admin\\Meta_Boxes\\Group',
+            'sc_competition' => 'SwimClub\\Admin\\Meta_Boxes\\Competition',
+            'sc_equipment'   => 'SwimClub\\Admin\\Meta_Boxes\\Equipment',
+        ];
+
+        if ( isset( $map[ $post->post_type ] ) ) {
+            ( new $map[ $post->post_type ]() )->save( $post_id );
+        }
+    }
+
+    // ── Plugin action links ───────────────────────────────────────────────────
+
+    public function add_action_links( array $links ): array {
+        return array_merge(
+            [
+                '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG ) ) . '">'
+                . esc_html__( 'Dashboard', 'sc-plugin' ) . '</a>',
+                '<a href="' . esc_url( admin_url( 'admin.php?page=sc-settings' ) ) . '">'
+                . esc_html__( 'Settings', 'sc-plugin' ) . '</a>',
+            ],
+            $links
+        );
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+
+    private function render_partial( string $template ): void {
+        $file = SC_PLUGIN_DIR . "admin/partials/{$template}.php";
+        if ( file_exists( $file ) ) {
+            include $file;
+        }
+    }
+
+    private function is_plugin_page( string $hook ): bool {
+        return str_contains( $hook, 'sc-' ) || str_contains( $hook, 'sc_' );
+    }
+}

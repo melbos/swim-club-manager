@@ -1,0 +1,69 @@
+// Design tokens shared across the public shortcode components.
+//
+// Every value here is lifted as-is from the CSS that used to live inline in
+// each public/partials/sc-public-*.php file — this is a rename, not a
+// redesign. Where two components used visually-close-but-different shades
+// for a similar purpose (e.g. two different "success" greens), both are kept
+// as distinct tokens rather than merged, to avoid changing any output.
+
+// ── Neutral / text ────────────────────────────────────────────────────────
+
+$color-border: #dcdcde;
+$color-border-light: #f0f0f1;
+$color-border-lighter: #f6f7f7; // table thead background
+
+$color-text: #1d2327;
+$color-text-muted: #50575e;
+$color-text-muted-alt: #787c82; // .sc-gs-muted
+$color-text-muted-light: #8c8f94; // season label, dotted underline, dash
+$color-text-faint: #c3c4c7;
+
+// ── Brand blue ────────────────────────────────────────────────────────────
+
+$color-brand: #135e96;
+$color-brand-tint-bg: #dce9f7;
+$color-brand-tint-bg-soft: #eaf2fb; // .sc-mr-row--best background
+
+// ── Semantic: success (green) ─────────────────────────────────────────────
+
+$color-success-bg: #d4edda;
+$color-success-text: #155724;
+$color-success-solid: #28a745; // attendance bar fill, high rate
+
+// A second, slightly different green used only by the competition badges
+// (national type / club-funded obligation) — kept distinct on purpose.
+$color-success-alt-bg: #d8f3dc;
+$color-success-alt-text: #1a6b3c;
+
+// ── Semantic: warning (yellow) ─────────────────────────────────────────────
+
+$color-warning-bg: #fff3cd;
+$color-warning-text: #856404;
+$color-warning-solid: #ffc107; // attendance bar fill, mid rate
+
+// ── Semantic: danger (red) ──────────────────────────────────────────────────
+
+$color-danger-bg: #f5c6cb;
+$color-danger-text: #721c24;
+$color-danger-solid: #dc3545; // attendance bar fill, low rate
+
+// ── Semantic: info / purple / amber (single-use accents) ───────────────────
+
+$color-purple-bg: #f3eeff;
+$color-purple-text: #6d3fc0; // groups-schedule AM/PM session tag
+
+$color-amber-bg: #fef3c7;
+$color-amber-text: #92400e; // competition-calendar "international" badge
+
+// ── Structure ────────────────────────────────────────────────────────────
+
+$radius-sm: 3px;
+$radius-md: 4px;
+$radius-lg: 6px;
+$radius-xl: 8px;
+
+$breakpoint-mobile: 600px;
+
+// Minimum theme content-column width these two components ask for (via :has())
+// so their tables have room and don't wrap/overlap.
+$content-min-width: 800px;

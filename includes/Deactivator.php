@@ -1,0 +1,18 @@
+<?php
+/**
+ * Runs on plugin deactivation.
+ *
+ * @package SwimClub
+ */
+
+namespace SwimClub;
+
+defined( 'ABSPATH' ) || exit;
+
+class Deactivator {
+
+    public static function deactivate(): void {
+        wp_clear_scheduled_hook( 'sc_close_overdue_orders' );
+        flush_rewrite_rules();
+    }
+}

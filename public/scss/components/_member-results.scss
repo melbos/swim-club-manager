@@ -1,0 +1,87 @@
+// [sc_member_results] — public/partials/sc-public-member-results.php
+@use '../abstracts/variables' as *;
+
+.sc-member-results {
+  font-size: 13px;
+  color: $color-text;
+
+  .sc-mr-empty {
+    color: $color-text-muted;
+    font-style: italic;
+  }
+
+  .sc-mr-pool-title {
+    margin: 24px 0 8px;
+    font-size: 16px;
+
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
+  .sc-mr-table-wrap {
+    overflow-x: auto;
+  }
+
+  .sc-mr-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 640px;
+
+    th,
+    td {
+      border: 1px solid $color-border;
+      padding: 6px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    thead th {
+      background: $color-border-lighter;
+      font-weight: 600;
+    }
+
+    &--relays {
+      th,
+      td {
+        text-align: left;
+        white-space: normal;
+      }
+    }
+  }
+
+  .sc-mr-corner {
+    background: #fff;
+    border: none;
+  }
+
+  .sc-mr-row-label {
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .sc-mr-age {
+    font-weight: 400;
+    color: $color-text-muted;
+    margin-left: 2px;
+  }
+
+  .sc-mr-row--best {
+    background: $color-brand-tint-bg-soft;
+
+    .sc-mr-row-label {
+      color: $color-brand;
+    }
+  }
+
+  .sc-mr-time {
+    font-weight: 600;
+    cursor: help;
+    border-bottom: 1px dotted $color-text-muted-light;
+  }
+
+  .sc-mr-dash {
+    color: $color-text-faint;
+  }
+}

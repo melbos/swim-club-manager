@@ -1,0 +1,13 @@
+{
+  "name": "sc-plugin",
+  "private": true,
+  "version": "1.2.0",
+  "description": "Sass build for the Swim Club Manager plugin's public-facing shortcode styles.",
+  "scripts": {
+    "build:css": "sass public/scss/public.scss:public/css/public.css --style=compressed --no-source-map",
+    "watch:css": "sass --watch public/scss/public.scss:public/css/public.css --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.77.6"
+  }
+}

@@ -1,0 +1,161 @@
+// [sc_equipment_catalog] — public/partials/sc-public-equipment-catalog.php
+@use '../abstracts/variables' as *;
+
+.entry-content:has(.sc-equipment-catalog),
+.post-content:has(.sc-equipment-catalog),
+.page-content:has(.sc-equipment-catalog) {
+  max-width: none;
+  width: 100%;
+  min-width: min($content-min-width, 100%);
+}
+
+.sc-equipment-catalog {
+  .sc-eq-notice {
+    padding: 10px 14px;
+    border-radius: $radius-md;
+    margin-bottom: 16px;
+    font-size: 14px;
+
+    &--success {
+      background: $color-success-bg;
+      color: $color-success-text;
+    }
+
+    &--error {
+      background: $color-danger-bg;
+      color: $color-danger-text;
+    }
+  }
+}
+
+.sc-eq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.sc-eq-card {
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+
+  &__photo {
+    aspect-ratio: 4 / 3;
+    background: $color-border-light;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__placeholder {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: $color-text-faint;
+  }
+
+  &__body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__price {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-brand;
+  }
+}
+
+.sc-eq-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: $radius-sm;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  background: $color-border-light;
+  color: $color-text-muted;
+
+  &--condition-good {
+    background: $color-success-bg;
+    color: $color-success-text;
+  }
+
+  &--condition-fair {
+    background: $color-warning-bg;
+    color: $color-warning-text;
+  }
+
+  &--condition-poor {
+    background: $color-danger-bg;
+    color: $color-danger-text;
+  }
+
+  &--out {
+    background: $color-danger-bg;
+    color: $color-danger-text;
+  }
+
+  &--size {
+    background: $color-brand-tint-bg;
+    color: $color-brand;
+  }
+}
+
+.sc-eq-order-form {
+  margin-top: 10px;
+  border-top: 1px solid $color-border-light;
+  padding-top: 10px;
+
+  p {
+    margin: 0 0 8px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+// Honeypot — left blank by humans, hidden from screen readers and sighted users alike.
+.sc-eq-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

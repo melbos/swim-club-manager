@@ -1,0 +1,20 @@
+{
+    "name": "wcc-unipu/sc-plugin",
+    "description": "Member management, training attendance, groups & schedules, competition calendar, and club equipment catalog for swimming clubs.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "SwimClub\\Admin\\": "admin/",
+            "SwimClub\\Public\\": "public/",
+            "SwimClub\\": "includes/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

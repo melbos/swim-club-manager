@@ -1,0 +1,127 @@
+<?php
+/**
+ * Member CRUD (admin_post_sc_save_member / admin_post_sc_delete_member).
+ *
+ * @package SwimClub\Admin\Controllers
+ */
+
+namespace SwimClub\Admin\Controllers;
+
+defined( 'ABSPATH' ) || exit;
+
+class MemberController extends Controller {
+
+    public function save(): void {
+        $this->verify_nonce_or_die( 'sc_member_nonce', 'sc_save_member' );
+
+        $can_manage = current_user_can( 'manage_sc_members' );
+
+        if ( ! $can_manage && ! current_user_can( 'view_sc_members' ) ) {
+            wp_die( esc_html__( 'Insufficient permissions.', 'sc-plugin' ) );
+        }
+
+        $member_id = absint( $_POST['member_id'] ?? 0 );
+
+        // View-only (Parent) accounts may only update their own linked child's
+        // personal info — never create a member or touch someone else's record.
+        if ( ! $can_manage ) {
+            $linked_ids = \SwimClub\PostTypes\Member::linked_member_ids( get_current_user_id() );
+            if ( ! $member_id || ! in_array( $member_id, $linked_ids, true ) ) {
+                wp_die( esc_html__( 'Insufficient permissions.', 'sc-plugin' ) );
+            }
+        }
+
+        $first_name = sanitize_text_field( wp_unslash( $_POST['_sc_first_name'] ?? '' ) );
+        $last_name  = sanitize_text_field( wp_unslash( $_POST['_sc_last_name']  ?? '' ) );
+        $name       = trim( $first_name . ' ' . $last_name );
+
+        if ( ! $name ) {
+            wp_die( esc_html__( 'First name and last name are required.', 'sc-plugin' ) );
+        }
+
+        $oib = \SwimClub\PostTypes\Member::sanitize_oib( wp_unslash( $_POST['_sc_oib'] ?? '' ) );
+
+        if ( ! \SwimClub\PostTypes\Member::is_valid_oib( $oib ) ) {
+            wp_die( esc_html__( 'A valid 11-digit OIB is required.', 'sc-plugin' ) );
+        }
+
+        $oib_owner = get_posts( [
+            'post_type'      => 'sc_member',
+            'post_status'    => 'publish',
+            'posts_per_page' => 1,
+            'exclude'        => $member_id ? [ $member_id ] : [],
+            'meta_key'       => '_sc_oib',
+            'meta_value'     => $oib,
+            'fields'         => 'ids',
+        ] );
+
+        if ( $oib_owner ) {
+            wp_die( esc_html__( 'This OIB is already assigned to another member.', 'sc-plugin' ) );
+        }
+
+        $member_id = $this->upsert_post( $member_id, [
+            'post_type'   => 'sc_member',
+            'post_title'  => $name,
+            'post_status' => 'publish',
+        ], __( 'Failed to save member.', 'sc-plugin' ) );
+
+        // Handle photo upload (personal info — allowed for view-only accounts too).
+        if ( ! empty( $_FILES['sc_photo']['name'] ) ) {
+            require_once ABSPATH . 'wp-admin/includes/image.php';
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            require_once ABSPATH . 'wp-admin/includes/media.php';
+            $photo_id = media_handle_upload( 'sc_photo', $member_id );
+            if ( ! is_wp_error( $photo_id ) ) {
+                update_post_meta( $member_id, '_sc_photo_id', $photo_id );
+            }
+        }
+
+        // Handle pristupnica PDF upload — Club Details, staff-only.
+        if ( $can_manage && ! empty( $_FILES['sc_pristupnica']['name'] ) ) {
+            require_once ABSPATH . 'wp-admin/includes/image.php';
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            require_once ABSPATH . 'wp-admin/includes/media.php';
+            $pdf_id = media_handle_upload( 'sc_pristupnica', $member_id );
+            if ( ! is_wp_error( $pdf_id ) ) {
+                update_post_meta( $member_id, '_sc_pristupnica_id', $pdf_id );
+            }
+        }
+
+        // Save scalar meta fields (file fields are handled above).
+        $this->save_meta_fields(
+            $member_id,
+            \SwimClub\PostTypes\Member::META_FIELDS,
+            function ( $key ) use ( $can_manage ) {
+                // View-only accounts may only touch personal-info fields — skip
+                // Club Details fields entirely so they're never cleared/overwritten.
+                if ( ! $can_manage && ! in_array( $key, \SwimClub\PostTypes\Member::PERSONAL_FIELDS, true ) ) {
+                    return true;
+                }
+                return in_array( $key, [ '_sc_photo_id', '_sc_pristupnica_id' ], true );
+            },
+            [
+                // Checkbox — absent from POST when unchecked.
+                '_sc_is_contestant' => isset( $_POST['_sc_is_contestant'] ) ? 1 : 0,
+            ]
+        );
+
+        // If a matching Parent account already exists, link it automatically —
+        // covers the case where the member's email was entered before the
+        // Parent user account was created.
+        \SwimClub\PostTypes\Member::auto_link_member_by_email(
+            $member_id,
+            get_post_meta( $member_id, '_sc_email', true )
+        );
+
+        wp_safe_redirect( admin_url( 'admin.php?page=sc-members&saved=1' ) );
+        exit;
+    }
+
+    public function delete(): void {
+        $this->delete_post_and_redirect(
+            'sc_delete_member_',
+            'manage_sc_members',
+            admin_url( 'admin.php?page=sc-members&deleted=1' )
+        );
+    }
+}

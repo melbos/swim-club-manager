@@ -1,0 +1,47 @@
+// [sc_attendance_stats] — public/partials/sc-public-attendance-stats.php
+//
+// The progress-bar fill color (success/warning/danger threshold on the rate)
+// is computed in PHP per-request and applied via inline style="", not here.
+@use '../abstracts/variables' as *;
+
+.sc-attendance-stats {
+  max-width: 320px;
+
+  .sc-as-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    color: $color-text-muted;
+    margin-bottom: 4px;
+  }
+
+  .sc-as-label {
+    font-weight: 600;
+  }
+
+  .sc-as-season {
+    font-size: 12px;
+    color: $color-text-muted-light;
+  }
+
+  .sc-as-bar {
+    background: $color-border-light;
+    border-radius: $radius-lg;
+    height: 10px;
+    overflow: hidden;
+
+    &__fill {
+      height: 100%;
+      border-radius: $radius-lg;
+      transition: width .3s ease;
+    }
+  }
+
+  .sc-as-value {
+    margin: 6px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-text;
+  }
+}

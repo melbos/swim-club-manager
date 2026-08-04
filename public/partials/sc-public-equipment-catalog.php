@@ -1,0 +1,157 @@
+<?php
+/**
+ * Public equipment catalog — [sc_equipment_catalog] shortcode output.
+ *
+ * Expects $items (array<WP_Post>) in scope from Shortcodes::equipment_catalog().
+ *
+ * @package SwimClub\Public
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$condition_labels = [
+    'good' => __( 'Good', 'sc-plugin' ),
+    'fair' => __( 'Fair', 'sc-plugin' ),
+    'poor' => __( 'Poor', 'sc-plugin' ),
+];
+
+$order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) : '';
+?>
+<div class="sc-equipment-catalog">
+
+    <?php if ( 'sent' === $order_result ) : ?>
+        <p class="sc-eq-notice sc-eq-notice--success">
+            <?php esc_html_e( 'Thanks! Your order request has been sent — we\'ll be in touch by email.', 'sc-plugin' ); ?>
+        </p>
+    <?php elseif ( 'error' === $order_result ) : ?>
+        <p class="sc-eq-notice sc-eq-notice--error">
+            <?php esc_html_e( 'Something went wrong sending your request. Please check the form and try again.', 'sc-plugin' ); ?>
+        </p>
+    <?php endif; ?>
+
+    <div class="sc-eq-grid">
+        <?php foreach ( $items as $item ) :
+            $category  = get_post_meta( $item->ID, '_sc_category',  true );
+            $price     = get_post_meta( $item->ID, '_sc_price',     true );
+            $available = get_post_meta( $item->ID, '_sc_available', true );
+            $condition = get_post_meta( $item->ID, '_sc_condition', true ) ?: 'good';
+            $photo_id  = (int) get_post_meta( $item->ID, '_sc_photo_id', true );
+            $photo_url = $photo_id ? wp_get_attachment_image_url( $photo_id, 'medium' ) : '';
+            $size_type  = get_post_meta( $item->ID, '_sc_size_type',  true );
+            $size_stock = get_post_meta( $item->ID, '_sc_size_stock', true );
+            $size_stock = is_array( $size_stock ) ? $size_stock : [];
+            $size_display = \SwimClub\PostTypes\Equipment::size_type_label( $size_type );
+            $in_stock  = '' === $available || (int) $available > 0;
+            $form_id   = 'sc-eq-order-' . $item->ID;
+        ?>
+        <div class="sc-eq-card">
+            <div class="sc-eq-card__photo">
+                <?php if ( $photo_url ) : ?>
+                    <img src="<?php echo esc_url( $photo_url ); ?>" alt="<?php echo esc_attr( $item->post_title ); ?>">
+                <?php else : ?>
+                    <span class="sc-eq-card__placeholder dashicons dashicons-admin-tools"></span>
+                <?php endif; ?>
+            </div>
+
+            <div class="sc-eq-card__body">
+                <h3 class="sc-eq-card__title"><?php echo esc_html( $item->post_title ); ?></h3>
+
+                <div class="sc-eq-card__meta">
+                    <?php if ( $category ) : ?>
+                        <span class="sc-eq-badge sc-eq-badge--category"><?php echo esc_html( $category ); ?></span>
+                    <?php endif; ?>
+                    <?php if ( $size_display ) : ?>
+                        <span class="sc-eq-badge sc-eq-badge--size"><?php echo esc_html( $size_display ); ?></span>
+                    <?php endif; ?>
+                    <span class="sc-eq-badge sc-eq-badge--condition-<?php echo esc_attr( $condition ); ?>">
+                        <?php echo esc_html( $condition_labels[ $condition ] ?? ucfirst( $condition ) ); ?>
+                    </span>
+                    <?php if ( ! $in_stock ) : ?>
+                        <span class="sc-eq-badge sc-eq-badge--out"><?php esc_html_e( 'Out of stock', 'sc-plugin' ); ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <?php if ( $price !== '' ) : ?>
+                    <p class="sc-eq-card__price"><?php echo esc_html( number_format_i18n( (float) $price, 2 ) ); ?> &euro;</p>
+                <?php endif; ?>
+
+                <button type="button" class="sc-eq-card__order-btn button" data-sc-toggle="<?php echo esc_attr( $form_id ); ?>"
+                        <?php disabled( $in_stock, false ); ?>>
+                    <?php esc_html_e( 'Order via email', 'sc-plugin' ); ?>
+                </button>
+
+                <form id="<?php echo esc_attr( $form_id ); ?>" class="sc-eq-order-form" method="post"
+                      action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" hidden>
+                    <?php wp_nonce_field( 'sc_order_equipment', 'sc_order_nonce' ); ?>
+                    <input type="hidden" name="action"       value="sc_order_equipment">
+                    <input type="hidden" name="equipment_id" value="<?php echo esc_attr( $item->ID ); ?>">
+
+                    <!-- Honeypot — left blank by humans, hidden from screen readers and sighted users alike. -->
+                    <p class="sc-eq-hp" aria-hidden="true">
+                        <label>Website
+                            <input type="text" name="sc_website" tabindex="-1" autocomplete="off">
+                        </label>
+                    </p>
+
+                    <p>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-name"><?php esc_html_e( 'Your name', 'sc-plugin' ); ?> *</label>
+                        <input type="text" id="<?php echo esc_attr( $form_id ); ?>-name" name="sc_name" required>
+                    </p>
+                    <p>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-email"><?php esc_html_e( 'Email', 'sc-plugin' ); ?> *</label>
+                        <input type="email" id="<?php echo esc_attr( $form_id ); ?>-email" name="sc_email" required>
+                    </p>
+                    <p>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-phone"><?php esc_html_e( 'Phone (optional)', 'sc-plugin' ); ?></label>
+                        <input type="tel" id="<?php echo esc_attr( $form_id ); ?>-phone" name="sc_phone">
+                    </p>
+                    <?php if ( $size_type && $size_stock ) : ?>
+                    <p>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-size"><?php esc_html_e( 'Size', 'sc-plugin' ); ?> *</label>
+                        <select id="<?php echo esc_attr( $form_id ); ?>-size" name="sc_size" required>
+                            <option value=""><?php esc_html_e( '— Select —', 'sc-plugin' ); ?></option>
+                            <?php foreach ( $size_stock as $slug => $row ) :
+                                $avail      = (int) ( $row['avail'] ?? 0 );
+                                $size_label = \SwimClub\PostTypes\Equipment::size_label( $size_type, $slug );
+                                $option_label = $avail > 0
+                                    /* translators: 1: size label, 2: number available in this size */
+                                    ? sprintf( __( '%1$s (%2$d available)', 'sc-plugin' ), $size_label, $avail )
+                                    /* translators: %s: size label */
+                                    : sprintf( __( '%s — out of stock', 'sc-plugin' ), $size_label );
+                            ?>
+                                <option value="<?php echo esc_attr( $slug ); ?>" <?php disabled( $avail, 0 ); ?>>
+                                    <?php echo esc_html( $option_label ); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </p>
+                    <?php endif; ?>
+                    <p>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-qty"><?php esc_html_e( 'Quantity', 'sc-plugin' ); ?></label>
+                        <input type="number" id="<?php echo esc_attr( $form_id ); ?>-qty" name="sc_quantity" min="1" step="1" value="1">
+                    </p>
+                    <p>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-notes"><?php esc_html_e( 'Notes (optional)', 'sc-plugin' ); ?></label>
+                        <textarea id="<?php echo esc_attr( $form_id ); ?>-notes" name="sc_notes" rows="2"></textarea>
+                    </p>
+
+                    <button type="submit" class="button button-primary"><?php esc_html_e( 'Send order request', 'sc-plugin' ); ?></button>
+                </form>
+            </div>
+        </div>
+        <?php endforeach; ?>
+    </div>
+
+    <script>
+    (function () {
+        document.querySelectorAll('.sc-eq-card__order-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var form = document.getElementById(btn.getAttribute('data-sc-toggle'));
+                if (!form) { return; }
+                form.hidden = !form.hidden;
+            });
+        });
+    }());
+    </script>
+
+</div>

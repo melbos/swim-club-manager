@@ -1,0 +1,701 @@
+# Swim Club Manager
+# Copyright (C) 2026 Capmpus Connect Unipu Pula
+# This file is distributed under the same license as the Swim Club Manager plugin.
+# FIRST AUTHOR <campusconnect-unipu@events.wordpress.org>, 2026.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Swim Club Manager 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/your-org/sc-plugin/issues\n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: WP-CLI i18n\n"
+"X-Domain: sc-plugin\n"
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin menu
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/class-sc-admin.php
+msgid "Swim Club"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Members"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Attendance"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Groups & Schedules"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Competitions"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Equipment"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Settings"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Dashboard"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Meta box titles
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/class-sc-admin.php
+msgid "Member Details"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Group Details"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Competition Details"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Equipment Details"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CPT: sc_member
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "Member"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "Add Member"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "Add New Member"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "Edit Member"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "New Member"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "View Member"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "Search Members"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "No members found."
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-member.php
+msgid "No members in trash."
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CPT: sc_group
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: includes/post-types/class-sc-cpt-group.php
+msgid "Training Groups"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-group.php
+msgid "Training Group"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-group.php
+msgid "Add Training Group"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-group.php
+msgid "Add New Training Group"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-group.php
+msgid "Edit Training Group"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-group.php
+msgid "No training groups found."
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CPT: sc_competition
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: includes/post-types/class-sc-cpt-competition.php
+msgid "Competitions"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-competition.php
+msgid "Competition"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-competition.php
+msgid "Add Competition"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-competition.php
+msgid "Add New Competition"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-competition.php
+msgid "Edit Competition"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-competition.php
+msgid "No competitions found."
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CPT: sc_equipment
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: includes/post-types/class-sc-cpt-equipment.php
+msgid "Equipment"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-equipment.php
+msgid "Add Equipment Item"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-equipment.php
+msgid "Add New Equipment Item"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-equipment.php
+msgid "Edit Equipment Item"
+msgstr ""
+
+#: includes/post-types/class-sc-cpt-equipment.php
+msgid "No equipment items found."
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Taxonomy: sc_program
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: includes/taxonomies/class-sc-tax-program.php
+msgid "Programs"
+msgstr ""
+
+#: includes/taxonomies/class-sc-tax-program.php
+msgid "Program"
+msgstr ""
+
+#: includes/taxonomies/class-sc-tax-program.php
+msgid "All Programs"
+msgstr ""
+
+#: includes/taxonomies/class-sc-tax-program.php
+msgid "Edit Program"
+msgstr ""
+
+#: includes/taxonomies/class-sc-tax-program.php
+msgid "Search Programs"
+msgstr ""
+
+# Seeded program term names
+
+#: includes/class-sc-activator.php
+msgid "Beginners"
+msgstr ""
+
+#: includes/class-sc-activator.php
+msgid "Swimming School"
+msgstr ""
+
+#: includes/class-sc-activator.php
+msgid "Advanced"
+msgstr ""
+
+#: includes/class-sc-activator.php
+msgid "Advanced – Adults"
+msgstr ""
+
+#: includes/class-sc-activator.php
+msgid "Competitive"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Taxonomy: sc_season
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: includes/taxonomies/class-sc-tax-season.php
+msgid "Seasons"
+msgstr ""
+
+#: includes/taxonomies/class-sc-tax-season.php
+msgid "Season"
+msgstr ""
+
+#: includes/taxonomies/class-sc-tax-season.php
+msgid "All Seasons"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Shortcodes — empty state messages
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: includes/class-sc-shortcodes.php
+msgid "No training groups available."
+msgstr ""
+
+#: includes/class-sc-shortcodes.php
+msgid "No competitions scheduled."
+msgstr ""
+
+#: includes/class-sc-shortcodes.php
+msgid "No equipment items found."
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin JS (wp_localize_script / wp_set_script_translations)
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/class-sc-admin.php
+msgid "Are you sure you want to delete this?"
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "Changes saved."
+msgstr ""
+
+#: admin/class-sc-admin.php
+msgid "An error occurred. Please try again."
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin partials — Members list
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Add New Member"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Import CSV"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Name"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Program"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Group"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Status"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Attendance"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Joined"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Active"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Inactive"
+msgstr ""
+
+#: admin/partials/members/sc-admin-members-list.php
+msgid "Pending"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin partials — Attendance log
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/partials/attendance/sc-admin-attendance-log.php
+msgid "Log Attendance"
+msgstr ""
+
+#: admin/partials/attendance/sc-admin-attendance-log.php
+msgid "Session Date"
+msgstr ""
+
+#: admin/partials/attendance/sc-admin-attendance-log.php
+msgid "Present"
+msgstr ""
+
+#: admin/partials/attendance/sc-admin-attendance-log.php
+msgid "Absent"
+msgstr ""
+
+#: admin/partials/attendance/sc-admin-attendance-log.php
+msgid "Excused"
+msgstr ""
+
+#: admin/partials/attendance/sc-admin-attendance-log.php
+msgid "Note"
+msgstr ""
+
+#: admin/partials/attendance/sc-admin-attendance-log.php
+msgid "Save Attendance"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin partials — Groups & schedules
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Add New Group"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Trainer"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Schedule"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Capacity"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Day"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Time"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Location"
+msgstr ""
+
+# Day names
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Monday"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Tuesday"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Wednesday"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Thursday"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Friday"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Saturday"
+msgstr ""
+
+#: admin/partials/groups/sc-admin-groups-schedule.php
+msgid "Sunday"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin partials — Competition calendar
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Add Competition"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Date"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Venue"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "City"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Type"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Club"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Regional"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "National"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "International"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Organiser"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Participants"
+msgstr ""
+
+#: admin/partials/competitions/sc-admin-competitions-calendar.php
+msgid "Results"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin partials — Equipment
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/partials/equipment/sc-admin-equipment.php
+msgid "Add Equipment Item"
+msgstr ""
+
+#: admin/partials/equipment/sc-admin-equipment.php
+msgid "SKU"
+msgstr ""
+
+#: admin/partials/equipment/sc-admin-equipment.php
+msgid "Category"
+msgstr ""
+
+#: admin/partials/equipment/sc-admin-equipment.php
+msgid "Sizes"
+msgstr ""
+
+#: admin/partials/equipment/sc-admin-equipment.php
+msgid "Price"
+msgstr ""
+
+#: admin/partials/equipment/sc-admin-equipment.php
+msgid "Supplier"
+msgstr ""
+
+#: admin/partials/equipment/sc-admin-equipment.php
+msgid "In Stock"
+msgstr ""
+
+#: admin/partials/equipment/sc-admin-equipment.php
+msgid "Out of Stock"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin partials — Settings
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/partials/settings/sc-admin-settings.php
+msgid "General Settings"
+msgstr ""
+
+#: admin/partials/settings/sc-admin-settings.php
+msgid "Club Name"
+msgstr ""
+
+#: admin/partials/settings/sc-admin-settings.php
+msgid "Club Email"
+msgstr ""
+
+#: admin/partials/settings/sc-admin-settings.php
+msgid "Active Season"
+msgstr ""
+
+#: admin/partials/settings/sc-admin-settings.php
+msgid "Currency"
+msgstr ""
+
+#: admin/partials/settings/sc-admin-settings.php
+msgid "Save Settings"
+msgstr ""
+
+#: admin/partials/settings/sc-admin-settings.php
+msgid "Settings saved."
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Admin partials — Dashboard
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/partials/dashboard/sc-admin-dashboard.php
+msgid "Total Members"
+msgstr ""
+
+#: admin/partials/dashboard/sc-admin-dashboard.php
+msgid "Active Members"
+msgstr ""
+
+#: admin/partials/dashboard/sc-admin-dashboard.php
+msgid "Training Groups"
+msgstr ""
+
+#: admin/partials/dashboard/sc-admin-dashboard.php
+msgid "Upcoming Competitions"
+msgstr ""
+
+#: admin/partials/dashboard/sc-admin-dashboard.php
+msgid "Average Attendance"
+msgstr ""
+
+#: admin/partials/dashboard/sc-admin-dashboard.php
+msgid "Top Swimmers This Month"
+msgstr ""
+
+#: admin/partials/dashboard/sc-admin-dashboard.php
+msgid "Fees Outstanding"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Public templates
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: public/partials/sc-public-groups-schedule.php
+msgid "Training Schedule"
+msgstr ""
+
+#: public/partials/sc-public-groups-schedule.php
+msgid "Group"
+msgstr ""
+
+#: public/partials/sc-public-competition-calendar.php
+msgid "Competition Calendar"
+msgstr ""
+
+#: public/partials/sc-public-competition-calendar.php
+msgid "View results"
+msgstr ""
+
+#: public/partials/sc-public-competition-calendar.php
+msgid "TBA"
+msgstr ""
+
+#: public/partials/sc-public-equipment-catalog.php
+msgid "Equipment Catalog"
+msgstr ""
+
+#: public/partials/sc-public-equipment-catalog.php
+msgid "Available sizes:"
+msgstr ""
+
+#: public/partials/sc-public-equipment-catalog.php
+msgid "In stock"
+msgstr ""
+
+#: public/partials/sc-public-equipment-catalog.php
+msgid "Out of stock"
+msgstr ""
+
+#: public/partials/sc-public-attendance-stats.php
+msgid "Attendance rate"
+msgstr ""
+
+#: public/partials/sc-public-attendance-stats.php
+msgid "sessions attended"
+msgstr ""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Meta box fields — Member
+# ──────────────────────────────────────────────────────────────────────────────
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "ID Number"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Date of Birth"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Gender"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Male"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Female"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Other"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Email"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Phone"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Guardian Name"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Guardian Phone"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Address"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Training Group"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Enrolment Date"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Membership Status"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "Internal Notes"
+msgstr ""
+
+#: admin/meta-boxes/class-sc-metabox-member.php
+msgid "— Select Group —"
+msgstr ""

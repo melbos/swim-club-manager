@@ -1,0 +1,382 @@
+<?php
+/**
+ * Custom Post Type: sc_member
+ *
+ * @package SwimClub\PostTypes
+ */
+
+namespace SwimClub\PostTypes;
+
+defined( 'ABSPATH' ) || exit;
+
+class Member {
+
+    const POST_TYPE = 'sc_member';
+
+    /** Meta fields → sanitization callback */
+    const META_FIELDS = [
+        '_sc_photo_id'        => 'absint',
+        '_sc_first_name'      => 'sanitize_text_field',
+        '_sc_last_name'       => 'sanitize_text_field',
+        '_sc_oib'             => 'SwimClub\PostTypes\Member::sanitize_oib', // 11-digit Croatian personal ID number
+        '_sc_date_of_birth'   => 'sanitize_text_field',  // Y-m-d
+        '_sc_email'           => 'sanitize_email',
+        '_sc_street'          => 'sanitize_text_field',
+        '_sc_city'            => 'sanitize_text_field',
+        '_sc_guardian_name'   => 'sanitize_text_field',
+        '_sc_phone'           => 'sanitize_text_field',
+        '_sc_group_id'        => 'absint',               // sc_group post ID
+        '_sc_status'          => 'sanitize_key',         // active | inactive | pending
+        '_sc_is_contestant'   => 'absint',               // 0 | 1
+        '_sc_pristupnica_id'  => 'absint',               // attachment ID — HPS membership PDF
+        '_sc_notes'           => 'wp_kses_post',
+        '_sc_fee_tier'        => 'sanitize_key',         // standard | second_child | third_child
+        '_sc_linked_user_id'  => 'absint',               // WP user ID of the linked Parent account
+    ];
+
+    // Membership fee tiers — 2nd/3rd child in the same family get a discounted monthly rate.
+    const FEE_TIERS = [ 'standard', 'second_child', 'third_child' ];
+
+    // Meta fields a view-only (Parent) account is allowed to update — everything
+    // else (group, status, contestant flag, fee tier, pristupnica, notes, the
+    // linked-user field itself) is staff-only ("Club Details").
+    const PERSONAL_FIELDS = [
+        '_sc_photo_id',
+        '_sc_first_name',
+        '_sc_last_name',
+        '_sc_oib',
+        '_sc_date_of_birth',
+        '_sc_email',
+        '_sc_street',
+        '_sc_city',
+        '_sc_guardian_name',
+        '_sc_phone',
+    ];
+
+    public function register(): void {
+        register_post_type( self::POST_TYPE, [
+            'labels'       => $this->labels(),
+            'public'       => false,
+            'show_ui'      => true,
+            'show_in_menu' => false, // added manually under top-level SC menu
+            'show_in_rest' => true,
+            'supports'     => [ 'title', 'revisions' ],
+            'rewrite'      => false,
+            'capabilities' => [
+                'edit_posts'             => 'manage_sc_members',
+                'edit_others_posts'      => 'manage_sc_members',
+                'publish_posts'          => 'manage_sc_members',
+                'read_private_posts'     => 'manage_sc_members',
+                'delete_posts'           => 'manage_sc_members',
+                'delete_private_posts'   => 'manage_sc_members',
+                'delete_published_posts' => 'manage_sc_members',
+                'delete_others_posts'    => 'manage_sc_members',
+                'edit_private_posts'     => 'manage_sc_members',
+                'edit_published_posts'   => 'manage_sc_members',
+                'create_posts'           => 'manage_sc_members',
+            ],
+            'map_meta_cap' => true,
+        ] );
+
+        $this->register_meta();
+    }
+
+    private function register_meta(): void {
+        foreach ( self::META_FIELDS as $key => $cb ) {
+            register_post_meta( self::POST_TYPE, $key, [
+                'single'            => true,
+                'type'              => 'string',
+                'show_in_rest'      => false, // sensitive — keep out of REST
+                'sanitize_callback' => $cb,
+                'auth_callback'     => fn() => current_user_can( 'manage_sc_members' ),
+            ] );
+        }
+    }
+
+    private function labels(): array {
+        return [
+            'name'               => __( 'Members',              'sc-plugin' ),
+            'singular_name'      => __( 'Member',               'sc-plugin' ),
+            'add_new'            => __( 'Add Member',           'sc-plugin' ),
+            'add_new_item'       => __( 'Add New Member',       'sc-plugin' ),
+            'edit_item'          => __( 'Edit Member',          'sc-plugin' ),
+            'new_item'           => __( 'New Member',           'sc-plugin' ),
+            'view_item'          => __( 'View Member',          'sc-plugin' ),
+            'search_items'       => __( 'Search Members',       'sc-plugin' ),
+            'not_found'          => __( 'No members found.',    'sc-plugin' ),
+            'not_found_in_trash' => __( 'No members in trash.', 'sc-plugin' ),
+        ];
+    }
+
+    // ── Static helpers ────────────────────────────────────────────────────────
+
+    /**
+     * Sanitize an OIB submission down to its digits, e.g. "12345678901".
+     */
+    public static function sanitize_oib( $value ): string {
+        return substr( preg_replace( '/\D+/', '', (string) $value ), 0, 11 );
+    }
+
+    /**
+     * Validate an OIB: exactly 11 digits with a correct ISO 7064 MOD 11-10 check digit.
+     */
+    public static function is_valid_oib( string $oib ): bool {
+        if ( ! preg_match( '/^\d{11}$/', $oib ) ) {
+            return false;
+        }
+
+        $a = 10;
+        for ( $i = 0; $i < 10; $i++ ) {
+            $a = ( $a + (int) $oib[ $i ] ) % 10;
+            if ( 0 === $a ) {
+                $a = 10;
+            }
+            $a = ( $a * 2 ) % 11;
+        }
+
+        $control = ( 11 - $a ) % 10;
+
+        return $control === (int) $oib[10];
+    }
+
+    /**
+     * Get all members assigned to a given group.
+     *
+     * @param int $group_id sc_group post ID.
+     * @return \WP_Post[]
+     */
+    public static function by_group( int $group_id ): array {
+        return get_posts( [
+            'post_type'      => self::POST_TYPE,
+            'posts_per_page' => -1,
+            'post_status'    => 'publish',
+            'orderby'        => 'title',
+            'order'          => 'ASC',
+            'meta_query'     => [ [
+                'key'   => '_sc_group_id',
+                'value' => $group_id,
+                'type'  => 'NUMERIC',
+            ] ],
+        ] );
+    }
+
+    /**
+     * Active members assigned to a given group, for public rosters — sorted
+     * by last name then first name. Members saved before the status field
+     * existed have no _sc_status row and default to active.
+     *
+     * @param int $group_id sc_group post ID.
+     * @return \WP_Post[]
+     */
+    public static function active_by_group( int $group_id ): array {
+        $members = get_posts( [
+            'post_type'      => self::POST_TYPE,
+            'posts_per_page' => -1,
+            'post_status'    => 'publish',
+            'meta_query'     => [
+                'relation' => 'AND',
+                [
+                    'key'   => '_sc_group_id',
+                    'value' => $group_id,
+                    'type'  => 'NUMERIC',
+                ],
+                [
+                    'relation' => 'OR',
+                    [ 'key' => '_sc_status', 'compare' => 'NOT EXISTS' ],
+                    [ 'key' => '_sc_status', 'value' => 'active' ],
+                ],
+            ],
+        ] );
+
+        usort( $members, function ( $a, $b ) {
+            $last_cmp = strcasecmp(
+                get_post_meta( $a->ID, '_sc_last_name', true ),
+                get_post_meta( $b->ID, '_sc_last_name', true )
+            );
+            return $last_cmp ?: strcasecmp(
+                get_post_meta( $a->ID, '_sc_first_name', true ),
+                get_post_meta( $b->ID, '_sc_first_name', true )
+            );
+        } );
+
+        return $members;
+    }
+
+    /**
+     * Return the IDs of every member post linked to a WP user account
+     * (a Parent account may be linked to more than one child/sibling).
+     *
+     * @return int[]
+     */
+    public static function linked_member_ids( int $user_id ): array {
+        if ( ! $user_id ) {
+            return [];
+        }
+
+        return get_posts( [
+            'post_type'      => self::POST_TYPE,
+            'posts_per_page' => -1,
+            'post_status'    => 'publish',
+            'fields'         => 'ids',
+            'meta_query'     => [ [
+                'key'   => '_sc_linked_user_id',
+                'value' => $user_id,
+                'type'  => 'NUMERIC',
+            ] ],
+        ] );
+    }
+
+    /**
+     * Link a member to a Parent account by matching email, if it isn't
+     * already linked to something — called after a member's email is saved,
+     * in case a matching Parent account already exists.
+     *
+     * Never overrides an existing link, so a deliberate staff choice in the
+     * "Linked Parent Account" dropdown always wins.
+     */
+    public static function auto_link_member_by_email( int $member_id, string $email ): void {
+        if ( ! $email || get_post_meta( $member_id, '_sc_linked_user_id', true ) ) {
+            return;
+        }
+
+        $user = get_user_by( 'email', $email );
+        if ( $user && in_array( \SwimClub\Capabilities::ROLE_PARENT, (array) $user->roles, true ) ) {
+            update_post_meta( $member_id, '_sc_linked_user_id', $user->ID );
+        }
+    }
+
+    /**
+     * Link every member with a matching email — and no link yet — to a Parent
+     * account. Called whenever a user is created or gains the Parent role, in
+     * case a member with that email was already entered first.
+     */
+    public static function auto_link_members_to_user( int $user_id, string $email ): void {
+        if ( ! $email ) {
+            return;
+        }
+
+        $member_ids = get_posts( [
+            'post_type'      => self::POST_TYPE,
+            'posts_per_page' => -1,
+            'post_status'    => 'publish',
+            'fields'         => 'ids',
+            'meta_query'     => [
+                'relation' => 'AND',
+                [ 'key' => '_sc_email', 'value' => $email ],
+                [
+                    'relation' => 'OR',
+                    [ 'key' => '_sc_linked_user_id', 'compare' => 'NOT EXISTS' ],
+                    [ 'key' => '_sc_linked_user_id', 'value' => 0 ],
+                ],
+            ],
+        ] );
+
+        foreach ( $member_ids as $member_id ) {
+            update_post_meta( $member_id, '_sc_linked_user_id', $user_id );
+        }
+    }
+
+    /**
+     * Hook target for `user_register` / `set_user_role` — auto-links any
+     * matching members whenever a user has (or gains) the Parent role.
+     */
+    public static function maybe_auto_link_parent_user( int $user_id ): void {
+        $user = get_userdata( $user_id );
+        if ( ! $user || ! in_array( \SwimClub\Capabilities::ROLE_PARENT, (array) $user->roles, true ) ) {
+            return;
+        }
+        self::auto_link_members_to_user( $user_id, $user->user_email );
+    }
+
+    /**
+     * Calculate attendance rate for a member over a season.
+     *
+     * @param int    $member_id sc_member post ID.
+     * @param string $season    Season slug, e.g. '2025-26'. Defaults to active season.
+     * @return float Percentage 0–100.
+     */
+    public static function attendance_rate( int $member_id, string $season = '' ): float {
+        global $wpdb;
+
+        if ( ! $season ) {
+            $season = get_option( 'sc_active_season', '2025-26' );
+        }
+
+        [ $y1 ] = explode( '-', $season );
+        $start = ( (int) $y1 ) . '-09-01';
+        $end   = ( (int) $y1 + 1 ) . '-08-31';
+
+        $total = (int) $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
+			 WHERE member_id = %d AND session_date BETWEEN %s AND %s",
+            $member_id, $start, $end
+        ) );
+
+        if ( ! $total ) {
+            return 0.0;
+        }
+
+        $present = (int) $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
+			 WHERE member_id = %d AND session_date BETWEEN %s AND %s AND status = 'present'",
+            $member_id, $start, $end
+        ) );
+
+        return round( ( $present / $total ) * 100, 1 );
+    }
+
+    /**
+     * Y-m key for the calendar month before the current one, relative to
+     * the site's configured timezone.
+     */
+    public static function last_month_key(): string {
+        return date( 'Y-m', strtotime( current_time( 'Y-m-d' ) . ' first day of last month' ) );
+    }
+
+    /**
+     * Calculate attendance rate for a member over a single calendar month.
+     *
+     * @param int    $member_id sc_member post ID.
+     * @param string $month     Y-m, e.g. '2026-07'. Defaults to last calendar month.
+     * @return float Percentage 0–100.
+     */
+    public static function attendance_rate_for_month( int $member_id, string $month = '' ): float {
+        global $wpdb;
+
+        if ( ! preg_match( '/^\d{4}-\d{2}$/', $month ) ) {
+            $month = self::last_month_key();
+        }
+
+        $start = $month . '-01';
+        $end   = gmdate( 'Y-m-t', strtotime( $start ) );
+
+        $total = (int) $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
+				 WHERE member_id = %d AND session_date BETWEEN %s AND %s",
+            $member_id, $start, $end
+        ) );
+
+        if ( ! $total ) {
+            return 0.0;
+        }
+
+        $present = (int) $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
+				 WHERE member_id = %d AND session_date BETWEEN %s AND %s AND status = 'present'",
+            $member_id, $start, $end
+        ) );
+
+        return round( ( $present / $total ) * 100, 1 );
+    }
+
+    /**
+     * Expected monthly membership fee for a fee tier, as configured on the Settings page.
+     */
+    public static function expected_fee_for_tier( string $tier ): string {
+        return match ( $tier ) {
+            'second_child' => get_option( 'sc_membership_fee_2nd_child', '' ),
+            'third_child'  => get_option( 'sc_membership_fee_3rd_child', '' ),
+            default        => get_option( 'sc_membership_fee', '' ),
+        };
+    }
+}

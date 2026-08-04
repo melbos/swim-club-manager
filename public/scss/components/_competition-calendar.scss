@@ -1,0 +1,49 @@
+// [sc_competition_calendar] — public/partials/sc-public-competition-calendar.php
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.sc-competition-calendar {
+  overflow-x: auto;
+}
+
+@include data-table('.sc-cc-table');
+
+.sc-cc-row--past {
+  opacity: .55;
+}
+
+.sc-cc-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: $radius-sm;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: $color-border-light;
+  color: $color-text-muted;
+
+  &--type-regional {
+    background: $color-brand-tint-bg;
+    color: $color-brand;
+  }
+
+  &--type-national {
+    background: $color-success-alt-bg;
+    color: $color-success-alt-text;
+  }
+
+  &--type-international {
+    background: $color-amber-bg;
+    color: $color-amber-text;
+  }
+
+  &--obligation-mandatory {
+    background: $color-warning-bg;
+    color: $color-warning-text;
+  }
+
+  &--obligation-club_funded {
+    background: $color-success-alt-bg;
+    color: $color-success-alt-text;
+  }
+}

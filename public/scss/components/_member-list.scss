@@ -1,0 +1,41 @@
+// [sc_member_list] — public/partials/sc-public-member-list.php
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.sc-member-list {
+  overflow-x: auto;
+}
+
+@include data-table('.sc-ml-table');
+
+.sc-ml-muted {
+  color: $color-text-muted-alt;
+  font-size: 12px;
+}
+
+.sc-ml-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: $radius-sm;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  background: $color-border-light;
+  color: $color-text-muted;
+
+  &--active {
+    background: $color-success-bg;
+    color: $color-success-text;
+  }
+
+  &--inactive {
+    background: $color-danger-bg;
+    color: $color-danger-text;
+  }
+
+  &--pending {
+    background: $color-warning-bg;
+    color: $color-warning-text;
+  }
+}

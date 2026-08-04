@@ -1,0 +1,120 @@
+/* Swim Club Manager — Admin styles: Attendance page. */
+
+/* ── Attendance filter ──────────────────────────────────────────────────────── */
+
+.sc-att-filter {
+    margin: 16px 0;
+}
+
+.sc-att-filter__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sc-att-filter__row label {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ── Attendance summary strip ───────────────────────────────────────────────── */
+
+.sc-att-summary {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.sc-att-summary__item {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sc-att-summary__item--present { background: #d4edda; color: #155724; }
+.sc-att-summary__item--absent  { background: #f5c6cb; color: #721c24; }
+.sc-att-summary__item--excused { background: #fff3cd; color: #856404; }
+
+/* ── Attendance toolbar ─────────────────────────────────────────────────────── */
+
+.sc-att-toolbar {
+    margin: 12px 0 8px;
+    display: flex;
+    gap: 8px;
+}
+
+/* ── Attendance table ───────────────────────────────────────────────────────── */
+
+.sc-att-table .column-primary { width: 40%; }
+.sc-att-col-status             { width: 140px; }
+
+.sc-att-note {
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Below 782px, WP core's own list-table CSS hides the Status/Note columns
+ * and shows a "toggle-row" button in the primary column instead — tapping it
+ * (handled by WP core's common.js, no custom JS needed here) expands the row
+ * and reveals each hidden cell labelled with its data-colname. See the
+ * .toggle-row button and data-colname attributes in the PHP template. */
+@media screen and (max-width: 782px) {
+    .sc-att-btns {
+        flex-wrap: wrap;
+    }
+}
+
+/* ── P / A / E toggle buttons ──────────────────────────────────────────────── */
+
+.sc-att-btns {
+    display: flex;
+    gap: 4px;
+}
+
+.sc-att-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #c3c4c7;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    background: #f6f7f7;
+    color: #50575e;
+    transition: background .1s, border-color .1s, color .1s;
+}
+
+.sc-att-btn input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.sc-att-btn--present.is-active { background: #d4edda; border-color: #28a745; color: #155724; }
+.sc-att-btn--absent.is-active  { background: #f5c6cb; border-color: #dc3545; color: #721c24; }
+.sc-att-btn--excused.is-active { background: #fff3cd; border-color: #ffc107; color: #856404; }
+
+.sc-att-btn:hover { border-color: #8c8f94; }
+
+/* ── Recent sessions list ───────────────────────────────────────────────────── */
+
+.sc-att-recent {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sc-att-recent li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

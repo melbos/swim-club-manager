@@ -1,0 +1,642 @@
+<?php
+/**
+ * Competitions calendar admin page — list, add & edit views.
+ *
+ * @package SwimClub\Admin
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// ── Routing ───────────────────────────────────────────────────────────────────
+$action  = isset( $_GET['action'] ) ? sanitize_key( $_GET['action'] ) : 'list';
+$comp_id = isset( $_GET['id'] )     ? absint( $_GET['id'] )           : 0;
+$list_url = admin_url( 'admin.php?page=sc-competitions' );
+$is_form  = in_array( $action, [ 'new', 'edit' ], true );
+
+// ── Load competition data for edit ────────────────────────────────────────────
+$competition = null;
+$meta        = [];
+if ( 'edit' === $action && $comp_id ) {
+    $competition = get_post( $comp_id );
+    if ( ! $competition || 'sc_competition' !== $competition->post_type ) {
+        $action  = 'list';
+        $is_form = false;
+    } else {
+        foreach ( array_keys( \SwimClub\PostTypes\Competition::META_FIELDS ) as $key ) {
+            $meta[ $key ] = get_post_meta( $comp_id, $key, true );
+        }
+    }
+}
+
+// ── Shared data ───────────────────────────────────────────────────────────────
+$all_seasons = get_terms( [ 'taxonomy' => 'sc_season', 'hide_empty' => false ] );
+
+$type_labels = [
+    'local'         => __( 'Local',         'sc-plugin' ),
+    'regional'      => __( 'Regional',      'sc-plugin' ),
+    'national'      => __( 'National',      'sc-plugin' ),
+    'international' => __( 'International', 'sc-plugin' ),
+];
+
+$type_styles = [
+    'local'         => 'background:#f0f0f1;color:#50575e;border-color:#c3c4c7;',
+    'regional'      => 'background:#dce9f7;color:#135e96;border-color:#93c5fd;',
+    'national'      => 'background:#d8f3dc;color:#1a6b3c;border-color:#86efac;',
+    'international' => 'background:#fef3c7;color:#92400e;border-color:#fcd34d;',
+];
+
+// Obligation status, matching PK Pula's calendar legend colours (yellow/green).
+$obligation_labels = [
+    'none'        => __( 'Not obligatory', 'sc-plugin' ),
+    'mandatory'   => __( 'Mandatory — all eligible competitors', 'sc-plugin' ),
+    'club_funded' => __( 'Mandatory meet — club co-funded', 'sc-plugin' ),
+];
+// Shorter labels for the list-table badge, where the long form overlaps the Categories column.
+$obligation_badge_labels = [
+    'none'        => __( 'Not obligatory', 'sc-plugin' ),
+    'mandatory'   => __( 'Mandatory', 'sc-plugin' ),
+    'club_funded' => __( 'Mandatory meet', 'sc-plugin' ),
+];
+$obligation_styles = [
+    'none'        => 'background:#f0f0f1;color:#50575e;border-color:#c3c4c7;',
+    'mandatory'   => 'background:#fff3cd;color:#856404;border-color:#ffe69c;',
+    'club_funded' => 'background:#d8f3dc;color:#1a6b3c;border-color:#86efac;',
+];
+
+$all_age_categories = get_terms( [ 'taxonomy' => 'sc_age_category', 'hide_empty' => false ] );
+if ( is_wp_error( $all_age_categories ) ) {
+    $all_age_categories = [];
+}
+
+// ── Date formatting helper ────────────────────────────────────────────────────
+function sc_format_date_range( string $start, string $end ): string {
+    if ( ! $start ) {
+        return '—';
+    }
+    $ds = DateTime::createFromFormat( 'Y-m-d', $start );
+    $de = DateTime::createFromFormat( 'Y-m-d', $end ?: $start );
+    if ( ! $ds ) {
+        return esc_html( $start );
+    }
+    if ( ! $de || $start === ( $end ?: $start ) ) {
+        return $ds->format( 'j. n. Y.' );
+    }
+    // Same month and year — compress.
+    if ( $ds->format( 'Y-m' ) === $de->format( 'Y-m' ) ) {
+        return $ds->format( 'j.' ) . '–' . $de->format( 'j. n. Y.' );
+    }
+    // Same year only.
+    if ( $ds->format( 'Y' ) === $de->format( 'Y' ) ) {
+        return $ds->format( 'j. n.' ) . ' – ' . $de->format( 'j. n. Y.' );
+    }
+    return $ds->format( 'j. n. Y.' ) . ' – ' . $de->format( 'j. n. Y.' );
+}
+?>
+<div class="wrap sc-admin">
+
+    <h1 class="wp-heading-inline"><?php esc_html_e( 'Competitions', 'sc-plugin' ); ?></h1>
+
+    <?php if ( ! $is_form ) : ?>
+        <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-competitions&action=new' ) ); ?>"
+           class="page-title-action">
+            <?php esc_html_e( 'Add Competition', 'sc-plugin' ); ?>
+        </a>
+    <?php endif; ?>
+
+    <hr class="wp-header-end">
+
+    <?php if ( isset( $_GET['saved'] ) ) : ?>
+        <div class="notice notice-success is-dismissible">
+            <p><?php esc_html_e( 'Competition saved successfully.', 'sc-plugin' ); ?></p>
+        </div>
+    <?php endif; ?>
+
+    <?php if ( isset( $_GET['deleted'] ) ) : ?>
+        <div class="notice notice-success is-dismissible">
+            <p><?php esc_html_e( 'Competition deleted.', 'sc-plugin' ); ?></p>
+        </div>
+    <?php endif; ?>
+
+    <?php if ( $is_form ) : ?>
+    <?php /* ════════════════════════════════════════════════════ FORM ══ */ ?>
+
+    <?php
+        $is_edit = ( 'edit' === $action && $competition instanceof \WP_Post );
+        $val     = fn( string $key ): string => esc_attr( $meta[ $key ] ?? '' );
+
+        $current_seasons  = $comp_id ? wp_get_post_terms( $comp_id, 'sc_season' ) : [];
+        $current_season   = ! empty( $current_seasons ) ? $current_seasons[0]->term_id : 0;
+
+        // Default season to active season when adding new.
+        if ( ! $is_edit && ! $current_season ) {
+            $active_slug = get_option( 'sc_active_season', '2025-26' );
+            foreach ( $all_seasons as $t ) {
+                if ( $t->slug === $active_slug ) {
+                    $current_season = $t->term_id;
+                    break;
+                }
+            }
+        }
+
+        $current_age_cats    = $comp_id ? wp_get_post_terms( $comp_id, 'sc_age_category' ) : [];
+        $current_age_cat_ids = wp_list_pluck( $current_age_cats, 'term_id' );
+        $cur_obligation      = ( $meta['_sc_obligation'] ?? '' ) ?: 'none';
+        $cur_pool_length     = $meta['_sc_pool_length'] ?? '';
+    ?>
+
+    <h2 style="margin-top:0;"><?php echo $is_edit
+        ? esc_html__( 'Edit Competition', 'sc-plugin' )
+        : esc_html__( 'Add Competition', 'sc-plugin' ); ?></h2>
+
+    <form method="post"
+          action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
+          class="sc-member-form">
+
+        <?php wp_nonce_field( 'sc_save_competition', 'sc_competition_nonce' ); ?>
+        <input type="hidden" name="action"         value="sc_save_competition">
+        <input type="hidden" name="competition_id" value="<?php echo esc_attr( $comp_id ); ?>">
+
+        <?php /* ── Competition Information ──────────────────────────────────── */ ?>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Competition Information', 'sc-plugin' ); ?></h3>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row">
+                    <label for="sc_name">
+                        <?php esc_html_e( 'Name', 'sc-plugin' ); ?>
+                        <span aria-hidden="true" style="color:#b32d2e;">*</span>
+                    </label>
+                </th>
+                <td>
+                    <input type="text" id="sc_name" name="sc_name"
+                           value="<?php echo esc_attr( $competition ? $competition->post_title : '' ); ?>"
+                           class="large-text" required>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_season"><?php esc_html_e( 'Season', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <select id="sc_season" name="sc_season">
+                        <option value="0"><?php esc_html_e( '— None —', 'sc-plugin' ); ?></option>
+                        <?php foreach ( $all_seasons as $term ) : ?>
+                            <option value="<?php echo esc_attr( $term->term_id ); ?>"
+                                    <?php selected( $current_season, $term->term_id ); ?>>
+                                <?php echo esc_html( $term->name ); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_type"><?php esc_html_e( 'Type', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <select id="sc_type" name="_sc_type">
+                        <option value=""><?php esc_html_e( '— Select —', 'sc-plugin' ); ?></option>
+                        <?php foreach ( $type_labels as $val_key => $label ) : ?>
+                            <option value="<?php echo esc_attr( $val_key ); ?>"
+                                    <?php selected( $meta['_sc_type'] ?? '', $val_key ); ?>>
+                                <?php echo esc_html( $label ); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_pool_length"><?php esc_html_e( 'Pool Length', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <select id="sc_pool_length" name="_sc_pool_length">
+                        <option value=""><?php esc_html_e( '— Not specified —', 'sc-plugin' ); ?></option>
+                        <option value="25" <?php selected( $cur_pool_length, '25' ); ?>>25 m</option>
+                        <option value="50" <?php selected( $cur_pool_length, '50' ); ?>>50 m</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php esc_html_e( 'Obligation', 'sc-plugin' ); ?></th>
+                <td>
+                    <?php foreach ( $obligation_labels as $slug => $label ) : ?>
+                        <label style="display:block;margin-bottom:6px;">
+                            <input type="radio" name="_sc_obligation" value="<?php echo esc_attr( $slug ); ?>"
+                                   <?php checked( $cur_obligation, $slug ); ?>>
+                            <span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;
+                                         border-radius:3px;border:1px solid;margin-left:4px;
+                                         <?php echo esc_attr( $obligation_styles[ $slug ] ); ?>">
+                                <?php echo esc_html( $label ); ?>
+                            </span>
+                        </label>
+                    <?php endforeach; ?>
+                    <p class="description">
+                        <?php esc_html_e( 'Matches the club calendar legend: not obligatory, mandatory for all eligible competitors, or a mandatory meet co-funded by the club for qualifying results.', 'sc-plugin' ); ?>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php esc_html_e( 'Age Categories', 'sc-plugin' ); ?></th>
+                <td>
+                    <?php if ( empty( $all_age_categories ) ) : ?>
+                        <p class="description"><?php esc_html_e( 'No age categories defined yet.', 'sc-plugin' ); ?></p>
+                    <?php else : ?>
+                        <?php foreach ( $all_age_categories as $term ) : ?>
+                            <label style="margin-right:16px;display:inline-block;">
+                                <input type="checkbox" name="sc_age_categories[]" value="<?php echo esc_attr( $term->term_id ); ?>"
+                                       <?php checked( in_array( $term->term_id, $current_age_cat_ids, true ) ); ?>>
+                                <?php echo esc_html( $term->name ); ?>
+                            </label>
+                        <?php endforeach; ?>
+                        <p class="description">
+                            <?php esc_html_e( 'Leave all unchecked if the competition is open to all categories.', 'sc-plugin' ); ?>
+                        </p>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        </table>
+
+        <?php /* ── Dates ─────────────────────────────────────────────────────── */ ?>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Dates', 'sc-plugin' ); ?></h3>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row"><label for="sc_date_start"><?php esc_html_e( 'Start date', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <input type="date" id="sc_date_start" name="_sc_date_start"
+                           value="<?php echo esc_attr( $meta['_sc_date_start'] ?? '' ); ?>">
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_date_end"><?php esc_html_e( 'End date', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <input type="date" id="sc_date_end" name="_sc_date_end"
+                           value="<?php echo esc_attr( $meta['_sc_date_end'] ?? '' ); ?>">
+                    <p class="description"><?php esc_html_e( 'Leave blank or same as start for a single-day event.', 'sc-plugin' ); ?></p>
+                </td>
+            </tr>
+        </table>
+
+        <?php /* ── Details ───────────────────────────────────────────────────── */ ?>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Details', 'sc-plugin' ); ?></h3>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row"><label for="sc_city"><?php esc_html_e( 'City', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <input type="text" id="sc_city" name="_sc_city"
+                           value="<?php echo esc_attr( $meta['_sc_city'] ?? '' ); ?>"
+                           class="regular-text">
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_location"><?php esc_html_e( 'Venue', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <input type="text" id="sc_location" name="_sc_location"
+                           value="<?php echo esc_attr( $meta['_sc_location'] ?? '' ); ?>"
+                           class="regular-text"
+                           placeholder="<?php esc_attr_e( 'e.g. Sports centre, Pool B', 'sc-plugin' ); ?>">
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_organizer"><?php esc_html_e( 'Organizer', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <input type="text" id="sc_organizer" name="_sc_organizer"
+                           value="<?php echo esc_attr( $meta['_sc_organizer'] ?? '' ); ?>"
+                           class="regular-text">
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_fee_full"><?php esc_html_e( 'Entry Fee — Full (EUR)', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <input type="text" id="sc_fee_full" name="_sc_fee_full"
+                           value="<?php echo esc_attr( $meta['_sc_fee_full'] ?? '' ); ?>"
+                           class="regular-text" placeholder="0.00">
+                    <p class="description"><?php esc_html_e( 'What a member owes when they apply to this competition.', 'sc-plugin' ); ?></p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_fee_reduced"><?php esc_html_e( 'Entry Fee — Reduced (EUR)', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <input type="text" id="sc_fee_reduced" name="_sc_fee_reduced"
+                           value="<?php echo esc_attr( $meta['_sc_fee_reduced'] ?? '' ); ?>"
+                           class="regular-text" placeholder="0.00">
+                    <p class="description"><?php esc_html_e( 'Used instead of the full fee when the obligation above is set to "Mandatory meet — club co-funded".', 'sc-plugin' ); ?></p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></label></th>
+                <td>
+                    <textarea id="sc_notes" name="_sc_notes" rows="4"
+                              class="large-text"><?php echo esc_textarea( $meta['_sc_notes'] ?? '' ); ?></textarea>
+                    <p class="description"><?php esc_html_e( 'Use for non-standard eligibility rules (e.g. a birth-year cutoff from an external calendar) or any other remarks.', 'sc-plugin' ); ?></p>
+                </td>
+            </tr>
+        </table>
+
+        <p class="submit">
+            <?php submit_button(
+                $is_edit ? __( 'Update Competition', 'sc-plugin' ) : __( 'Add Competition', 'sc-plugin' ),
+                'primary', 'submit', false
+            ); ?>
+            <a href="<?php echo esc_url( $list_url ); ?>" class="button button-secondary"
+               style="margin-left:8px;">
+                <?php esc_html_e( 'Cancel', 'sc-plugin' ); ?>
+            </a>
+        </p>
+
+    </form>
+
+    <?php else : ?>
+    <?php /* ════════════════════════════════════════════════════ LIST ══ */ ?>
+
+    <?php
+        $search            = isset( $_GET['s'] )                ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+        $filter_season     = isset( $_GET['filter_season'] )    ? absint( $_GET['filter_season'] )               : 0;
+        $filter_type       = isset( $_GET['filter_type'] )      ? sanitize_key( $_GET['filter_type'] )           : '';
+        $filter_obligation = isset( $_GET['filter_obligation'] ) ? sanitize_key( $_GET['filter_obligation'] )    : '';
+
+        // Default to active season when no filter chosen.
+        if ( ! $filter_season && ! $search && ! $filter_type && ! $filter_obligation && ! isset( $_GET['show_all'] ) ) {
+            $active_slug = get_option( 'sc_active_season', '2025-26' );
+            foreach ( $all_seasons as $t ) {
+                if ( $t->slug === $active_slug ) {
+                    $filter_season = $t->term_id;
+                    break;
+                }
+            }
+        }
+
+        $query_args = [
+            'post_type'      => 'sc_competition',
+            'posts_per_page' => -1,
+            'post_status'    => 'publish',
+            'orderby'        => 'meta_value',
+            'meta_key'       => '_sc_date_start',
+            'order'          => 'ASC',
+        ];
+
+        if ( $search ) {
+            $query_args['s'] = $search;
+        }
+
+        $tq = [];
+        if ( $filter_season ) {
+            $tq[] = [ 'taxonomy' => 'sc_season', 'field' => 'term_id', 'terms' => $filter_season ];
+        }
+        if ( $tq ) {
+            $query_args['tax_query'] = $tq;
+        }
+
+        $competitions = get_posts( $query_args );
+
+        // Filter by type/obligation in PHP (meta_query on unindexed meta isn't worth it for small sets).
+        if ( $filter_type ) {
+            $competitions = array_filter( $competitions, function( $p ) use ( $filter_type ) {
+                return get_post_meta( $p->ID, '_sc_type', true ) === $filter_type;
+            } );
+        }
+        if ( $filter_obligation ) {
+            $competitions = array_filter( $competitions, function( $p ) use ( $filter_obligation ) {
+                return ( get_post_meta( $p->ID, '_sc_obligation', true ) ?: 'none' ) === $filter_obligation;
+            } );
+        }
+
+        $list_page  = \SwimClub\Pagination::current_page( 'paged' );
+        $pagination = \SwimClub\Pagination::slice( array_values( $competitions ), $list_page, 20 );
+        $competitions = $pagination['items'];
+        $total        = $pagination['total'];
+        $is_filtered = $search || $filter_season || $filter_type || $filter_obligation;
+    ?>
+
+    <?php /* ── Filter bar ─────────────────────────────────────────────────── */ ?>
+    <form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>"
+          style="margin:12px 0 4px;">
+        <input type="hidden" name="page" value="sc-competitions">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="search" name="s"
+                   placeholder="<?php esc_attr_e( 'Search by name…', 'sc-plugin' ); ?>"
+                   value="<?php echo esc_attr( $search ); ?>"
+                   class="regular-text">
+
+            <?php if ( ! empty( $all_seasons ) ) : ?>
+                <select name="filter_season">
+                    <option value="0"><?php esc_html_e( 'All seasons', 'sc-plugin' ); ?></option>
+                    <?php foreach ( $all_seasons as $term ) : ?>
+                        <option value="<?php echo esc_attr( $term->term_id ); ?>"
+                                <?php selected( $filter_season, $term->term_id ); ?>>
+                            <?php echo esc_html( $term->name ); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            <?php endif; ?>
+
+            <select name="filter_type">
+                <option value=""><?php esc_html_e( 'All types', 'sc-plugin' ); ?></option>
+                <?php foreach ( $type_labels as $slug => $label ) : ?>
+                    <option value="<?php echo esc_attr( $slug ); ?>"
+                            <?php selected( $filter_type, $slug ); ?>>
+                        <?php echo esc_html( $label ); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <select name="filter_obligation">
+                <option value=""><?php esc_html_e( 'All obligations', 'sc-plugin' ); ?></option>
+                <?php foreach ( $obligation_labels as $slug => $label ) : ?>
+                    <option value="<?php echo esc_attr( $slug ); ?>"
+                            <?php selected( $filter_obligation, $slug ); ?>>
+                        <?php echo esc_html( $label ); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <button type="submit" class="button">
+                <?php esc_html_e( 'Filter', 'sc-plugin' ); ?>
+            </button>
+
+            <?php if ( $is_filtered ) : ?>
+                <a href="<?php echo esc_url( add_query_arg( 'show_all', '1', $list_url ) ); ?>"
+                   class="button button-link">
+                    <?php esc_html_e( 'Show all', 'sc-plugin' ); ?>
+                </a>
+            <?php endif; ?>
+        </div>
+    </form>
+
+    <p style="color:#50575e;margin:6px 0 12px;font-size:13px;">
+        <?php printf(
+            /* translators: %d: competition count */
+            esc_html( _n( '%d competition', '%d competitions', $total, 'sc-plugin' ) ),
+            $total
+        ); ?>
+        <?php if ( $is_filtered ) : ?>
+            &mdash; <a href="<?php echo esc_url( add_query_arg( 'show_all', '1', $list_url ) ); ?>">
+                <?php esc_html_e( 'show all', 'sc-plugin' ); ?>
+            </a>
+        <?php endif; ?>
+    </p>
+
+    <?php if ( empty( $competitions ) ) : ?>
+
+        <div style="background:#fff;border:1px solid #c3c4c7;border-radius:6px;
+                    padding:48px 24px;text-align:center;">
+            <span class="dashicons dashicons-calendar-alt"
+                  style="font-size:56px;width:56px;height:56px;color:#dcdcde;display:block;margin:0 auto 12px;"></span>
+            <p style="font-size:15px;color:#50575e;margin:0 0 16px;">
+                <?php echo $is_filtered
+                    ? esc_html__( 'No competitions match your filters.', 'sc-plugin' )
+                    : esc_html__( 'No competitions yet.', 'sc-plugin' ); ?>
+            </p>
+            <?php if ( ! $is_filtered ) : ?>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-competitions&action=new' ) ); ?>"
+                   class="button button-primary">
+                    <?php esc_html_e( 'Add first competition', 'sc-plugin' ); ?>
+                </a>
+            <?php endif; ?>
+        </div>
+
+    <?php else : ?>
+
+        <div class="sc-competitions-table-wrap" style="overflow-x:auto;">
+        <table class="wp-list-table widefat fixed striped sc-competitions-table">
+            <thead>
+                <tr>
+                    <th style="width:150px;"><?php esc_html_e( 'Date',       'sc-plugin' ); ?></th>
+                    <th class="column-primary" style="min-width:220px;"><?php esc_html_e( 'Name', 'sc-plugin' ); ?></th>
+                    <th style="width:120px;"><?php esc_html_e( 'City',       'sc-plugin' ); ?></th>
+                    <th style="width:120px;"><?php esc_html_e( 'Type',       'sc-plugin' ); ?></th>
+                    <th style="width:100px;"><?php esc_html_e( 'Organizer',  'sc-plugin' ); ?></th>
+                    <th style="width:80px;"><?php esc_html_e( 'Season',      'sc-plugin' ); ?></th>
+                    <th style="width:150px;"><?php esc_html_e( 'Obligation', 'sc-plugin' ); ?></th>
+                    <th style="width:140px;"><?php esc_html_e( 'Categories', 'sc-plugin' ); ?></th>
+                    <th style="min-width:200px;"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ( $competitions as $c ) :
+                    $c_start      = get_post_meta( $c->ID, '_sc_date_start',  true );
+                    $c_end        = get_post_meta( $c->ID, '_sc_date_end',    true );
+                    $c_city       = get_post_meta( $c->ID, '_sc_city',        true );
+                    $c_type       = get_post_meta( $c->ID, '_sc_type',        true );
+                    $c_organizer  = get_post_meta( $c->ID, '_sc_organizer',   true );
+                    $c_notes      = get_post_meta( $c->ID, '_sc_notes',       true );
+                    $c_obligation = get_post_meta( $c->ID, '_sc_obligation',  true ) ?: 'none';
+
+                    $sea_terms   = wp_get_post_terms( $c->ID, 'sc_season' );
+                    $sea_name    = ! empty( $sea_terms ) ? $sea_terms[0]->name : '—';
+
+                    $age_cat_terms = wp_get_post_terms( $c->ID, 'sc_age_category' );
+                    $age_cat_names = ! empty( $age_cat_terms ) ? wp_list_pluck( $age_cat_terms, 'name' ) : [];
+
+                    $type_label  = $type_labels[ $c_type ] ?? ucfirst( $c_type );
+                    $type_style  = $type_styles[ $c_type ] ?? 'background:#f0f0f1;color:#50575e;border-color:#c3c4c7;';
+
+                    $date_display = sc_format_date_range( $c_start, $c_end );
+
+                    // Past competitions are dimmed.
+                    $today    = current_time( 'Y-m-d' );
+                    $is_past  = $c_start && $c_start < $today;
+                    $row_style = $is_past ? 'opacity:0.6;' : '';
+
+                    $edit_url = admin_url( "admin.php?page=sc-competitions&action=edit&id={$c->ID}" );
+                    $del_url  = wp_nonce_url(
+                        admin_url( "admin-post.php?action=sc_delete_competition&id={$c->ID}" ),
+                        'sc_delete_competition_' . $c->ID
+                    );
+                ?>
+                <tr style="<?php echo esc_attr( $row_style ); ?>">
+                    <td style="vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums;">
+                        <?php echo esc_html( $date_display ); ?>
+                    </td>
+                    <td class="column-primary" style="vertical-align:middle;">
+                        <strong>
+                            <a href="<?php echo esc_url( $edit_url ); ?>">
+                                <?php echo esc_html( $c->post_title ); ?>
+                            </a>
+                        </strong>
+                        <?php if ( str_starts_with( $c->post_title, '*' ) ) : ?>
+                            <span title="<?php esc_attr_e( 'Name inferred — original not visible in source PDF', 'sc-plugin' ); ?>"
+                                  style="color:#b45309;font-size:11px;margin-left:4px;">
+                                <?php esc_html_e( '(inferred)', 'sc-plugin' ); ?>
+                            </span>
+                        <?php endif; ?>
+                        <div class="row-actions">
+                            <span class="edit">
+                                <a href="<?php echo esc_url( $edit_url ); ?>">
+                                    <?php esc_html_e( 'Edit', 'sc-plugin' ); ?>
+                                </a> |
+                            </span>
+                            <span class="delete">
+                                <a href="<?php echo esc_url( $del_url ); ?>"
+                                   class="sc-delete-confirm"
+                                   style="color:#b32d2e;"
+                                   data-confirm="<?php esc_attr_e( 'Delete this competition? This cannot be undone.', 'sc-plugin' ); ?>">
+                                    <?php esc_html_e( 'Delete', 'sc-plugin' ); ?>
+                                </a>
+                            </span>
+                        </div>
+                    </td>
+                    <td style="vertical-align:middle;"><?php echo esc_html( $c_city ?: '—' ); ?></td>
+                    <td style="vertical-align:middle;">
+                        <?php if ( $c_type ) : ?>
+                            <span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;
+                                         border-radius:3px;border:1px solid;white-space:nowrap;
+                                         <?php echo esc_attr( $type_style ); ?>">
+                                <?php echo esc_html( $type_label ); ?>
+                            </span>
+                        <?php else : ?>
+                            <span style="color:#50575e;">—</span>
+                        <?php endif; ?>
+                    </td>
+                    <td style="vertical-align:middle;"><?php echo esc_html( $c_organizer ?: '—' ); ?></td>
+                    <td style="vertical-align:middle;"><?php echo esc_html( $sea_name ); ?></td>
+                    <td style="vertical-align:middle;">
+                        <span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;
+                                     border-radius:3px;border:1px solid;white-space:nowrap;
+                                     <?php echo esc_attr( $obligation_styles[ $c_obligation ] ?? '' ); ?>"
+                              title="<?php echo esc_attr( $obligation_labels[ $c_obligation ] ?? '' ); ?>">
+                            <?php echo esc_html( $obligation_badge_labels[ $c_obligation ] ?? ucfirst( $c_obligation ) ); ?>
+                        </span>
+                    </td>
+                    <td style="vertical-align:middle;font-size:12px;">
+                        <?php echo $age_cat_names ? esc_html( implode( ', ', $age_cat_names ) ) : esc_html__( 'All categories', 'sc-plugin' ); ?>
+                    </td>
+                    <td style="vertical-align:middle;font-size:12px;color:#50575e;max-width:260px;">
+                        <?php if ( $c_notes ) : ?>
+                            <span title="<?php echo esc_attr( $c_notes ); ?>">
+                                <?php echo esc_html( mb_strimwidth( $c_notes, 0, 120, '…' ) ); ?>
+                            </span>
+                        <?php else : ?>
+                            —
+                        <?php endif; ?>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+        </div>
+
+        <style>
+        .sc-competitions-table { min-width: 1300px; }
+        .sc-competitions-table td { vertical-align: middle; }
+        .sc-competitions-table td.column-primary,
+        .sc-competitions-table td:last-child {
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        /* Below 1500px, drop the secondary columns (Organizer, Season, Obligation,
+           Categories, Notes) so Date/Name/City/Type keep a readable, unsqueezed width. */
+        @media (max-width: 1500px) {
+            .sc-competitions-table {
+                min-width: 0;
+            }
+            .sc-competitions-table th:nth-child(n+5),
+            .sc-competitions-table td:nth-child(n+5) {
+                display: none;
+            }
+        }
+        </style>
+
+        <?php \SwimClub\Pagination::render_links(
+            remove_query_arg( 'paged' ), 'paged', $pagination['current_page'], $pagination['total_pages']
+        ); ?>
+
+    <?php endif; // competitions empty/populated ?>
+
+    <?php endif; // form / list ?>
+
+</div>

@@ -1,0 +1,147 @@
+// [sc_groups_schedule] — public/partials/sc-public-groups-schedule.php
+@use '../abstracts/variables' as *;
+
+.entry-content:has(.sc-groups-schedule),
+.post-content:has(.sc-groups-schedule),
+.page-content:has(.sc-groups-schedule) {
+  max-width: none;
+  width: 100%;
+  min-width: min($content-min-width, 100%);
+}
+
+.sc-groups-schedule {
+  .sc-gs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .sc-gs-card {
+    border: 1px solid $color-border;
+    border-radius: $radius-xl;
+    padding: 16px;
+    background: #fff;
+
+    &__title {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    &__schedule {
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    &__meta {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: $color-text-muted;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      .dashicons {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    &__members {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid $color-border-light;
+
+      &-title {
+        margin: 0 0 6px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        color: $color-text-muted;
+      }
+    }
+  }
+
+  .sc-gs-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: $radius-sm;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    background: $color-brand-tint-bg;
+    color: $color-brand;
+    margin-bottom: 8px;
+  }
+
+  .sc-gs-row {
+    margin: 0;
+  }
+
+  .sc-gs-week {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    th,
+    td {
+      border: 1px solid #edeef0;
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: $color-border-lighter;
+      color: $color-text-muted;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+
+    &__slot {
+      line-height: 1.5;
+      white-space: nowrap;
+
+      + .sc-gs-week__slot {
+        margin-top: 3px;
+      }
+    }
+  }
+
+  .sc-gs-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: $radius-sm;
+    background: $color-purple-bg;
+    color: $color-purple-text;
+    margin-right: 2px;
+    vertical-align: middle;
+  }
+
+  .sc-gs-muted {
+    color: $color-text-muted-alt;
+  }
+
+  .sc-gs-member-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    max-height: 220px;
+    overflow-y: auto;
+
+    li {
+      padding: 3px 0;
+      border-bottom: 1px solid $color-border-lighter;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<?php
+/**
+ * Equipment order CRUD (admin_post_sc_save_equipment_order,
+ * admin_post_sc_delete_equipment_order, admin_post_sc_update_order_status).
+ *
+ * @package SwimClub\Admin\Controllers
+ */
+
+namespace SwimClub\Admin\Controllers;
+
+defined( 'ABSPATH' ) || exit;
+
+class EquipmentOrderController extends Controller {
+
+    public function save(): void {
+        $this->verify_nonce_or_die( 'sc_equipment_order_nonce', 'sc_save_equipment_order' );
+        $this->require_cap_or_die( 'manage_sc_members' );
+
+        $member_id    = absint( $_POST['member_id'] ?? 0 );
+        $equipment_id = absint( $_POST['equipment_id'] ?? 0 );
+
+        if ( ! $member_id || ! get_post( $member_id ) ) {
+            wp_die( esc_html__( 'Invalid member.', 'sc-plugin' ) );
+        }
+        if ( ! $equipment_id || 'sc_equipment' !== get_post_type( $equipment_id ) ) {
+            wp_die( esc_html__( 'Please choose a club equipment item.', 'sc-plugin' ) );
+        }
+
+        \SwimClub\DB\EquipmentOrders::save( [
+            'member_id'      => $member_id,
+            'equipment_id'   => $equipment_id,
+            'quantity'       => max( 1, absint( $_POST['quantity'] ?? 1 ) ),
+            'purchase_date'  => sanitize_text_field( wp_unslash( $_POST['purchase_date'] ?? '' ) ),
+            'price'          => sanitize_text_field( wp_unslash( $_POST['price'] ?? '' ) ),
+            'notes'          => sanitize_text_field( wp_unslash( $_POST['notes'] ?? '' ) ),
+            'created_by'     => get_current_user_id(),
+        ] );
+
+        wp_safe_redirect( admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&order_saved=1" ) );
+        exit;
+    }
+
+    public function delete(): void {
+        $order_id  = absint( $_REQUEST['id'] ?? 0 );
+        $member_id = absint( $_REQUEST['member_id'] ?? 0 );
+        $back_to   = sanitize_key( $_REQUEST['back'] ?? '' );
+
+        if ( ! $order_id ) {
+            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+        }
+        $this->verify_request_nonce_or_die( 'sc_delete_equipment_order_' . $order_id );
+
+        if ( ! current_user_can( 'manage_sc_members' ) && ! current_user_can( 'manage_sc_equipment' ) ) {
+            wp_die( esc_html__( 'Insufficient permissions.', 'sc-plugin' ) );
+        }
+
+        \SwimClub\DB\EquipmentOrders::delete( $order_id );
+
+        if ( 'orders' === $back_to ) {
+            wp_safe_redirect( admin_url( 'admin.php?page=sc-orders&order_deleted=1' ) );
+        } else {
+            wp_safe_redirect( admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&order_deleted=1" ) );
+        }
+        exit;
+    }
+
+    public function update_status(): void {
+        $order_id = absint( $_POST['order_id'] ?? 0 );
+
+        if ( ! $order_id ) {
+            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+        }
+        $this->verify_nonce_or_die( 'sc_order_status_nonce', 'sc_update_order_status_' . $order_id );
+        $this->require_cap_or_die( 'manage_sc_equipment' );
+
+        $status = sanitize_key( wp_unslash( $_POST['status'] ?? '' ) );
+
+        if ( ! in_array( $status, \SwimClub\DB\EquipmentOrders::STATUSES, true ) ) {
+            wp_die( esc_html__( 'Invalid status.', 'sc-plugin' ) );
+        }
+
+        \SwimClub\DB\EquipmentOrders::update_status( $order_id, $status );
+
+        wp_safe_redirect( admin_url( 'admin.php?page=sc-orders&status_updated=1' ) );
+        exit;
+    }
+}
