@@ -6,6 +6,10 @@
     "require": {
         "php": ">=8.1"
     },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
     "autoload": {
         "psr-4": {
             "SwimClub\\Admin\\": "admin/",
@@ -15,6 +19,9 @@
     },
     "config": {
         "optimize-autoloader": true,
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
     }
 }

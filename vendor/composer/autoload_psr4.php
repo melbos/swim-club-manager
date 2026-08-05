@@ -9,4 +9,5 @@ return array(
     'SwimClub\\Public\\' => array($baseDir . '/public'),
     'SwimClub\\Admin\\' => array($baseDir . '/admin'),
     'SwimClub\\' => array($baseDir . '/includes'),
+    'PHPCSStandards\\Composer\\Plugin\\Installers\\PHPCodeSniffer\\' => array($vendorDir . '/dealerdirect/phpcodesniffer-composer-installer/src'),
 );

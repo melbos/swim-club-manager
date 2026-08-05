@@ -82,7 +82,7 @@ abstract class Controller {
 
             // phpcs:ignore WordPress.Security.NonceVerification.Missing -- caller's save() verifies the nonce via verify_nonce_or_die() before this runs.
             if ( isset( $_POST[ $key ] ) ) {
-                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- value is passed through the caller-supplied $sanitizer callback.
+                // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified by caller; value is passed through the caller-supplied $sanitizer callback.
                 update_post_meta( $post_id, $key, call_user_func( $sanitizer, wp_unslash( $_POST[ $key ] ) ) );
             } elseif ( $default_when_missing ) {
                 update_post_meta( $post_id, $key, call_user_func( $sanitizer, '' ) );

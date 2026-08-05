@@ -25,3 +25,12 @@ phpcs.xml.dist
 phpunit.xml
 phpunit.xml.dist
 tests
+
+# Dev-only Composer packages (phpcs/WPCS) — install with `composer install --no-dev`
+# before building a release archive so these aren't needed here, but excluded
+# as a backstop in case that's missed.
+vendor/bin
+vendor/squizlabs
+vendor/phpcsstandards
+vendor/wp-coding-standards
+vendor/dealerdirect
