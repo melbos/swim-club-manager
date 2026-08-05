@@ -69,7 +69,7 @@ class Shortcodes {
         }
 
         ob_start();
-        include SC_PLUGIN_DIR . 'public/partials/sc-public-groups-schedule.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-groups-schedule.php';
         return ob_get_clean();
     }
 
@@ -99,7 +99,7 @@ class Shortcodes {
         }
 
         ob_start();
-        include SC_PLUGIN_DIR . 'public/partials/sc-public-competition-calendar.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-competition-calendar.php';
         return ob_get_clean();
     }
 
@@ -153,7 +153,7 @@ class Shortcodes {
         }
 
         ob_start();
-        include SC_PLUGIN_DIR . 'public/partials/sc-public-equipment-catalog.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-equipment-catalog.php';
         return ob_get_clean();
     }
 
@@ -336,7 +336,7 @@ class Shortcodes {
         $members       = $pagination['items'];
 
         ob_start();
-        include SC_PLUGIN_DIR . 'public/partials/sc-public-member-list.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-member-list.php';
         return ob_get_clean();
     }
 
@@ -353,7 +353,7 @@ class Shortcodes {
         $rate = PostTypes\Member::attendance_rate( $member_id );
 
         ob_start();
-        include SC_PLUGIN_DIR . 'public/partials/sc-public-attendance-stats.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-attendance-stats.php';
         return ob_get_clean();
     }
 
@@ -371,7 +371,7 @@ class Shortcodes {
         $results_base_url = remove_query_arg( 'results_page' );
 
         ob_start();
-        include SC_PLUGIN_DIR . 'public/partials/sc-public-member-results.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-member-results.php';
         return ob_get_clean();
     }
 }

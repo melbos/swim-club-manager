@@ -47,9 +47,9 @@ final class Plugin {
         add_action( 'admin_init', static function () {
             $role         = get_role( 'administrator' );
             $caps_missing = ! $role || ! $role->has_cap( 'manage_sc_members' );
-            if ( $caps_missing || get_option( 'sc_caps_version' ) !== SC_VERSION ) {
+            if ( $caps_missing || get_option( 'sc_caps_version' ) !== SWIM_CLUB_MANAGER_VERSION ) {
                 Capabilities::install();
-                update_option( 'sc_caps_version', SC_VERSION );
+                update_option( 'sc_caps_version', SWIM_CLUB_MANAGER_VERSION );
                 if ( $caps_missing ) {
                     // The current user object was loaded before install ran.
                     // Redirect so the next request picks up the new caps.
@@ -59,7 +59,7 @@ final class Plugin {
             }
 
             // Create/upgrade custom tables (dbDelta is idempotent).
-            if ( get_option( 'sc_db_version' ) !== SC_DB_VERSION ) {
+            if ( get_option( 'sc_db_version' ) !== SWIM_CLUB_MANAGER_DB_VERSION ) {
                 Activator::create_tables();
             }
 
@@ -125,7 +125,7 @@ final class Plugin {
         add_action( 'admin_post_sc_save_competition_entry',   [ $competition_entries, 'save' ] );
         add_action( 'admin_post_sc_delete_competition_entry', [ $competition_entries, 'delete' ] );
         add_action( 'admin_post_sc_save_settings',          [ $settings, 'save' ] );
-        add_filter( 'plugin_action_links_' . SC_PLUGIN_BASE, [ $admin, 'add_action_links' ] );
+        add_filter( 'plugin_action_links_' . SWIM_CLUB_MANAGER_PLUGIN_BASE, [ $admin, 'add_action_links' ] );
 
         add_action( 'sc_close_overdue_orders', [ 'SwimClub\\DB\\EquipmentOrders', 'close_overdue_pending' ] );
 

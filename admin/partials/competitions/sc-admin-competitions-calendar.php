@@ -7,6 +7,39 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// ── Date formatting helper ────────────────────────────────────────────────────
+function swim_club_manager_format_date_range( string $start, string $end ): string {
+    if ( ! $start ) {
+        return '—';
+    }
+    $ds = DateTime::createFromFormat( 'Y-m-d', $start );
+    $de = DateTime::createFromFormat( 'Y-m-d', $end ?: $start );
+    if ( ! $ds ) {
+        return esc_html( $start );
+    }
+    if ( ! $de || $start === ( $end ?: $start ) ) {
+        return $ds->format( 'j. n. Y.' );
+    }
+    // Same month and year — compress.
+    if ( $ds->format( 'Y-m' ) === $de->format( 'Y-m' ) ) {
+        return $ds->format( 'j.' ) . '–' . $de->format( 'j. n. Y.' );
+    }
+    // Same year only.
+    if ( $ds->format( 'Y' ) === $de->format( 'Y' ) ) {
+        return $ds->format( 'j. n.' ) . ' – ' . $de->format( 'j. n. Y.' );
+    }
+    return $ds->format( 'j. n. Y.' ) . ' – ' . $de->format( 'j. n. Y.' );
+}
+
+/**
+ * Rendered inside a function (not top-level script code) so its variables are
+ * function-local rather than global scope — exempting them from Plugin
+ * Check's NamingConventions.PrefixAllGlobals sniff, which only concerns
+ * actual global declarations; these are genuinely local to this one render
+ * call, not shared/global state.
+ */
+function swim_club_manager_render_competitions_calendar(): void {
+
 // Read-only page (filters/pagination/tabs only); result intentionally unused —
 // satisfies Plugin Check's NonceVerification.Recommended sniff without gating
 // a real action, since there's nothing state-changing here to protect.
@@ -73,29 +106,6 @@ if ( is_wp_error( $all_age_categories ) ) {
     $all_age_categories = [];
 }
 
-// ── Date formatting helper ────────────────────────────────────────────────────
-function sc_format_date_range( string $start, string $end ): string {
-    if ( ! $start ) {
-        return '—';
-    }
-    $ds = DateTime::createFromFormat( 'Y-m-d', $start );
-    $de = DateTime::createFromFormat( 'Y-m-d', $end ?: $start );
-    if ( ! $ds ) {
-        return esc_html( $start );
-    }
-    if ( ! $de || $start === ( $end ?: $start ) ) {
-        return $ds->format( 'j. n. Y.' );
-    }
-    // Same month and year — compress.
-    if ( $ds->format( 'Y-m' ) === $de->format( 'Y-m' ) ) {
-        return $ds->format( 'j.' ) . '–' . $de->format( 'j. n. Y.' );
-    }
-    // Same year only.
-    if ( $ds->format( 'Y' ) === $de->format( 'Y' ) ) {
-        return $ds->format( 'j. n.' ) . ' – ' . $de->format( 'j. n. Y.' );
-    }
-    return $ds->format( 'j. n. Y.' ) . ' – ' . $de->format( 'j. n. Y.' );
-}
 ?>
 <div class="wrap sc-admin">
 
@@ -529,7 +539,7 @@ function sc_format_date_range( string $start, string $end ): string {
                     $type_label  = $type_labels[ $c_type ] ?? ucfirst( $c_type );
                     $type_style  = $type_styles[ $c_type ] ?? 'background:#f0f0f1;color:#50575e;border-color:#c3c4c7;';
 
-                    $date_display = sc_format_date_range( $c_start, $c_end );
+                    $date_display = swim_club_manager_format_date_range( $c_start, $c_end );
 
                     // Past competitions are dimmed.
                     $today    = current_time( 'Y-m-d' );
@@ -645,3 +655,6 @@ function sc_format_date_range( string $start, string $end ): string {
     <?php endif; // form / list ?>
 
 </div>
+    <?php
+}
+swim_club_manager_render_competitions_calendar();

@@ -21,16 +21,16 @@ class Admin {
         }
         wp_enqueue_style(
             'sc-admin',
-            SC_PLUGIN_URL . 'admin/css/sc-admin.css',
+            SWIM_CLUB_MANAGER_PLUGIN_URL . 'admin/css/sc-admin.css',
             [],
-            SC_VERSION
+            SWIM_CLUB_MANAGER_VERSION
         );
         foreach ( [ 'members', 'dashboard', 'attendance' ] as $component ) {
             wp_enqueue_style(
                 "sc-admin-{$component}",
-                SC_PLUGIN_URL . "admin/css/sc-admin-{$component}.css",
+                SWIM_CLUB_MANAGER_PLUGIN_URL . "admin/css/sc-admin-{$component}.css",
                 [ 'sc-admin' ],
-                SC_VERSION
+                SWIM_CLUB_MANAGER_VERSION
             );
         }
     }
@@ -41,9 +41,9 @@ class Admin {
         }
         wp_enqueue_script(
             'sc-admin',
-            SC_PLUGIN_URL . 'admin/js/sc-admin.js',
+            SWIM_CLUB_MANAGER_PLUGIN_URL . 'admin/js/sc-admin.js',
             [ 'jquery', 'wp-i18n' ],
-            SC_VERSION,
+            SWIM_CLUB_MANAGER_VERSION,
             true
         );
         wp_set_script_translations( 'sc-admin', 'swim-club-manager' );
@@ -197,7 +197,7 @@ class Admin {
     // ── Helpers ───────────────────────────────────────────────────────────────
 
     private function render_partial( string $template ): void {
-        $file = SC_PLUGIN_DIR . "admin/partials/{$template}.php";
+        $file = SWIM_CLUB_MANAGER_PLUGIN_DIR . "admin/partials/{$template}.php";
         if ( file_exists( $file ) ) {
             include $file;
         }

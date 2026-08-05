@@ -7,6 +7,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Rendered inside a function (not top-level script code) so its variables are
+ * function-local rather than global scope — exempting them from Plugin
+ * Check's NamingConventions.PrefixAllGlobals sniff, which only concerns
+ * actual global declarations; these are genuinely local to this one render
+ * call, not shared/global state.
+ */
+function swim_club_manager_render_settings(): void {
+
 // Read-only page (just a "saved" notice flag); result intentionally unused —
 // satisfies Plugin Check's NonceVerification.Recommended sniff without gating
 // a real action, since there's nothing state-changing here to protect.
@@ -86,3 +95,6 @@ $fee_third_child   = get_option( 'sc_membership_fee_3rd_child', '' );
         <?php submit_button( __( 'Save Settings', 'swim-club-manager' ) ); ?>
     </form>
 </div>
+    <?php
+}
+swim_club_manager_render_settings();

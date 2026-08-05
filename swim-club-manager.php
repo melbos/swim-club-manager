@@ -20,28 +20,28 @@ defined( 'ABSPATH' ) || exit;
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-define( 'SC_VERSION',     '1.2.0' );
-define( 'SC_PLUGIN_FILE', __FILE__ );
-define( 'SC_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
-define( 'SC_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );
-define( 'SC_PLUGIN_BASE', plugin_basename( __FILE__ ) );
-define( 'SC_DB_VERSION',  '1.0.4' );
+define( 'SWIM_CLUB_MANAGER_VERSION',     '1.2.0' );
+define( 'SWIM_CLUB_MANAGER_PLUGIN_FILE', __FILE__ );
+define( 'SWIM_CLUB_MANAGER_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
+define( 'SWIM_CLUB_MANAGER_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );
+define( 'SWIM_CLUB_MANAGER_PLUGIN_BASE', plugin_basename( __FILE__ ) );
+define( 'SWIM_CLUB_MANAGER_DB_VERSION',  '1.0.4' );
 
 // ─── Autoloader ──────────────────────────────────────────────────────────────
 
-require_once SC_PLUGIN_DIR . 'vendor/autoload.php';
+require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'vendor/autoload.php';
 
 // ─── Activation / Deactivation / Uninstall ───────────────────────────────────
 // Callbacks are only invoked once WordPress fires the (de)activation hook,
 // by which point the Composer autoloader above has long been loaded —
 // no explicit require needed.
 register_activation_hook(
-    SC_PLUGIN_FILE,
+    SWIM_CLUB_MANAGER_PLUGIN_FILE,
     [ 'SwimClub\\Activator', 'activate' ]
 );
 
 register_deactivation_hook(
-    SC_PLUGIN_FILE,
+    SWIM_CLUB_MANAGER_PLUGIN_FILE,
     [ 'SwimClub\\Deactivator', 'deactivate' ]
 );
 
@@ -54,8 +54,8 @@ register_deactivation_hook(
  *
  * @return SwimClub\Plugin
  */
-function sc_plugin(): SwimClub\Plugin {
+function swim_club_manager(): SwimClub\Plugin {
     return SwimClub\Plugin::instance();
 }
 
-add_action( 'plugins_loaded', 'sc_plugin' );
+add_action( 'plugins_loaded', 'swim_club_manager' );

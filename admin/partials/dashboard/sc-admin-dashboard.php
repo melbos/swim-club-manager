@@ -262,7 +262,7 @@ if ( $has_groups && $has_members ) {
                 <ul class="sc-dash__info-list">
                     <li>
                         <span><?php esc_html_e( 'Version', 'swim-club-manager' ); ?></span>
-                        <strong><?php echo esc_html( SC_VERSION ); ?></strong>
+                        <strong><?php echo esc_html( SWIM_CLUB_MANAGER_VERSION ); ?></strong>
                     </li>
                     <li>
                         <span><?php esc_html_e( 'Active season', 'swim-club-manager' ); ?></span>

@@ -9,5 +9,5 @@
     <?php
         $results             = \SwimClub\DB\CompetitionEntries::get_personal_bests( $member_id );
         $results_base_url    = admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&tab=results" );
-        include SC_PLUGIN_DIR . 'public/partials/sc-public-member-results.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-member-results.php';
     ?>

@@ -27,7 +27,7 @@ class PublicAssets {
      * contains one of our shortcodes — most pages on the site won't.
      */
     public function enqueue_styles(): void {
-        wp_register_style( 'sc-public', SC_PLUGIN_URL . 'public/css/public.css', [], SC_VERSION );
+        wp_register_style( 'sc-public', SWIM_CLUB_MANAGER_PLUGIN_URL . 'public/css/public.css', [], SWIM_CLUB_MANAGER_VERSION );
 
         $post = get_post();
         if ( ! $post ) {

@@ -118,7 +118,7 @@ class Activator {
             dbDelta( $query );
         }
 
-        update_option( 'sc_db_version', SC_DB_VERSION );
+        update_option( 'sc_db_version', SWIM_CLUB_MANAGER_DB_VERSION );
     }
 
     // ── Seed taxonomy terms ───────────────────────────────────────────────────
@@ -195,7 +195,7 @@ class Activator {
         add_option( 'sc_club_name',        '' );
         add_option( 'sc_club_email',       '' );
         add_option( 'sc_currency',         'EUR' );
-        add_option( 'sc_version',          SC_VERSION );
+        add_option( 'sc_version',          SWIM_CLUB_MANAGER_VERSION );
         add_option( 'sc_membership_fee',            '' );
         add_option( 'sc_membership_fee_2nd_child',  '' );
         add_option( 'sc_membership_fee_3rd_child',  '' );
