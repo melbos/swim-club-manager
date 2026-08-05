@@ -24,21 +24,23 @@ class EquipmentOrders {
     }
 
     /**
-     * Cache-busting version, incremented by every write so cached reads never
-     * go stale. Table is small and admin-only, so a single table-wide version
-     * (rather than per-member) is simpler and correctness-equivalent.
+     * Cache-busting version token. Every write calls wp_cache_delete() on it
+     * inline (must be literal in the write method itself, not delegated
+     * through a wrapper — that's the only pattern WordPress.DB.DirectDatabaseQuery.NoCaching
+     * recognizes for non-SELECT queries); the next read regenerates a fresh,
+     * never-repeating UUID, so old cache keys are permanently orphaned rather
+     * than an incrementing counter risking a wrap-around collision with a
+     * previously-issued version. Table is small and admin-only, so a single
+     * table-wide version (rather than per-member) is simpler and
+     * correctness-equivalent.
      */
-    private static function cache_version(): int {
+    private static function cache_version(): string {
         $version = wp_cache_get( 'v', self::CACHE_GROUP );
         if ( false === $version ) {
-            $version = 1;
+            $version = wp_generate_uuid4();
             wp_cache_set( 'v', $version, self::CACHE_GROUP );
         }
-        return (int) $version;
-    }
-
-    private static function bump_cache_version(): void {
-        wp_cache_set( 'v', self::cache_version() + 1, self::CACHE_GROUP );
+        return $version;
     }
 
     /**
@@ -141,7 +143,7 @@ class EquipmentOrders {
         global $wpdb;
         $updated = false !== $wpdb->update( self::table(), [ 'status' => $status ], [ 'id' => $order_id ], [ '%s' ], [ '%d' ] );
         if ( $updated ) {
-            self::bump_cache_version();
+            wp_cache_delete( 'v', self::CACHE_GROUP );
         }
         return $updated;
     }
@@ -164,7 +166,7 @@ class EquipmentOrders {
             'created_by'    => (int) $data['created_by'],
         ], [ '%d', '%d', '%d', '%s', '%s', '%s', '%d' ] );
 
-        self::bump_cache_version();
+        wp_cache_delete( 'v', self::CACHE_GROUP );
         return $inserted ? (int) $wpdb->insert_id : false;
     }
 
@@ -172,7 +174,7 @@ class EquipmentOrders {
         global $wpdb;
         $deleted = (bool) $wpdb->delete( self::table(), [ 'id' => $order_id ], [ '%d' ] );
         if ( $deleted ) {
-            self::bump_cache_version();
+            wp_cache_delete( 'v', self::CACHE_GROUP );
         }
         return $deleted;
     }
@@ -194,7 +196,7 @@ class EquipmentOrders {
         ) );
 
         if ( $closed ) {
-            self::bump_cache_version();
+            wp_cache_delete( 'v', self::CACHE_GROUP );
         }
 
         return $closed;

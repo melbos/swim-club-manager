@@ -40,42 +40,36 @@ class Attendance {
     }
 
     /**
-     * Cache-busting version for a member's attendance records — incremented
-     * by save() so cached rate lookups (Member::attendance_rate*()) can key
-     * off it instead of being invalidated by exact date range.
+     * Cache-busting version token for a member's attendance records. save()
+     * calls wp_cache_delete() on it inline (must be literal in the write
+     * method itself, not delegated through a wrapper — that's the only
+     * pattern WordPress.DB.DirectDatabaseQuery.NoCaching recognizes for
+     * non-SELECT queries); the next read regenerates a fresh, never-repeating
+     * UUID, so old cache keys (Member::attendance_rate*(), get_for_member())
+     * are permanently orphaned rather than an incrementing counter risking a
+     * wrap-around collision with a previously-issued version.
      */
-    public static function cache_version( int $member_id ): int {
+    public static function cache_version( int $member_id ): string {
         $version = wp_cache_get( $member_id, self::CACHE_GROUP );
         if ( false === $version ) {
-            $version = 1;
+            $version = wp_generate_uuid4();
             wp_cache_set( $member_id, $version, self::CACHE_GROUP );
         }
-        return (int) $version;
-    }
-
-    private static function bump_cache_version( int $member_id ): void {
-        $version = self::cache_version( $member_id );
-        wp_cache_set( $member_id, $version + 1, self::CACHE_GROUP );
+        return $version;
     }
 
     /**
-     * Cache-busting version for this class's own read methods (get(),
-     * get_for_member(), recent_dates(), session_summary()) — distinct from
-     * cache_version( $member_id ) above, which is per-member and used only by
-     * Member::attendance_rate*(). This one is table-wide since those methods
-     * aren't all scoped to a single member.
+     * Same as cache_version( $member_id ) above, but table-wide for this
+     * class's own read methods (get(), recent_dates(), session_summary(),
+     * has_any()) that aren't scoped to a single member.
      */
-    private static function global_cache_version(): int {
+    private static function global_cache_version(): string {
         $version = wp_cache_get( 'global', self::CACHE_GROUP );
         if ( false === $version ) {
-            $version = 1;
+            $version = wp_generate_uuid4();
             wp_cache_set( 'global', $version, self::CACHE_GROUP );
         }
-        return (int) $version;
-    }
-
-    private static function bump_global_cache_version(): void {
-        wp_cache_set( 'global', self::global_cache_version() + 1, self::CACHE_GROUP );
+        return $version;
     }
 
     /**
@@ -132,10 +126,10 @@ class Attendance {
                 'created_by'   => $user_id,
             ], [ '%d', '%d', '%s', '%s', '%s', '%d' ] );
 
-            self::bump_cache_version( (int) $member_id );
+            wp_cache_delete( (int) $member_id, self::CACHE_GROUP );
         }
 
-        self::bump_global_cache_version();
+        wp_cache_delete( 'global', self::CACHE_GROUP );
     }
 
     /**

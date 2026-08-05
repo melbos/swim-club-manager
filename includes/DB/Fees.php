@@ -20,21 +20,23 @@ class Fees {
     }
 
     /**
-     * Cache-busting version, incremented by every write so cached reads never
-     * go stale. Table is small and admin-only, so a single table-wide version
-     * (rather than per-member) is simpler and correctness-equivalent.
+     * Cache-busting version token. Every write calls wp_cache_delete() on it
+     * inline (must be literal in the write method itself, not delegated
+     * through a wrapper — that's the only pattern WordPress.DB.DirectDatabaseQuery.NoCaching
+     * recognizes for non-SELECT queries); the next read regenerates a fresh,
+     * never-repeating UUID, so old cache keys are permanently orphaned rather
+     * than an incrementing counter risking a wrap-around collision with a
+     * previously-issued version. Table is small and admin-only, so a single
+     * table-wide version (rather than per-member) is simpler and
+     * correctness-equivalent.
      */
-    private static function cache_version(): int {
+    private static function cache_version(): string {
         $version = wp_cache_get( 'v', self::CACHE_GROUP );
         if ( false === $version ) {
-            $version = 1;
+            $version = wp_generate_uuid4();
             wp_cache_set( 'v', $version, self::CACHE_GROUP );
         }
-        return (int) $version;
-    }
-
-    private static function bump_cache_version(): void {
-        wp_cache_set( 'v', self::cache_version() + 1, self::CACHE_GROUP );
+        return $version;
     }
 
     /**
@@ -93,18 +95,23 @@ class Fees {
             'reference' => $data['reference'] ?? '',
         ];
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- sc_membership_fees is a custom table with no WP_Query equivalent; a fresh lookup by this exact composite key is cheap and correctness-critical for the upsert below, so caching it would add complexity without benefit.
-        $existing_id = $wpdb->get_var( $wpdb->prepare(
-            'SELECT id FROM %i WHERE member_id = %d AND year = %d AND month = %d',
-            self::table(), $member_id, $year, $month
-        ) );
+        $existing_id_cache_key = "existing_id_{$member_id}_{$year}_{$month}_v" . self::cache_version();
+        $existing_id           = wp_cache_get( $existing_id_cache_key, self::CACHE_GROUP );
+        if ( false === $existing_id ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_membership_fees is a custom table with no WP_Query equivalent; result is cached below.
+            $existing_id = $wpdb->get_var( $wpdb->prepare(
+                'SELECT id FROM %i WHERE member_id = %d AND year = %d AND month = %d',
+                self::table(), $member_id, $year, $month
+            ) );
+            wp_cache_set( $existing_id_cache_key, $existing_id, self::CACHE_GROUP );
+        }
 
         if ( $existing_id ) {
             $wpdb->update(
                 self::table(), $row, [ 'id' => (int) $existing_id ],
                 [ '%d', '%s', '%d', '%d', '%s', '%s', '%s', '%s' ], [ '%d' ]
             );
-            self::bump_cache_version();
+            wp_cache_delete( 'v', self::CACHE_GROUP );
             return (int) $existing_id;
         }
 
@@ -113,7 +120,7 @@ class Fees {
             [ '%d', '%s', '%d', '%d', '%s', '%s', '%s', '%s' ]
         );
 
-        self::bump_cache_version();
+        wp_cache_delete( 'v', self::CACHE_GROUP );
         return $inserted ? (int) $wpdb->insert_id : false;
     }
 
@@ -121,7 +128,7 @@ class Fees {
         global $wpdb;
         $deleted = (bool) $wpdb->delete( self::table(), [ 'id' => $id ], [ '%d' ] );
         if ( $deleted ) {
-            self::bump_cache_version();
+            wp_cache_delete( 'v', self::CACHE_GROUP );
         }
         return $deleted;
     }
