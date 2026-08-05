@@ -18,7 +18,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * $wpdb/wp_cache_* calls together at top-level file scope the way it does
  * inside a function.
  */
-function sc_plugin_uninstall(): void {
+function swim_club_manager_uninstall(): void {
     global $wpdb;
 
     // Drop custom tables, flushing each one's cache-version token so no
@@ -54,5 +54,5 @@ function sc_plugin_uninstall(): void {
     remove_role( 'sc_trainer' );
     remove_role( 'sc_parent' );
 }
-sc_plugin_uninstall();
+swim_club_manager_uninstall();
 

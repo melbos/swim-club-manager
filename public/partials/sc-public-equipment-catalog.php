@@ -9,6 +9,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Rendered inside a function (not top-level script code) so its variables are
+ * function-local rather than global scope — exempting them from Plugin
+ * Check's NamingConventions.PrefixAllGlobals sniff. $items is passed in
+ * explicitly since a function's scope doesn't automatically inherit the
+ * including method's local variables the way top-level script code would.
+ *
+ * @param array<\WP_Post> $items
+ */
+function swim_club_manager_render_equipment_catalog( array $items ): void {
+
 // Read-only page (just a post-redirect "order sent" notice flag); result
 // intentionally unused — satisfies Plugin Check's NonceVerification.Recommended
 // sniff without gating a real action, since there's nothing state-changing here
@@ -161,3 +172,6 @@ $order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) :
     </script>
 
 </div>
+<?php
+}
+swim_club_manager_render_equipment_catalog( $items );

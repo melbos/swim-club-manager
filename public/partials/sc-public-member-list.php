@@ -5,13 +5,27 @@
  * Staff-only: Shortcodes::member_list() already requires manage_sc_members
  * before this partial is ever included, so no capability check happens here.
  *
- * Expects $members (array<WP_Post>), $atts, $pagination and $list_base_url
- * in scope from Shortcodes::member_list().
+ * Expects $members (array<WP_Post>), $pagination and $list_base_url in scope
+ * from Shortcodes::member_list().
  *
  * @package SwimClub\Public
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Rendered inside a function (not top-level script code) so its variables are
+ * function-local rather than global scope — exempting them from Plugin
+ * Check's NamingConventions.PrefixAllGlobals sniff. The three inputs above
+ * are passed in explicitly since a function's scope doesn't automatically
+ * inherit the including method's local variables the way top-level script
+ * code would.
+ *
+ * @param array<\WP_Post> $members
+ * @param array           $pagination
+ * @param string          $list_base_url
+ */
+function swim_club_manager_render_member_list( array $members, array $pagination, string $list_base_url ): void {
 
 $statuses = [
     'active'   => __( 'Active',   'swim-club-manager' ),
@@ -97,3 +111,6 @@ $attendance_month_label = date_i18n( 'F Y', strtotime( $attendance_month . '-01'
     <?php endif; ?>
 
 </div>
+<?php
+}
+swim_club_manager_render_member_list( $members, $pagination, $list_base_url );

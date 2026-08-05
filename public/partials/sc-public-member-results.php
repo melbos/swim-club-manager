@@ -4,13 +4,28 @@
  * shortcode and the "Results" tab on the admin member edit page.
  *
  * Expects in scope:
- *   $member_id (int)
- *   $results   (array) — SwimClub\DB\CompetitionEntries::get_personal_bests() output
+ *   $member_id         (int)
+ *   $results           (array) — SwimClub\DB\CompetitionEntries::get_personal_bests() output
+ *   $results_base_url  (string) — base URL for the pagination links below
  *
  * @package SwimClub\Public
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Rendered inside a function (not top-level script code) so its variables are
+ * function-local rather than global scope — exempting them from Plugin
+ * Check's NamingConventions.PrefixAllGlobals sniff. The three inputs above
+ * are passed in explicitly since a function's scope doesn't automatically
+ * inherit the including method's local variables the way top-level script
+ * code would.
+ *
+ * @param int    $member_id
+ * @param array  $results
+ * @param string $results_base_url
+ */
+function swim_club_manager_render_member_results( int $member_id, array $results, string $results_base_url ): void {
 
 $pool_length_labels = [
     '50' => __( '50m Pool', 'swim-club-manager' ),
@@ -210,3 +225,6 @@ $relays_pagination = \SwimClub\Pagination::slice(
 
 
 </div>
+    <?php
+}
+swim_club_manager_render_member_results( $member_id, $results, $results_base_url );
