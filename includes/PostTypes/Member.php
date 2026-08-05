@@ -306,6 +306,14 @@ class Member {
         $start = ( (int) $y1 ) . '-09-01';
         $end   = ( (int) $y1 + 1 ) . '-08-31';
 
+        $version   = \SwimClub\DB\Attendance::cache_version( $member_id );
+        $cache_key = "rate_{$member_id}_v{$version}_{$start}_{$end}";
+        $cached    = wp_cache_get( $cache_key, \SwimClub\DB\Attendance::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return (float) $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached above.
         $total = (int) $wpdb->get_var( $wpdb->prepare(
             "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
 			 WHERE member_id = %d AND session_date BETWEEN %s AND %s",
@@ -313,16 +321,21 @@ class Member {
         ) );
 
         if ( ! $total ) {
+            wp_cache_set( $cache_key, 0.0, \SwimClub\DB\Attendance::CACHE_GROUP );
             return 0.0;
         }
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached above.
         $present = (int) $wpdb->get_var( $wpdb->prepare(
             "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
 			 WHERE member_id = %d AND session_date BETWEEN %s AND %s AND status = 'present'",
             $member_id, $start, $end
         ) );
 
-        return round( ( $present / $total ) * 100, 1 );
+        $rate = round( ( $present / $total ) * 100, 1 );
+        wp_cache_set( $cache_key, $rate, \SwimClub\DB\Attendance::CACHE_GROUP );
+
+        return $rate;
     }
 
     /**
@@ -350,6 +363,14 @@ class Member {
         $start = $month . '-01';
         $end   = gmdate( 'Y-m-t', strtotime( $start ) );
 
+        $version   = \SwimClub\DB\Attendance::cache_version( $member_id );
+        $cache_key = "rate_{$member_id}_v{$version}_{$start}_{$end}";
+        $cached    = wp_cache_get( $cache_key, \SwimClub\DB\Attendance::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return (float) $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached above.
         $total = (int) $wpdb->get_var( $wpdb->prepare(
             "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
 				 WHERE member_id = %d AND session_date BETWEEN %s AND %s",
@@ -357,16 +378,21 @@ class Member {
         ) );
 
         if ( ! $total ) {
+            wp_cache_set( $cache_key, 0.0, \SwimClub\DB\Attendance::CACHE_GROUP );
             return 0.0;
         }
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached above.
         $present = (int) $wpdb->get_var( $wpdb->prepare(
             "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
 				 WHERE member_id = %d AND session_date BETWEEN %s AND %s AND status = 'present'",
             $member_id, $start, $end
         ) );
 
-        return round( ( $present / $total ) * 100, 1 );
+        $rate = round( ( $present / $total ) * 100, 1 );
+        wp_cache_set( $cache_key, $rate, \SwimClub\DB\Attendance::CACHE_GROUP );
+
+        return $rate;
     }
 
     /**

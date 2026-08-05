@@ -11,9 +11,30 @@ defined( 'ABSPATH' ) || exit;
 
 class Attendance {
 
+    const CACHE_GROUP = 'sc_attendance';
+
     private static function table(): string {
         global $wpdb;
         return $wpdb->prefix . 'sc_attendance';
+    }
+
+    /**
+     * Cache-busting version for a member's attendance records — incremented
+     * by save() so cached rate lookups (Member::attendance_rate*()) can key
+     * off it instead of being invalidated by exact date range.
+     */
+    public static function cache_version( int $member_id ): int {
+        $version = wp_cache_get( $member_id, self::CACHE_GROUP );
+        if ( false === $version ) {
+            $version = 1;
+            wp_cache_set( $member_id, $version, self::CACHE_GROUP );
+        }
+        return (int) $version;
+    }
+
+    private static function bump_cache_version( int $member_id ): void {
+        $version = self::cache_version( $member_id );
+        wp_cache_set( $member_id, $version + 1, self::CACHE_GROUP );
     }
 
     /**
@@ -60,6 +81,8 @@ class Attendance {
                 'note'         => sanitize_text_field( $data['note'] ?? '' ),
                 'created_by'   => $user_id,
             ], [ '%d', '%d', '%s', '%s', '%s', '%d' ] );
+
+            self::bump_cache_version( (int) $member_id );
         }
     }
 
