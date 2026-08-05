@@ -80,7 +80,9 @@ abstract class Controller {
                 continue;
             }
 
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- caller's save() verifies the nonce via verify_nonce_or_die() before this runs.
             if ( isset( $_POST[ $key ] ) ) {
+                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- value is passed through the caller-supplied $sanitizer callback.
                 update_post_meta( $post_id, $key, call_user_func( $sanitizer, wp_unslash( $_POST[ $key ] ) ) );
             } elseif ( $default_when_missing ) {
                 update_post_meta( $post_id, $key, call_user_func( $sanitizer, '' ) );
@@ -97,6 +99,7 @@ abstract class Controller {
      * @param string $redirect_url         Where to send the admin after deletion.
      */
     protected function delete_post_and_redirect( string $nonce_action_prefix, string $capability, string $redirect_url ): void {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce is verified immediately below via verify_request_nonce_or_die().
         $id = absint( $_REQUEST['id'] ?? 0 );
 
         if ( ! $id ) {
