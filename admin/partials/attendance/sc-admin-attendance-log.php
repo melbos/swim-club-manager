@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $group_id = isset( $_GET['group_id'] ) ? absint( $_GET['group_id'] )          : 0;
-$date     = isset( $_GET['date'] )     ? sanitize_text_field( $_GET['date'] ) : wp_date( 'Y-m-d' );
+$date     = isset( $_GET['date'] )     ? sanitize_text_field( wp_unslash( $_GET['date'] ) ) : wp_date( 'Y-m-d' );
 
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
     $date = wp_date( 'Y-m-d' );
