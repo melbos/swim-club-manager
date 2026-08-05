@@ -2,13 +2,24 @@
 /**
  * Public groups & schedules — [sc_groups_schedule] shortcode output.
  *
- * Expects $groups (array<WP_Post>) and $atts in scope from
+ * Expects $groups (array<WP_Post>) in scope from
  * Shortcodes::groups_schedule().
  *
  * @package SwimClub\Public
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Rendered inside a function (not top-level script code) so its variables are
+ * function-local rather than global scope — exempting them from Plugin
+ * Check's NamingConventions.PrefixAllGlobals sniff. $groups is passed in
+ * explicitly since a function's scope doesn't automatically inherit the
+ * including method's local variables the way top-level script code would.
+ *
+ * @param array<\WP_Post> $groups
+ */
+function swim_club_manager_render_groups_schedule_public( array $groups ): void {
 
 $days_map = [
     'mon' => __( 'Mon', 'swim-club-manager' ),
@@ -161,3 +172,6 @@ $days_map = [
     </div>
 
 </div>
+    <?php
+}
+swim_club_manager_render_groups_schedule_public( $groups );

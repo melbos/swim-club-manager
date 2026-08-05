@@ -2,13 +2,24 @@
 /**
  * Public competition calendar — [sc_competition_calendar] shortcode output.
  *
- * Expects $competitions (array<WP_Post>) and $atts in scope from
+ * Expects $competitions (array<WP_Post>) in scope from
  * Shortcodes::competition_calendar().
  *
  * @package SwimClub\Public
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Rendered inside a function (not top-level script code) so its variables are
+ * function-local rather than global scope — exempting them from Plugin
+ * Check's NamingConventions.PrefixAllGlobals sniff. $competitions is passed
+ * in explicitly since a function's scope doesn't automatically inherit the
+ * including method's local variables the way top-level script code would.
+ *
+ * @param array<\WP_Post> $competitions
+ */
+function swim_club_manager_render_competition_calendar( array $competitions ): void {
 
 $type_labels = [
     'local'         => __( 'Local',         'swim-club-manager' ),
@@ -92,3 +103,6 @@ $today = current_time( 'Y-m-d' );
     </table>
 
 </div>
+    <?php
+}
+swim_club_manager_render_competition_calendar( $competitions );
