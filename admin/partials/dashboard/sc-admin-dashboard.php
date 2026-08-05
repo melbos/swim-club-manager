@@ -43,10 +43,7 @@ $has_groups    = $total_groups > 0;
 $has_members   = $total_members > 0;
 $has_attended  = false;
 if ( $has_groups && $has_members ) {
-    global $wpdb;
-    $has_attended = (bool) $wpdb->get_var(
-        "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance LIMIT 1"
-    );
+    $has_attended = \SwimClub\DB\Attendance::has_any();
 }
 ?>
 

@@ -14,10 +14,29 @@ class CompetitionEntries {
 
     const FEE_STATUSES  = [ 'pending', 'paid', 'waived' ];
     const POOL_LENGTHS  = [ '25', '50' ];
+    const CACHE_GROUP   = 'sc_competition_entries';
 
     private static function table(): string {
         global $wpdb;
         return $wpdb->prefix . 'sc_competition_entries';
+    }
+
+    /**
+     * Cache-busting version, incremented by every write so cached reads never
+     * go stale. Table is small and admin-only, so a single table-wide version
+     * (rather than per-member) is simpler and correctness-equivalent.
+     */
+    private static function cache_version(): int {
+        $version = wp_cache_get( 'v', self::CACHE_GROUP );
+        if ( false === $version ) {
+            $version = 1;
+            wp_cache_set( 'v', $version, self::CACHE_GROUP );
+        }
+        return (int) $version;
+    }
+
+    private static function bump_cache_version(): void {
+        wp_cache_set( 'v', self::cache_version() + 1, self::CACHE_GROUP );
     }
 
     /**
@@ -29,6 +48,13 @@ class CompetitionEntries {
     public static function get_for_member( int $member_id ): array {
         global $wpdb;
 
+        $cache_key = "get_for_member_{$member_id}_v" . self::cache_version();
+        $cached    = wp_cache_get( $cache_key, self::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_competition_entries is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             "SELECT e.*, p.post_title AS competition_title, pm.meta_value AS competition_date
              FROM %i e
@@ -39,7 +65,10 @@ class CompetitionEntries {
             self::table(), $member_id
         ), ARRAY_A );
 
-        return array_map( [ self::class, 'hydrate' ], $rows );
+        $result = array_map( [ self::class, 'hydrate' ], $rows );
+
+        wp_cache_set( $cache_key, $result, self::CACHE_GROUP );
+        return $result;
     }
 
     /**
@@ -203,6 +232,7 @@ class CompetitionEntries {
             'notes'          => $data['notes'] ?? '',
         ];
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- sc_competition_entries is a custom table with no WP_Query equivalent; a fresh lookup by this exact composite key is cheap and correctness-critical for the upsert below, so caching it would add complexity without benefit.
         $existing_id = $wpdb->get_var( $wpdb->prepare(
             'SELECT id FROM %i WHERE member_id = %d AND competition_id = %d',
             self::table(), $member_id, $competition_id
@@ -212,6 +242,7 @@ class CompetitionEntries {
 
         if ( $existing_id ) {
             $wpdb->update( self::table(), $row, [ 'id' => (int) $existing_id ], $formats, [ '%d' ] );
+            self::bump_cache_version();
             return (int) $existing_id;
         }
 
@@ -220,12 +251,17 @@ class CompetitionEntries {
 
         $inserted = $wpdb->insert( self::table(), $row, $formats );
 
+        self::bump_cache_version();
         return $inserted ? (int) $wpdb->insert_id : false;
     }
 
     public static function delete( int $id ): bool {
         global $wpdb;
-        return (bool) $wpdb->delete( self::table(), [ 'id' => $id ], [ '%d' ] );
+        $deleted = (bool) $wpdb->delete( self::table(), [ 'id' => $id ], [ '%d' ] );
+        if ( $deleted ) {
+            self::bump_cache_version();
+        }
+        return $deleted;
     }
 
     private static function hydrate( array $row ): array {

@@ -19,6 +19,27 @@ class Attendance {
     }
 
     /**
+     * Whether any attendance has ever been logged — used by the dashboard's
+     * setup checklist, not scoped to a member/group so it uses the table-wide
+     * cache version.
+     */
+    public static function has_any(): bool {
+        global $wpdb;
+
+        $cache_key = 'has_any_v' . self::global_cache_version();
+        $cached    = wp_cache_get( $cache_key, self::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return (bool) $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
+        $result = (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i LIMIT 1', self::table() ) );
+
+        wp_cache_set( $cache_key, $result, self::CACHE_GROUP );
+        return $result;
+    }
+
+    /**
      * Cache-busting version for a member's attendance records — incremented
      * by save() so cached rate lookups (Member::attendance_rate*()) can key
      * off it instead of being invalidated by exact date range.
@@ -38,6 +59,26 @@ class Attendance {
     }
 
     /**
+     * Cache-busting version for this class's own read methods (get(),
+     * get_for_member(), recent_dates(), session_summary()) — distinct from
+     * cache_version( $member_id ) above, which is per-member and used only by
+     * Member::attendance_rate*(). This one is table-wide since those methods
+     * aren't all scoped to a single member.
+     */
+    private static function global_cache_version(): int {
+        $version = wp_cache_get( 'global', self::CACHE_GROUP );
+        if ( false === $version ) {
+            $version = 1;
+            wp_cache_set( 'global', $version, self::CACHE_GROUP );
+        }
+        return (int) $version;
+    }
+
+    private static function bump_global_cache_version(): void {
+        wp_cache_set( 'global', self::global_cache_version() + 1, self::CACHE_GROUP );
+    }
+
+    /**
      * Return attendance records for a group on a date, indexed by member_id.
      *
      * @return array<int, array{status: string, note: string}>
@@ -45,6 +86,13 @@ class Attendance {
     public static function get( int $group_id, string $date ): array {
         global $wpdb;
 
+        $cache_key = "get_{$group_id}_{$date}_v" . self::global_cache_version();
+        $cached    = wp_cache_get( $cache_key, self::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             'SELECT member_id, status, note FROM %i WHERE group_id = %d AND session_date = %s',
             self::table(), $group_id, $date
@@ -57,6 +105,8 @@ class Attendance {
                 'note'   => $row['note'],
             ];
         }
+
+        wp_cache_set( $cache_key, $indexed, self::CACHE_GROUP );
         return $indexed;
     }
 
@@ -84,6 +134,8 @@ class Attendance {
 
             self::bump_cache_version( (int) $member_id );
         }
+
+        self::bump_global_cache_version();
     }
 
     /**
@@ -95,6 +147,13 @@ class Attendance {
     public static function get_for_member( int $member_id ): array {
         global $wpdb;
 
+        $cache_key = "get_for_member_{$member_id}_v" . self::cache_version( $member_id );
+        $cached    = wp_cache_get( $cache_key, self::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             "SELECT a.session_date, a.status, a.note, a.group_id, g.post_title AS group_name
              FROM %i a
@@ -104,10 +163,13 @@ class Attendance {
             self::table(), $member_id
         ), ARRAY_A );
 
-        return array_map( static function ( $row ) {
+        $result = array_map( static function ( $row ) {
             $row['group_id'] = (int) $row['group_id'];
             return $row;
         }, $rows );
+
+        wp_cache_set( $cache_key, $result, self::CACHE_GROUP );
+        return $result;
     }
 
     /**
@@ -118,10 +180,20 @@ class Attendance {
     public static function recent_dates( int $group_id, int $limit = 10 ): array {
         global $wpdb;
 
-        return $wpdb->get_col( $wpdb->prepare(
+        $cache_key = "recent_dates_{$group_id}_{$limit}_v" . self::global_cache_version();
+        $cached    = wp_cache_get( $cache_key, self::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
+        $result = $wpdb->get_col( $wpdb->prepare(
             'SELECT DISTINCT session_date FROM %i WHERE group_id = %d ORDER BY session_date DESC LIMIT %d',
             self::table(), $group_id, $limit
         ) );
+
+        wp_cache_set( $cache_key, $result, self::CACHE_GROUP );
+        return $result;
     }
 
     /**
@@ -132,6 +204,13 @@ class Attendance {
     public static function session_summary( int $group_id, string $date ): array {
         global $wpdb;
 
+        $cache_key = "session_summary_{$group_id}_{$date}_v" . self::global_cache_version();
+        $cached    = wp_cache_get( $cache_key, self::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             'SELECT status, COUNT(*) AS cnt FROM %i WHERE group_id = %d AND session_date = %s GROUP BY status',
             self::table(), $group_id, $date
@@ -143,6 +222,8 @@ class Attendance {
                 $summary[ $row['status'] ] = (int) $row['cnt'];
             }
         }
+
+        wp_cache_set( $cache_key, $summary, self::CACHE_GROUP );
         return $summary;
     }
 }
