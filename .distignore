@@ -10,7 +10,6 @@
 .distignore
 .idea
 .claude
-.mcp.json
 .DS_Store
 
 node_modules
