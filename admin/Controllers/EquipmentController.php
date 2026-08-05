@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class EquipmentController extends Controller {
 
     public function save(): void {
-        $this->verify_nonce_or_die( 'sc_equipment_nonce', 'sc_save_equipment' );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_equipment_nonce'] ?? '' ), 'sc_save_equipment' ) );
         $this->require_cap_or_die( 'manage_sc_equipment' );
 
         $equipment_id = absint( $_POST['equipment_id'] ?? 0 );
@@ -41,9 +41,12 @@ class EquipmentController extends Controller {
 
         // Save scalar meta fields (photo is handled above).
         $this->save_meta_fields(
+            'sc_equipment_nonce',
+            'sc_save_equipment',
             $equipment_id,
             \SwimClub\PostTypes\Equipment::META_FIELDS,
             fn( $key ) => '_sc_photo_id' === $key,
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized via the per-key callable in Equipment::META_FIELDS inside save_meta_fields(); WPCS can't verify a dynamic callback. No effect on Plugin Check (it ignores ignore comments) — left as documentation.
             [ '_sc_size_stock' => wp_unslash( $_POST['_sc_size_stock'] ?? [] ) ]
         );
 

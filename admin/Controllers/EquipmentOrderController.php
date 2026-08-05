@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 class EquipmentOrderController extends Controller {
 
     public function save(): void {
-        $this->verify_nonce_or_die( 'sc_equipment_order_nonce', 'sc_save_equipment_order' );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_equipment_order_nonce'] ?? '' ), 'sc_save_equipment_order' ) );
         $this->require_cap_or_die( 'manage_sc_members' );
 
         $member_id    = absint( $_POST['member_id'] ?? 0 );
@@ -48,7 +48,7 @@ class EquipmentOrderController extends Controller {
         if ( ! $order_id ) {
             wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
-        $this->verify_request_nonce_or_die( 'sc_delete_equipment_order_' . $order_id );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ?? '' ), 'sc_delete_equipment_order_' . $order_id ) );
 
         if ( ! current_user_can( 'manage_sc_members' ) && ! current_user_can( 'manage_sc_equipment' ) ) {
             wp_die( esc_html__( 'Insufficient permissions.', 'swim-club-manager' ) );
@@ -70,7 +70,7 @@ class EquipmentOrderController extends Controller {
         if ( ! $order_id ) {
             wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
-        $this->verify_nonce_or_die( 'sc_order_status_nonce', 'sc_update_order_status_' . $order_id );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_order_status_nonce'] ?? '' ), 'sc_update_order_status_' . $order_id ) );
         $this->require_cap_or_die( 'manage_sc_equipment' );
 
         $status = sanitize_key( wp_unslash( $_POST['status'] ?? '' ) );

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 class CompetitionEntryController extends Controller {
 
     public function save(): void {
-        $this->verify_nonce_or_die( 'sc_competition_entry_nonce', 'sc_save_competition_entry' );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_competition_entry_nonce'] ?? '' ), 'sc_save_competition_entry' ) );
         $this->require_cap_or_die( 'manage_sc_members' );
 
         $member_id      = absint( $_POST['member_id'] ?? 0 );
@@ -78,7 +78,7 @@ class CompetitionEntryController extends Controller {
         if ( ! $entry_id ) {
             wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
-        $this->verify_request_nonce_or_die( 'sc_delete_competition_entry_' . $entry_id );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ?? '' ), 'sc_delete_competition_entry_' . $entry_id ) );
         $this->require_cap_or_die( 'manage_sc_members' );
 
         \SwimClub\DB\CompetitionEntries::delete( $entry_id );

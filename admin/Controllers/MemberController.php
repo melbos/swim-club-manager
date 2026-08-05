@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class MemberController extends Controller {
 
     public function save(): void {
-        $this->verify_nonce_or_die( 'sc_member_nonce', 'sc_save_member' );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_member_nonce'] ?? '' ), 'sc_save_member' ) );
 
         $can_manage = current_user_can( 'manage_sc_members' );
 
@@ -20,7 +20,6 @@ class MemberController extends Controller {
             wp_die( esc_html__( 'Insufficient permissions.', 'swim-club-manager' ) );
         }
 
-        // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified above via verify_nonce_or_die(); OIB is sanitized by Member::sanitize_oib().
         $member_id = absint( $_POST['member_id'] ?? 0 );
 
         // View-only (Parent) accounts may only update their own linked child's
@@ -40,6 +39,7 @@ class MemberController extends Controller {
             wp_die( esc_html__( 'First name and last name are required.', 'swim-club-manager' ) );
         }
 
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by Member::sanitize_oib() (digit-extraction has no built-in WPCS-recognized equivalent) and rejected below unless it matches the full OIB format. No effect on Plugin Check (it ignores ignore comments) — left as local-dev/documentation only.
         $oib = \SwimClub\PostTypes\Member::sanitize_oib( wp_unslash( $_POST['_sc_oib'] ?? '' ) );
 
         if ( ! \SwimClub\PostTypes\Member::is_valid_oib( $oib ) ) {
@@ -90,6 +90,8 @@ class MemberController extends Controller {
 
         // Save scalar meta fields (file fields are handled above).
         $this->save_meta_fields(
+            'sc_member_nonce',
+            'sc_save_member',
             $member_id,
             \SwimClub\PostTypes\Member::META_FIELDS,
             function ( $key ) use ( $can_manage ) {
@@ -116,7 +118,6 @@ class MemberController extends Controller {
 
         wp_safe_redirect( admin_url( 'admin.php?page=sc-members&saved=1' ) );
         exit;
-        // phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
     }
 
     public function delete(): void {

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class AttendanceController extends Controller {
 
     public function save(): void {
-        $this->verify_nonce_or_die( 'sc_attendance_nonce', 'sc_save_attendance' );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_attendance_nonce'] ?? '' ), 'sc_save_attendance' ) );
         $this->require_cap_or_die( 'manage_sc_attendance' );
 
         $group_id = absint( $_POST['group_id'] ?? 0 );
@@ -23,10 +23,11 @@ class AttendanceController extends Controller {
         }
 
         $entries = [];
-        foreach ( (array) ( $_POST['att'] ?? [] ) as $member_id => $data ) {
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each $data field is sanitized individually below; WPCS can't trace sanitization through a foreach destructure. No effect on Plugin Check (it ignores ignore comments) — left as documentation.
+        foreach ( (array) wp_unslash( $_POST['att'] ?? [] ) as $member_id => $data ) {
             $entries[ absint( $member_id ) ] = [
                 'status' => sanitize_key( $data['s'] ?? 'present' ),
-                'note'   => sanitize_text_field( wp_unslash( $data['n'] ?? '' ) ),
+                'note'   => sanitize_text_field( $data['n'] ?? '' ),
             ];
         }
 

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class SettingsController extends Controller {
 
     public function save(): void {
-        $this->verify_nonce_or_die( 'sc_settings_nonce', 'sc_save_settings' );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_settings_nonce'] ?? '' ), 'sc_save_settings' ) );
         $this->require_cap_or_die( 'manage_options' );
 
         $orders_email = sanitize_email( wp_unslash( $_POST['sc_club_email'] ?? '' ) );

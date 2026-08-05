@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class CompetitionController extends Controller {
 
     public function save(): void {
-        $this->verify_nonce_or_die( 'sc_competition_nonce', 'sc_save_competition' );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_competition_nonce'] ?? '' ), 'sc_save_competition' ) );
         $this->require_cap_or_die( 'manage_sc_competitions' );
 
         $competition_id = absint( $_POST['competition_id'] ?? 0 );
@@ -28,7 +28,7 @@ class CompetitionController extends Controller {
             'post_status' => 'publish',
         ], __( 'Failed to save competition.', 'swim-club-manager' ) );
 
-        $this->save_meta_fields( $competition_id, \SwimClub\PostTypes\Competition::META_FIELDS );
+        $this->save_meta_fields( 'sc_competition_nonce', 'sc_save_competition', $competition_id, \SwimClub\PostTypes\Competition::META_FIELDS );
 
         $season_id = absint( $_POST['sc_season'] ?? 0 );
         wp_set_post_terms( $competition_id, $season_id ? [ $season_id ] : [], 'sc_season' );

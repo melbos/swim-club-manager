@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class GroupController extends Controller {
 
     public function save(): void {
-        $this->verify_nonce_or_die( 'sc_group_nonce', 'sc_save_group' );
+        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_group_nonce'] ?? '' ), 'sc_save_group' ) );
         $this->require_cap_or_die( 'manage_sc_groups' );
 
         $group_id = absint( $_POST['group_id'] ?? 0 );
@@ -40,6 +40,8 @@ class GroupController extends Controller {
         $has_morning = isset( $_POST['_sc_has_morning'] ) ? 1 : 0;
 
         $this->save_meta_fields(
+            'sc_group_nonce',
+            'sc_save_group',
             $group_id,
             \SwimClub\PostTypes\Group::META_FIELDS,
             null,
