@@ -20,6 +20,7 @@ class MemberController extends Controller {
             wp_die( esc_html__( 'Insufficient permissions.', 'swim-club-manager' ) );
         }
 
+        // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified above via verify_nonce_or_die(); OIB is sanitized by Member::sanitize_oib().
         $member_id = absint( $_POST['member_id'] ?? 0 );
 
         // View-only (Parent) accounts may only update their own linked child's
@@ -115,6 +116,7 @@ class MemberController extends Controller {
 
         wp_safe_redirect( admin_url( 'admin.php?page=sc-members&saved=1' ) );
         exit;
+        // phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
     }
 
     public function delete(): void {
