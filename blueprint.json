@@ -1,0 +1,23 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "landingPage": "/wp-admin/admin.php?page=sc-dashboard",
+    "steps": [
+        {
+            "step": "login",
+            "username": "admin",
+            "password": "password"
+        },
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "git:directory",
+                "url": "https://github.com/melbos/swim-club-manager",
+                "ref": "main",
+                "refType": "branch"
+            },
+            "options": {
+                "activate": true
+            }
+        }
+    ]
+}

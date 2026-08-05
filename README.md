@@ -6,8 +6,11 @@
 [![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-75D368?style=flat-square)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-018EFB?style=flat-square)](https://php.net)
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-135e96?style=flat-square)](LICENSE)
+[![Try it live](https://img.shields.io/badge/Try%20it%20live-WordPress%20Playground-3858e9?style=flat-square)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/melbos/swim-club-manager/main/blueprint.json)
 
 A WordPress plugin built for swimming clubs to run day-to-day operations — from a single admin dashboard.
+
+**🚀 [Try the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/melbos/swim-club-manager/main/blueprint.json)** — runs entirely in your browser via [WordPress Playground](https://playground.wordpress.net/), no install required. Loads straight into the plugin's Dashboard as a logged-in admin.
 
 ---
 
@@ -64,7 +67,7 @@ The admin UI uses a consistent blue-to-green palette across the dashboard, stat 
 
 ## 📦 Installation
 
-1. Upload the `sc-plugin` folder to `/wp-content/plugins/`
+1. Upload the `swim-club-manager` folder to `/wp-content/plugins/`
 2. Activate through the Plugins menu
 3. Configure under **Swim Club → Settings**
 
