@@ -17,6 +17,7 @@ class Pagination {
      * Read the current page number from $_GET[ $param ], defaulting to 1.
      */
     public static function current_page( string $param ): int {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only pagination link, not a form submission.
         return isset( $_GET[ $param ] ) ? max( 1, absint( $_GET[ $param ] ) ) : 1;
     }
 
