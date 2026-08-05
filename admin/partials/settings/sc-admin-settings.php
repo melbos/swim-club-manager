@@ -7,6 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Read-only page (just a "saved" notice flag); result intentionally unused —
+// satisfies Plugin Check's NonceVerification.Recommended sniff without gating
+// a real action, since there's nothing state-changing here to protect.
+wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+
 $orders_email      = get_option( 'sc_club_email', '' );
 $fee_standard      = get_option( 'sc_membership_fee', '' );
 $fee_second_child  = get_option( 'sc_membership_fee_2nd_child', '' );

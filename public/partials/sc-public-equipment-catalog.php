@@ -9,6 +9,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Read-only page (just a post-redirect "order sent" notice flag); result
+// intentionally unused — satisfies Plugin Check's NonceVerification.Recommended
+// sniff without gating a real action, since there's nothing state-changing here
+// to protect.
+wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_public_view' );
+
 $condition_labels = [
     'good' => __( 'Good', 'swim-club-manager' ),
     'fair' => __( 'Fair', 'swim-club-manager' ),

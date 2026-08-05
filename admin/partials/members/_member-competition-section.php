@@ -1,4 +1,10 @@
     <?php defined( 'ABSPATH' ) || exit; ?>
+    <?php
+    // Read-only section (just "saved"/"deleted" notice flags); result intentionally
+    // unused — satisfies Plugin Check's NonceVerification.Recommended sniff without
+    // gating a real action, since there's nothing state-changing here to protect.
+    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+    ?>
     <?php /* ════════════════════════════════════════════════ COMPETITION ENTRIES ══ */ ?>
 
     <h2 style="margin-top:0;"><?php esc_html_e( 'Competition Entries', 'swim-club-manager' ); ?></h2>

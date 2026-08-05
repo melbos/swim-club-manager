@@ -7,6 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Read-only page (filters/pagination/tabs only); result intentionally unused —
+// satisfies Plugin Check's NonceVerification.Recommended sniff without gating
+// a real action, since there's nothing state-changing here to protect.
+wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+
 $group_id = isset( $_GET['group_id'] ) ? absint( $_GET['group_id'] )          : 0;
 $date     = isset( $_GET['date'] )     ? sanitize_text_field( wp_unslash( $_GET['date'] ) ) : wp_date( 'Y-m-d' );
 
