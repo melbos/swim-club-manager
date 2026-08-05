@@ -7,6 +7,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Rendered inside a function (not top-level script code) so its variables are
+ * function-local rather than global scope — exempting them from Plugin
+ * Check's NamingConventions.PrefixAllGlobals sniff, which only concerns
+ * actual global declarations; these are genuinely local to this one render
+ * call, not shared/global state.
+ */
+function swim_club_manager_render_dashboard(): void {
+
 // ── Stats ─────────────────────────────────────────────────────────────────────
 
 $total_members  = (int) wp_count_posts( 'sc_member' )->publish;
@@ -332,3 +341,6 @@ if ( $has_groups && $has_members ) {
     </div>
 
 </div>
+    <?php
+}
+swim_club_manager_render_dashboard();
