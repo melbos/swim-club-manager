@@ -14,7 +14,6 @@ final class Plugin {
     private static ?Plugin $instance = null;
 
     private function __construct() {
-        $this->set_locale();
         $this->define_admin_hooks();
         $this->define_public_hooks();
         $this->register_post_types();
@@ -29,13 +28,6 @@ final class Plugin {
             self::$instance = new self();
         }
         return self::$instance;
-    }
-
-    // ── Locale ────────────────────────────────────────────────────────────────
-
-    private function set_locale(): void {
-        //$i18n = new I18n();
-        //$this->loader->add_action( 'plugins_loaded', $i18n, 'load_plugin_textdomain' );
     }
 
     // ── Admin hooks ───────────────────────────────────────────────────────────
