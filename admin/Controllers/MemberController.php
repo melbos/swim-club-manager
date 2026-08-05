@@ -46,15 +46,21 @@ class MemberController extends Controller {
             wp_die( esc_html__( 'A valid 11-digit OIB is required.', 'swim-club-manager' ) );
         }
 
+        // Filtered out the current member in PHP rather than via 'exclude' (post__not_in)
+        // -- OIB is meant to be unique, so this result set is always tiny (0-1 rows in
+        // practice), and avoiding an exclusionary query param sidesteps
+        // WPVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude.
         $oib_owner = get_posts( [
             'post_type'      => 'sc_member',
             'post_status'    => 'publish',
-            'posts_per_page' => 1,
-            'exclude'        => $member_id ? [ $member_id ] : [],
+            'posts_per_page' => -1,
             'meta_key'       => '_sc_oib',
             'meta_value'     => $oib,
             'fields'         => 'ids',
         ] );
+        if ( $member_id ) {
+            $oib_owner = array_diff( $oib_owner, [ $member_id ] );
+        }
 
         if ( $oib_owner ) {
             wp_die( esc_html__( 'This OIB is already assigned to another member.', 'swim-club-manager' ) );
