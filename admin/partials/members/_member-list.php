@@ -2,7 +2,24 @@
 
     <?php
         defined( 'ABSPATH' ) || exit;
-
+    ?>
+    <?php
+    /**
+     * Rendered inside a function (not top-level script code) so its variables
+     * are function-local rather than global scope — exempting them from Plugin
+     * Check's NamingConventions.PrefixAllGlobals sniff. The inputs below are
+     * passed in explicitly since a function's scope doesn't automatically
+     * inherit the including file's local variables the way top-level script
+     * code would.
+     *
+     * @param array  $all_groups
+     * @param array  $statuses
+     * @param array  $month_names
+     * @param string $list_url
+     * @param array  $fee_status_labels
+     * @param array  $fee_status_badge
+     */
+    function swim_club_manager_render_member_list_table( array $all_groups, array $statuses, array $month_names, string $list_url, array $fee_status_labels, array $fee_status_badge ): void {
         // Read-only section (filters/pagination only); result intentionally unused —
         // satisfies Plugin Check's NonceVerification.Recommended sniff without
         // gating a real action, since there's nothing state-changing here to protect.
@@ -289,3 +306,6 @@
         ); ?>
 
     <?php endif; // members empty/populated ?>
+    <?php
+    }
+    swim_club_manager_render_member_list_table( $all_groups, $statuses, $month_names, $list_url, $fee_status_labels, $fee_status_badge );

@@ -1,5 +1,19 @@
     <?php defined( 'ABSPATH' ) || exit; ?>
     <?php
+    /**
+     * Rendered inside a function (not top-level script code) so its variables
+     * are function-local rather than global scope — exempting them from Plugin
+     * Check's NamingConventions.PrefixAllGlobals sniff. The four inputs below
+     * are passed in explicitly since a function's scope doesn't automatically
+     * inherit the including file's local variables the way top-level script
+     * code would.
+     *
+     * @param int   $member_id
+     * @param bool  $can_manage_members
+     * @param array $fee_status_labels
+     * @param array $fee_status_badge
+     */
+    function swim_club_manager_render_member_competition_section( int $member_id, bool $can_manage_members, array $fee_status_labels, array $fee_status_badge ): void {
     // Read-only section (just "saved"/"deleted" notice flags); result intentionally
     // unused — satisfies Plugin Check's NonceVerification.Recommended sniff without
     // gating a real action, since there's nothing state-changing here to protect.
@@ -424,4 +438,7 @@
     </script>
 
     <?php endif; ?>
+    <?php
+    }
+    swim_club_manager_render_member_competition_section( $member_id, $can_manage_members, $fee_status_labels, $fee_status_badge );
 

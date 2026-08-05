@@ -1,6 +1,27 @@
     <?php
         defined( 'ABSPATH' ) || exit;
-
+    ?>
+    <?php
+    /**
+     * Rendered inside a function (not top-level script code) so its variables
+     * are function-local rather than global scope — exempting them from Plugin
+     * Check's NamingConventions.PrefixAllGlobals sniff. The inputs below are
+     * passed in explicitly since a function's scope doesn't automatically
+     * inherit the including file's local variables the way top-level script
+     * code would.
+     *
+     * @param string    $action
+     * @param ?\WP_Post $member
+     * @param array     $meta
+     * @param int       $member_id
+     * @param array     $all_groups
+     * @param array     $statuses
+     * @param string    $list_url
+     * @param array     $fee_status_labels  Not used directly here — relayed to the fee/competition tab includes below.
+     * @param array     $fee_status_badge   Not used directly here — relayed to the fee/competition tab includes below.
+     * @param array     $month_names        Not used directly here — relayed to the fee/attendance tab includes below.
+     */
+    function swim_club_manager_render_member_form( string $action, ?\WP_Post $member, array $meta, int $member_id, array $all_groups, array $statuses, string $list_url, array $fee_status_labels, array $fee_status_badge, array $month_names ): void {
         // Read-only page (tab switching only); result intentionally unused —
         // satisfies Plugin Check's NonceVerification.Recommended sniff without
         // gating a real action, since there's nothing state-changing here to protect.
@@ -472,3 +493,6 @@
         });
     }());
     </script>
+    <?php
+    }
+    swim_club_manager_render_member_form( $action, $member, $meta, $member_id, $all_groups, $statuses, $list_url, $fee_status_labels, $fee_status_badge, $month_names );

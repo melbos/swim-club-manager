@@ -1,5 +1,17 @@
     <?php defined( 'ABSPATH' ) || exit; ?>
     <?php
+    /**
+     * Rendered inside a function (not top-level script code) so its variables
+     * are function-local rather than global scope — exempting them from Plugin
+     * Check's NamingConventions.PrefixAllGlobals sniff. $member_id and
+     * $month_names are passed in explicitly since a function's scope doesn't
+     * automatically inherit the including file's local variables the way
+     * top-level script code would.
+     *
+     * @param int   $member_id
+     * @param array $month_names
+     */
+    function swim_club_manager_render_member_attendance_section( int $member_id, array $month_names ): void {
     // Read-only section (year filter only); result intentionally unused — satisfies
     // Plugin Check's NonceVerification.Recommended sniff without gating a real
     // action, since there's nothing state-changing here to protect.
@@ -173,3 +185,6 @@
             </div>
         <?php endif; ?>
     <?php endif; ?>
+    <?php
+    }
+    swim_club_manager_render_member_attendance_section( $member_id, $month_names );
