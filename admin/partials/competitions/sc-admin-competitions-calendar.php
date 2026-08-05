@@ -32,10 +32,10 @@ if ( 'edit' === $action && $comp_id ) {
 $all_seasons = get_terms( [ 'taxonomy' => 'sc_season', 'hide_empty' => false ] );
 
 $type_labels = [
-    'local'         => __( 'Local',         'sc-plugin' ),
-    'regional'      => __( 'Regional',      'sc-plugin' ),
-    'national'      => __( 'National',      'sc-plugin' ),
-    'international' => __( 'International', 'sc-plugin' ),
+    'local'         => __( 'Local',         'swim-club-manager' ),
+    'regional'      => __( 'Regional',      'swim-club-manager' ),
+    'national'      => __( 'National',      'swim-club-manager' ),
+    'international' => __( 'International', 'swim-club-manager' ),
 ];
 
 $type_styles = [
@@ -47,15 +47,15 @@ $type_styles = [
 
 // Obligation status, matching PK Pula's calendar legend colours (yellow/green).
 $obligation_labels = [
-    'none'        => __( 'Not obligatory', 'sc-plugin' ),
-    'mandatory'   => __( 'Mandatory — all eligible competitors', 'sc-plugin' ),
-    'club_funded' => __( 'Mandatory meet — club co-funded', 'sc-plugin' ),
+    'none'        => __( 'Not obligatory', 'swim-club-manager' ),
+    'mandatory'   => __( 'Mandatory — all eligible competitors', 'swim-club-manager' ),
+    'club_funded' => __( 'Mandatory meet — club co-funded', 'swim-club-manager' ),
 ];
 // Shorter labels for the list-table badge, where the long form overlaps the Categories column.
 $obligation_badge_labels = [
-    'none'        => __( 'Not obligatory', 'sc-plugin' ),
-    'mandatory'   => __( 'Mandatory', 'sc-plugin' ),
-    'club_funded' => __( 'Mandatory meet', 'sc-plugin' ),
+    'none'        => __( 'Not obligatory', 'swim-club-manager' ),
+    'mandatory'   => __( 'Mandatory', 'swim-club-manager' ),
+    'club_funded' => __( 'Mandatory meet', 'swim-club-manager' ),
 ];
 $obligation_styles = [
     'none'        => 'background:#f0f0f1;color:#50575e;border-color:#c3c4c7;',
@@ -94,12 +94,12 @@ function sc_format_date_range( string $start, string $end ): string {
 ?>
 <div class="wrap sc-admin">
 
-    <h1 class="wp-heading-inline"><?php esc_html_e( 'Competitions', 'sc-plugin' ); ?></h1>
+    <h1 class="wp-heading-inline"><?php esc_html_e( 'Competitions', 'swim-club-manager' ); ?></h1>
 
     <?php if ( ! $is_form ) : ?>
         <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-competitions&action=new' ) ); ?>"
            class="page-title-action">
-            <?php esc_html_e( 'Add Competition', 'sc-plugin' ); ?>
+            <?php esc_html_e( 'Add Competition', 'swim-club-manager' ); ?>
         </a>
     <?php endif; ?>
 
@@ -107,13 +107,13 @@ function sc_format_date_range( string $start, string $end ): string {
 
     <?php if ( isset( $_GET['saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Competition saved successfully.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Competition saved successfully.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
     <?php if ( isset( $_GET['deleted'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Competition deleted.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Competition deleted.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -145,8 +145,8 @@ function sc_format_date_range( string $start, string $end ): string {
     ?>
 
     <h2 style="margin-top:0;"><?php echo $is_edit
-        ? esc_html__( 'Edit Competition', 'sc-plugin' )
-        : esc_html__( 'Add Competition', 'sc-plugin' ); ?></h2>
+        ? esc_html__( 'Edit Competition', 'swim-club-manager' )
+        : esc_html__( 'Add Competition', 'swim-club-manager' ); ?></h2>
 
     <form method="post"
           action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
@@ -157,12 +157,12 @@ function sc_format_date_range( string $start, string $end ): string {
         <input type="hidden" name="competition_id" value="<?php echo esc_attr( $comp_id ); ?>">
 
         <?php /* ── Competition Information ──────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Competition Information', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Competition Information', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
                     <label for="sc_name">
-                        <?php esc_html_e( 'Name', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Name', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
@@ -173,10 +173,10 @@ function sc_format_date_range( string $start, string $end ): string {
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_season"><?php esc_html_e( 'Season', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_season"><?php esc_html_e( 'Season', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <select id="sc_season" name="sc_season">
-                        <option value="0"><?php esc_html_e( '— None —', 'sc-plugin' ); ?></option>
+                        <option value="0"><?php esc_html_e( '— None —', 'swim-club-manager' ); ?></option>
                         <?php foreach ( $all_seasons as $term ) : ?>
                             <option value="<?php echo esc_attr( $term->term_id ); ?>"
                                     <?php selected( $current_season, $term->term_id ); ?>>
@@ -187,10 +187,10 @@ function sc_format_date_range( string $start, string $end ): string {
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_type"><?php esc_html_e( 'Type', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_type"><?php esc_html_e( 'Type', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <select id="sc_type" name="_sc_type">
-                        <option value=""><?php esc_html_e( '— Select —', 'sc-plugin' ); ?></option>
+                        <option value=""><?php esc_html_e( '— Select —', 'swim-club-manager' ); ?></option>
                         <?php foreach ( $type_labels as $val_key => $label ) : ?>
                             <option value="<?php echo esc_attr( $val_key ); ?>"
                                     <?php selected( $meta['_sc_type'] ?? '', $val_key ); ?>>
@@ -201,17 +201,17 @@ function sc_format_date_range( string $start, string $end ): string {
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_pool_length"><?php esc_html_e( 'Pool Length', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_pool_length"><?php esc_html_e( 'Pool Length', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <select id="sc_pool_length" name="_sc_pool_length">
-                        <option value=""><?php esc_html_e( '— Not specified —', 'sc-plugin' ); ?></option>
+                        <option value=""><?php esc_html_e( '— Not specified —', 'swim-club-manager' ); ?></option>
                         <option value="25" <?php selected( $cur_pool_length, '25' ); ?>>25 m</option>
                         <option value="50" <?php selected( $cur_pool_length, '50' ); ?>>50 m</option>
                     </select>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Obligation', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Obligation', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php foreach ( $obligation_labels as $slug => $label ) : ?>
                         <label style="display:block;margin-bottom:6px;">
@@ -225,15 +225,15 @@ function sc_format_date_range( string $start, string $end ): string {
                         </label>
                     <?php endforeach; ?>
                     <p class="description">
-                        <?php esc_html_e( 'Matches the club calendar legend: not obligatory, mandatory for all eligible competitors, or a mandatory meet co-funded by the club for qualifying results.', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Matches the club calendar legend: not obligatory, mandatory for all eligible competitors, or a mandatory meet co-funded by the club for qualifying results.', 'swim-club-manager' ); ?>
                     </p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Age Categories', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Age Categories', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php if ( empty( $all_age_categories ) ) : ?>
-                        <p class="description"><?php esc_html_e( 'No age categories defined yet.', 'sc-plugin' ); ?></p>
+                        <p class="description"><?php esc_html_e( 'No age categories defined yet.', 'swim-club-manager' ); ?></p>
                     <?php else : ?>
                         <?php foreach ( $all_age_categories as $term ) : ?>
                             <label style="margin-right:16px;display:inline-block;">
@@ -243,7 +243,7 @@ function sc_format_date_range( string $start, string $end ): string {
                             </label>
                         <?php endforeach; ?>
                         <p class="description">
-                            <?php esc_html_e( 'Leave all unchecked if the competition is open to all categories.', 'sc-plugin' ); ?>
+                            <?php esc_html_e( 'Leave all unchecked if the competition is open to all categories.', 'swim-club-manager' ); ?>
                         </p>
                     <?php endif; ?>
                 </td>
@@ -251,30 +251,30 @@ function sc_format_date_range( string $start, string $end ): string {
         </table>
 
         <?php /* ── Dates ─────────────────────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Dates', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Dates', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_date_start"><?php esc_html_e( 'Start date', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_date_start"><?php esc_html_e( 'Start date', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="date" id="sc_date_start" name="_sc_date_start"
                            value="<?php echo esc_attr( $meta['_sc_date_start'] ?? '' ); ?>">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_date_end"><?php esc_html_e( 'End date', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_date_end"><?php esc_html_e( 'End date', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="date" id="sc_date_end" name="_sc_date_end"
                            value="<?php echo esc_attr( $meta['_sc_date_end'] ?? '' ); ?>">
-                    <p class="description"><?php esc_html_e( 'Leave blank or same as start for a single-day event.', 'sc-plugin' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Leave blank or same as start for a single-day event.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
         </table>
 
         <?php /* ── Details ───────────────────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Details', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Details', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_city"><?php esc_html_e( 'City', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_city"><?php esc_html_e( 'City', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_city" name="_sc_city"
                            value="<?php echo esc_attr( $meta['_sc_city'] ?? '' ); ?>"
@@ -282,16 +282,16 @@ function sc_format_date_range( string $start, string $end ): string {
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_location"><?php esc_html_e( 'Venue', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_location"><?php esc_html_e( 'Venue', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_location" name="_sc_location"
                            value="<?php echo esc_attr( $meta['_sc_location'] ?? '' ); ?>"
                            class="regular-text"
-                           placeholder="<?php esc_attr_e( 'e.g. Sports centre, Pool B', 'sc-plugin' ); ?>">
+                           placeholder="<?php esc_attr_e( 'e.g. Sports centre, Pool B', 'swim-club-manager' ); ?>">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_organizer"><?php esc_html_e( 'Organizer', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_organizer"><?php esc_html_e( 'Organizer', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_organizer" name="_sc_organizer"
                            value="<?php echo esc_attr( $meta['_sc_organizer'] ?? '' ); ?>"
@@ -299,41 +299,41 @@ function sc_format_date_range( string $start, string $end ): string {
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_fee_full"><?php esc_html_e( 'Entry Fee — Full (EUR)', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_fee_full"><?php esc_html_e( 'Entry Fee — Full (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_fee_full" name="_sc_fee_full"
                            value="<?php echo esc_attr( $meta['_sc_fee_full'] ?? '' ); ?>"
                            class="regular-text" placeholder="0.00">
-                    <p class="description"><?php esc_html_e( 'What a member owes when they apply to this competition.', 'sc-plugin' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'What a member owes when they apply to this competition.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_fee_reduced"><?php esc_html_e( 'Entry Fee — Reduced (EUR)', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_fee_reduced"><?php esc_html_e( 'Entry Fee — Reduced (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_fee_reduced" name="_sc_fee_reduced"
                            value="<?php echo esc_attr( $meta['_sc_fee_reduced'] ?? '' ); ?>"
                            class="regular-text" placeholder="0.00">
-                    <p class="description"><?php esc_html_e( 'Used instead of the full fee when the obligation above is set to "Mandatory meet — club co-funded".', 'sc-plugin' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Used instead of the full fee when the obligation above is set to "Mandatory meet — club co-funded".', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <textarea id="sc_notes" name="_sc_notes" rows="4"
                               class="large-text"><?php echo esc_textarea( $meta['_sc_notes'] ?? '' ); ?></textarea>
-                    <p class="description"><?php esc_html_e( 'Use for non-standard eligibility rules (e.g. a birth-year cutoff from an external calendar) or any other remarks.', 'sc-plugin' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Use for non-standard eligibility rules (e.g. a birth-year cutoff from an external calendar) or any other remarks.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
         </table>
 
         <p class="submit">
             <?php submit_button(
-                $is_edit ? __( 'Update Competition', 'sc-plugin' ) : __( 'Add Competition', 'sc-plugin' ),
+                $is_edit ? __( 'Update Competition', 'swim-club-manager' ) : __( 'Add Competition', 'swim-club-manager' ),
                 'primary', 'submit', false
             ); ?>
             <a href="<?php echo esc_url( $list_url ); ?>" class="button button-secondary"
                style="margin-left:8px;">
-                <?php esc_html_e( 'Cancel', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Cancel', 'swim-club-manager' ); ?>
             </a>
         </p>
 
@@ -407,13 +407,13 @@ function sc_format_date_range( string $start, string $end ): string {
         <input type="hidden" name="page" value="sc-competitions">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input type="search" name="s"
-                   placeholder="<?php esc_attr_e( 'Search by name…', 'sc-plugin' ); ?>"
+                   placeholder="<?php esc_attr_e( 'Search by name…', 'swim-club-manager' ); ?>"
                    value="<?php echo esc_attr( $search ); ?>"
                    class="regular-text">
 
             <?php if ( ! empty( $all_seasons ) ) : ?>
                 <select name="filter_season">
-                    <option value="0"><?php esc_html_e( 'All seasons', 'sc-plugin' ); ?></option>
+                    <option value="0"><?php esc_html_e( 'All seasons', 'swim-club-manager' ); ?></option>
                     <?php foreach ( $all_seasons as $term ) : ?>
                         <option value="<?php echo esc_attr( $term->term_id ); ?>"
                                 <?php selected( $filter_season, $term->term_id ); ?>>
@@ -424,7 +424,7 @@ function sc_format_date_range( string $start, string $end ): string {
             <?php endif; ?>
 
             <select name="filter_type">
-                <option value=""><?php esc_html_e( 'All types', 'sc-plugin' ); ?></option>
+                <option value=""><?php esc_html_e( 'All types', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $type_labels as $slug => $label ) : ?>
                     <option value="<?php echo esc_attr( $slug ); ?>"
                             <?php selected( $filter_type, $slug ); ?>>
@@ -434,7 +434,7 @@ function sc_format_date_range( string $start, string $end ): string {
             </select>
 
             <select name="filter_obligation">
-                <option value=""><?php esc_html_e( 'All obligations', 'sc-plugin' ); ?></option>
+                <option value=""><?php esc_html_e( 'All obligations', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $obligation_labels as $slug => $label ) : ?>
                     <option value="<?php echo esc_attr( $slug ); ?>"
                             <?php selected( $filter_obligation, $slug ); ?>>
@@ -444,13 +444,13 @@ function sc_format_date_range( string $start, string $end ): string {
             </select>
 
             <button type="submit" class="button">
-                <?php esc_html_e( 'Filter', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Filter', 'swim-club-manager' ); ?>
             </button>
 
             <?php if ( $is_filtered ) : ?>
                 <a href="<?php echo esc_url( add_query_arg( 'show_all', '1', $list_url ) ); ?>"
                    class="button button-link">
-                    <?php esc_html_e( 'Show all', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Show all', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -459,12 +459,12 @@ function sc_format_date_range( string $start, string $end ): string {
     <p style="color:#50575e;margin:6px 0 12px;font-size:13px;">
         <?php printf(
             /* translators: %d: competition count */
-            esc_html( _n( '%d competition', '%d competitions', $total, 'sc-plugin' ) ),
-            $total
+            esc_html( _n( '%d competition', '%d competitions', $total, 'swim-club-manager' ) ),
+            absint( $total )
         ); ?>
         <?php if ( $is_filtered ) : ?>
             &mdash; <a href="<?php echo esc_url( add_query_arg( 'show_all', '1', $list_url ) ); ?>">
-                <?php esc_html_e( 'show all', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'show all', 'swim-club-manager' ); ?>
             </a>
         <?php endif; ?>
     </p>
@@ -477,13 +477,13 @@ function sc_format_date_range( string $start, string $end ): string {
                   style="font-size:56px;width:56px;height:56px;color:#dcdcde;display:block;margin:0 auto 12px;"></span>
             <p style="font-size:15px;color:#50575e;margin:0 0 16px;">
                 <?php echo $is_filtered
-                    ? esc_html__( 'No competitions match your filters.', 'sc-plugin' )
-                    : esc_html__( 'No competitions yet.', 'sc-plugin' ); ?>
+                    ? esc_html__( 'No competitions match your filters.', 'swim-club-manager' )
+                    : esc_html__( 'No competitions yet.', 'swim-club-manager' ); ?>
             </p>
             <?php if ( ! $is_filtered ) : ?>
                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-competitions&action=new' ) ); ?>"
                    class="button button-primary">
-                    <?php esc_html_e( 'Add first competition', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Add first competition', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -494,15 +494,15 @@ function sc_format_date_range( string $start, string $end ): string {
         <table class="wp-list-table widefat fixed striped sc-competitions-table">
             <thead>
                 <tr>
-                    <th style="width:150px;"><?php esc_html_e( 'Date',       'sc-plugin' ); ?></th>
-                    <th class="column-primary" style="min-width:220px;"><?php esc_html_e( 'Name', 'sc-plugin' ); ?></th>
-                    <th style="width:120px;"><?php esc_html_e( 'City',       'sc-plugin' ); ?></th>
-                    <th style="width:120px;"><?php esc_html_e( 'Type',       'sc-plugin' ); ?></th>
-                    <th style="width:100px;"><?php esc_html_e( 'Organizer',  'sc-plugin' ); ?></th>
-                    <th style="width:80px;"><?php esc_html_e( 'Season',      'sc-plugin' ); ?></th>
-                    <th style="width:150px;"><?php esc_html_e( 'Obligation', 'sc-plugin' ); ?></th>
-                    <th style="width:140px;"><?php esc_html_e( 'Categories', 'sc-plugin' ); ?></th>
-                    <th style="min-width:200px;"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></th>
+                    <th style="width:150px;"><?php esc_html_e( 'Date',       'swim-club-manager' ); ?></th>
+                    <th class="column-primary" style="min-width:220px;"><?php esc_html_e( 'Name', 'swim-club-manager' ); ?></th>
+                    <th style="width:120px;"><?php esc_html_e( 'City',       'swim-club-manager' ); ?></th>
+                    <th style="width:120px;"><?php esc_html_e( 'Type',       'swim-club-manager' ); ?></th>
+                    <th style="width:100px;"><?php esc_html_e( 'Organizer',  'swim-club-manager' ); ?></th>
+                    <th style="width:80px;"><?php esc_html_e( 'Season',      'swim-club-manager' ); ?></th>
+                    <th style="width:150px;"><?php esc_html_e( 'Obligation', 'swim-club-manager' ); ?></th>
+                    <th style="width:140px;"><?php esc_html_e( 'Categories', 'swim-club-manager' ); ?></th>
+                    <th style="min-width:200px;"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -548,23 +548,23 @@ function sc_format_date_range( string $start, string $end ): string {
                             </a>
                         </strong>
                         <?php if ( str_starts_with( $c->post_title, '*' ) ) : ?>
-                            <span title="<?php esc_attr_e( 'Name inferred — original not visible in source PDF', 'sc-plugin' ); ?>"
+                            <span title="<?php esc_attr_e( 'Name inferred — original not visible in source PDF', 'swim-club-manager' ); ?>"
                                   style="color:#b45309;font-size:11px;margin-left:4px;">
-                                <?php esc_html_e( '(inferred)', 'sc-plugin' ); ?>
+                                <?php esc_html_e( '(inferred)', 'swim-club-manager' ); ?>
                             </span>
                         <?php endif; ?>
                         <div class="row-actions">
                             <span class="edit">
                                 <a href="<?php echo esc_url( $edit_url ); ?>">
-                                    <?php esc_html_e( 'Edit', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Edit', 'swim-club-manager' ); ?>
                                 </a> |
                             </span>
                             <span class="delete">
                                 <a href="<?php echo esc_url( $del_url ); ?>"
                                    class="sc-delete-confirm"
                                    style="color:#b32d2e;"
-                                   data-confirm="<?php esc_attr_e( 'Delete this competition? This cannot be undone.', 'sc-plugin' ); ?>">
-                                    <?php esc_html_e( 'Delete', 'sc-plugin' ); ?>
+                                   data-confirm="<?php esc_attr_e( 'Delete this competition? This cannot be undone.', 'swim-club-manager' ); ?>">
+                                    <?php esc_html_e( 'Delete', 'swim-club-manager' ); ?>
                                 </a>
                             </span>
                         </div>
@@ -592,7 +592,7 @@ function sc_format_date_range( string $start, string $end ): string {
                         </span>
                     </td>
                     <td style="vertical-align:middle;font-size:12px;">
-                        <?php echo $age_cat_names ? esc_html( implode( ', ', $age_cat_names ) ) : esc_html__( 'All categories', 'sc-plugin' ); ?>
+                        <?php echo $age_cat_names ? esc_html( implode( ', ', $age_cat_names ) ) : esc_html__( 'All categories', 'swim-club-manager' ); ?>
                     </td>
                     <td style="vertical-align:middle;font-size:12px;color:#50575e;max-width:260px;">
                         <?php if ( $c_notes ) : ?>

@@ -19,7 +19,7 @@ class AttendanceController extends Controller {
         $date     = sanitize_text_field( wp_unslash( $_POST['session_date'] ?? '' ) );
 
         if ( ! $group_id || ! $date || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
-            wp_die( esc_html__( 'Invalid group or date.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Invalid group or date.', 'swim-club-manager' ) );
         }
 
         $entries = [];

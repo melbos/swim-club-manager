@@ -64,15 +64,15 @@ if ( $has_groups && $has_members ) {
                 <?php if ( $club_name ) : ?>
                     <?php echo esc_html( $club_name ); ?>
                 <?php else : ?>
-                    <?php esc_html_e( 'Swim Club Manager', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Swim Club Manager', 'swim-club-manager' ); ?>
                 <?php endif; ?>
             </h1>
             <p>
-                <?php esc_html_e( 'Member management, training attendance, groups, competitions and club equipment — all in one place.', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Member management, training attendance, groups, competitions and club equipment — all in one place.', 'swim-club-manager' ); ?>
                 <span class="sc-dash__season">
                     <?php printf(
                         /* translators: %s = season label */
-                        esc_html__( 'Season %s', 'sc-plugin' ),
+                        esc_html__( 'Season %s', 'swim-club-manager' ),
                         esc_html( $active_season )
                     ); ?>
                 </span>
@@ -84,19 +84,19 @@ if ( $has_groups && $has_members ) {
     <div class="sc-dash__stats">
         <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members' ) ); ?>" class="sc-dash__stat">
             <span class="sc-dash__stat-number"><?php echo esc_html( $total_members ); ?></span>
-            <span class="sc-dash__stat-label"><?php esc_html_e( 'Total Members', 'sc-plugin' ); ?></span>
+            <span class="sc-dash__stat-label"><?php esc_html_e( 'Total Members', 'swim-club-manager' ); ?></span>
         </a>
         <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members' ) ); ?>" class="sc-dash__stat">
             <span class="sc-dash__stat-number sc-dash__stat-number--green"><?php echo esc_html( $active_members ); ?></span>
-            <span class="sc-dash__stat-label"><?php esc_html_e( 'Active Members', 'sc-plugin' ); ?></span>
+            <span class="sc-dash__stat-label"><?php esc_html_e( 'Active Members', 'swim-club-manager' ); ?></span>
         </a>
         <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups' ) ); ?>" class="sc-dash__stat">
             <span class="sc-dash__stat-number"><?php echo esc_html( $total_groups ); ?></span>
-            <span class="sc-dash__stat-label"><?php esc_html_e( 'Training Groups', 'sc-plugin' ); ?></span>
+            <span class="sc-dash__stat-label"><?php esc_html_e( 'Training Groups', 'swim-club-manager' ); ?></span>
         </a>
         <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-attendance' ) ); ?>" class="sc-dash__stat">
             <span class="sc-dash__stat-number"><?php echo esc_html( count( $today_groups ) ); ?></span>
-            <span class="sc-dash__stat-label"><?php esc_html_e( "Today's Sessions", 'sc-plugin' ); ?></span>
+            <span class="sc-dash__stat-label"><?php esc_html_e( "Today's Sessions", 'swim-club-manager' ); ?></span>
         </a>
     </div>
 
@@ -108,12 +108,12 @@ if ( $has_groups && $has_members ) {
             <?php /* TODAY'S SESSIONS */ ?>
             <div class="sc-dash__box">
                 <h2 class="sc-dash__box-title">
-                    <?php esc_html_e( "Today's Sessions", 'sc-plugin' ); ?>
+                    <?php esc_html_e( "Today's Sessions", 'swim-club-manager' ); ?>
                     <span class="sc-dash__box-date"><?php echo esc_html( wp_date( get_option( 'date_format' ) ) ); ?></span>
                 </h2>
 
                 <?php if ( empty( $today_groups ) ) : ?>
-                    <p class="sc-dash__empty"><?php esc_html_e( 'No training groups scheduled for today.', 'sc-plugin' ); ?></p>
+                    <p class="sc-dash__empty"><?php esc_html_e( 'No training groups scheduled for today.', 'swim-club-manager' ); ?></p>
                 <?php else : ?>
                     <ul class="sc-dash__sessions">
                         <?php foreach ( $today_groups as $g ) :
@@ -154,15 +154,15 @@ if ( $has_groups && $has_members ) {
                                             <span><?php echo esc_html( $trainer ); ?></span>
                                         <?php endif; ?>
                                         <span>
-                                            <?php printf(
-                                                esc_html__( '%d members', 'sc-plugin' ),
-                                                $member_count
-                                            ); ?>
+                                            <?php
+                                            /* translators: %d: number of members in the training group */
+                                            echo esc_html( sprintf( __( '%d members', 'swim-club-manager' ), $member_count ) );
+                                            ?>
                                         </span>
                                     </span>
                                 </div>
                                 <a href="<?php echo esc_url( $att_url ); ?>" class="button button-small sc-dash__session-btn">
-                                    <?php esc_html_e( 'Take attendance', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Take attendance', 'swim-club-manager' ); ?>
                                 </a>
                             </li>
                         <?php endforeach; ?>
@@ -172,31 +172,31 @@ if ( $has_groups && $has_members ) {
 
             <?php /* QUICK ACTIONS */ ?>
             <div class="sc-dash__box">
-                <h2 class="sc-dash__box-title"><?php esc_html_e( 'Quick Actions', 'sc-plugin' ); ?></h2>
+                <h2 class="sc-dash__box-title"><?php esc_html_e( 'Quick Actions', 'swim-club-manager' ); ?></h2>
                 <div class="sc-dash__actions">
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members&action=new' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-plus-alt2"></span>
-                        <?php esc_html_e( 'Add Member', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Add Member', 'swim-club-manager' ); ?>
                     </a>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-attendance' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-yes-alt"></span>
-                        <?php esc_html_e( 'Record Attendance', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Record Attendance', 'swim-club-manager' ); ?>
                     </a>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups&action=new' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-groups"></span>
-                        <?php esc_html_e( 'Add Group', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Add Group', 'swim-club-manager' ); ?>
                     </a>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-list-view"></span>
-                        <?php esc_html_e( 'All Members', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'All Members', 'swim-club-manager' ); ?>
                     </a>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-calendar-alt"></span>
-                        <?php esc_html_e( 'All Groups', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'All Groups', 'swim-club-manager' ); ?>
                     </a>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-settings' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-admin-settings"></span>
-                        <?php esc_html_e( 'Settings', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Settings', 'swim-club-manager' ); ?>
                     </a>
                 </div>
             </div>
@@ -208,23 +208,23 @@ if ( $has_groups && $has_members ) {
 
             <?php /* SETUP CHECKLIST */ ?>
             <div class="sc-dash__box">
-                <h2 class="sc-dash__box-title"><?php esc_html_e( 'Getting Started', 'sc-plugin' ); ?></h2>
+                <h2 class="sc-dash__box-title"><?php esc_html_e( 'Getting Started', 'swim-club-manager' ); ?></h2>
                 <ul class="sc-dash__checklist">
                     <li class="sc-dash__check sc-dash__check--done">
                         <span class="sc-dash__check-icon dashicons dashicons-yes-alt"></span>
-                        <span><?php esc_html_e( 'Plugin activated', 'sc-plugin' ); ?></span>
+                        <span><?php esc_html_e( 'Plugin activated', 'swim-club-manager' ); ?></span>
                     </li>
                     <li class="sc-dash__check <?php echo $has_groups ? 'sc-dash__check--done' : ''; ?>">
                         <span class="sc-dash__check-icon dashicons <?php echo $has_groups ? 'dashicons-yes-alt' : 'dashicons-marker'; ?>"></span>
                         <span>
                             <?php if ( $has_groups ) : ?>
-                                <?php printf(
-                                    esc_html__( '%d groups created', 'sc-plugin' ),
-                                    $total_groups
-                                ); ?>
+                                <?php
+                                /* translators: %d: number of training groups created */
+                                echo esc_html( sprintf( __( '%d groups created', 'swim-club-manager' ), $total_groups ) );
+                                ?>
                             <?php else : ?>
                                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups&action=new' ) ); ?>">
-                                    <?php esc_html_e( 'Create your first training group', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Create your first training group', 'swim-club-manager' ); ?>
                                 </a>
                             <?php endif; ?>
                         </span>
@@ -233,13 +233,13 @@ if ( $has_groups && $has_members ) {
                         <span class="sc-dash__check-icon dashicons <?php echo $has_members ? 'dashicons-yes-alt' : 'dashicons-marker'; ?>"></span>
                         <span>
                             <?php if ( $has_members ) : ?>
-                                <?php printf(
-                                    esc_html__( '%d members added', 'sc-plugin' ),
-                                    $total_members
-                                ); ?>
+                                <?php
+                                /* translators: %d: number of members added */
+                                echo esc_html( sprintf( __( '%d members added', 'swim-club-manager' ), $total_members ) );
+                                ?>
                             <?php else : ?>
                                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members&action=new' ) ); ?>">
-                                    <?php esc_html_e( 'Add your first member', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Add your first member', 'swim-club-manager' ); ?>
                                 </a>
                             <?php endif; ?>
                         </span>
@@ -248,10 +248,10 @@ if ( $has_groups && $has_members ) {
                         <span class="sc-dash__check-icon dashicons <?php echo $has_attended ? 'dashicons-yes-alt' : 'dashicons-marker'; ?>"></span>
                         <span>
                             <?php if ( $has_attended ) : ?>
-                                <?php esc_html_e( 'Attendance recorded', 'sc-plugin' ); ?>
+                                <?php esc_html_e( 'Attendance recorded', 'swim-club-manager' ); ?>
                             <?php else : ?>
                                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-attendance' ) ); ?>">
-                                    <?php esc_html_e( 'Record first attendance', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Record first attendance', 'swim-club-manager' ); ?>
                                 </a>
                             <?php endif; ?>
                         </span>
@@ -261,64 +261,64 @@ if ( $has_groups && $has_members ) {
 
             <?php /* PLUGIN INFO */ ?>
             <div class="sc-dash__box sc-dash__box--info">
-                <h2 class="sc-dash__box-title"><?php esc_html_e( 'About', 'sc-plugin' ); ?></h2>
+                <h2 class="sc-dash__box-title"><?php esc_html_e( 'About', 'swim-club-manager' ); ?></h2>
                 <ul class="sc-dash__info-list">
                     <li>
-                        <span><?php esc_html_e( 'Version', 'sc-plugin' ); ?></span>
+                        <span><?php esc_html_e( 'Version', 'swim-club-manager' ); ?></span>
                         <strong><?php echo esc_html( SC_VERSION ); ?></strong>
                     </li>
                     <li>
-                        <span><?php esc_html_e( 'Active season', 'sc-plugin' ); ?></span>
+                        <span><?php esc_html_e( 'Active season', 'swim-club-manager' ); ?></span>
                         <strong><?php echo esc_html( $active_season ); ?></strong>
                     </li>
                     <li>
-                        <span><?php esc_html_e( 'Members', 'sc-plugin' ); ?></span>
+                        <span><?php esc_html_e( 'Members', 'swim-club-manager' ); ?></span>
                         <strong><?php echo esc_html( $total_members ); ?></strong>
                     </li>
                     <li>
-                        <span><?php esc_html_e( 'Groups', 'sc-plugin' ); ?></span>
+                        <span><?php esc_html_e( 'Groups', 'swim-club-manager' ); ?></span>
                         <strong><?php echo esc_html( $total_groups ); ?></strong>
                     </li>
                 </ul>
                 <p style="margin-top:12px;">
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-settings' ) ); ?>" class="button button-secondary button-small">
-                        <?php esc_html_e( 'Club Settings', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Club Settings', 'swim-club-manager' ); ?>
                     </a>
                 </p>
             </div>
 
             <?php /* SHORTCODES */ ?>
             <div class="sc-dash__box">
-                <h2 class="sc-dash__box-title"><?php esc_html_e( 'Frontend Shortcodes', 'sc-plugin' ); ?></h2>
+                <h2 class="sc-dash__box-title"><?php esc_html_e( 'Frontend Shortcodes', 'swim-club-manager' ); ?></h2>
                 <p class="description" style="margin:0 0 10px;">
-                    <?php esc_html_e( 'Paste these into any page or post to display club data on your website.', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Paste these into any page or post to display club data on your website.', 'swim-club-manager' ); ?>
                 </p>
                 <ul class="sc-dash__shortcode-list">
                     <?php
                     $shortcodes = [
                         [
                             'code' => '[sc_groups_schedule group_id="123" season="2025-26"]',
-                            'desc' => __( 'Training groups & weekly schedule (both attributes optional).', 'sc-plugin' ),
+                            'desc' => __( 'Training groups & weekly schedule (both attributes optional).', 'swim-club-manager' ),
                         ],
                         [
                             'code' => '[sc_competition_calendar season="2025-26"]',
-                            'desc' => __( 'Upcoming competitions for a season.', 'sc-plugin' ),
+                            'desc' => __( 'Upcoming competitions for a season.', 'swim-club-manager' ),
                         ],
                         [
                             'code' => '[sc_equipment_catalog in_stock="1"]',
-                            'desc' => __( 'Club equipment catalog with an "order via email" form.', 'sc-plugin' ),
+                            'desc' => __( 'Club equipment catalog with an "order via email" form.', 'swim-club-manager' ),
                         ],
                         [
                             'code' => '[sc_member_list]',
-                            'desc' => __( 'Member list — visible to logged-in staff only.', 'sc-plugin' ),
+                            'desc' => __( 'Member list — visible to logged-in staff only.', 'swim-club-manager' ),
                         ],
                         [
                             'code' => '[sc_attendance_stats member_id="123"]',
-                            'desc' => __( 'One member\'s attendance rate.', 'sc-plugin' ),
+                            'desc' => __( 'One member\'s attendance rate.', 'swim-club-manager' ),
                         ],
                         [
                             'code' => '[sc_member_results member_id="123"]',
-                            'desc' => __( 'One member\'s personal-best times, grouped by pool length, year and discipline.', 'sc-plugin' ),
+                            'desc' => __( 'One member\'s personal-best times, grouped by pool length, year and discipline.', 'swim-club-manager' ),
                         ],
                     ];
                     ?>

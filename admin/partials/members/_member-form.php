@@ -3,7 +3,6 @@
 
         $is_edit             = ( 'edit' === $action && $member instanceof \WP_Post );
         $can_manage_members  = current_user_can( 'manage_sc_members' );
-        $val           = fn( string $key ): string => esc_attr( $meta[ $key ] ?? '' );
         $is_contestant = (int) ( $meta['_sc_is_contestant'] ?? 0 );
         $cur_status    = $meta['_sc_status'] ?: 'active';
         $cur_group_id  = (int) ( $meta['_sc_group_id'] ?? 0 );
@@ -15,24 +14,24 @@
         $pdf_filename = $pdf_id ? basename( get_attached_file( $pdf_id ) ) : '';
 
         $fee_tier_labels = [
-            'standard'     => __( 'Standard',     'sc-plugin' ),
-            'second_child' => __( '2nd Child',    'sc-plugin' ),
-            'third_child'  => __( '3rd Child',    'sc-plugin' ),
+            'standard'     => __( 'Standard',     'swim-club-manager' ),
+            'second_child' => __( '2nd Child',    'swim-club-manager' ),
+            'third_child'  => __( '3rd Child',    'swim-club-manager' ),
         ];
         $cur_fee_tier = $meta['_sc_fee_tier'] ?: 'standard';
 
         // ── Tabs ──────────────────────────────────────────────────────────────
         $tab_labels = [
-            'personal' => __( 'Personal Information', 'sc-plugin' ),
-            'club'     => __( 'Club Details', 'sc-plugin' ),
+            'personal' => __( 'Personal Information', 'swim-club-manager' ),
+            'club'     => __( 'Club Details', 'swim-club-manager' ),
         ];
         if ( $is_edit ) {
-            $tab_labels['fees']         = __( 'Membership Fee Payments', 'sc-plugin' );
-            $tab_labels['attendance']   = __( 'Attendance', 'sc-plugin' );
-            $tab_labels['equipment']    = __( 'Club Equipment Orders', 'sc-plugin' );
+            $tab_labels['fees']         = __( 'Membership Fee Payments', 'swim-club-manager' );
+            $tab_labels['attendance']   = __( 'Attendance', 'swim-club-manager' );
+            $tab_labels['equipment']    = __( 'Club Equipment Orders', 'swim-club-manager' );
             if ( $is_contestant ) {
-                $tab_labels['competitions'] = __( 'Competition Entries', 'sc-plugin' );
-                $tab_labels['results']      = __( 'Results', 'sc-plugin' );
+                $tab_labels['competitions'] = __( 'Competition Entries', 'swim-club-manager' );
+                $tab_labels['results']      = __( 'Results', 'swim-club-manager' );
             }
         }
 
@@ -58,13 +57,11 @@
             }
         }
 
-        $panel_style = fn( string $slugs ): string =>
-            in_array( $active_tab, explode( ' ', $slugs ), true ) ? '' : ' style="display:none;"';
     ?>
 
     <h2 style="margin-top:0;"><?php echo $is_edit
-        ? esc_html__( 'Edit Member', 'sc-plugin' )
-        : esc_html__( 'Add New Member', 'sc-plugin' ); ?></h2>
+        ? esc_html__( 'Edit Member', 'swim-club-manager' )
+        : esc_html__( 'Add New Member', 'swim-club-manager' ); ?></h2>
 
     <h2 class="nav-tab-wrapper sc-member-tabs" style="margin-bottom:20px;">
         <?php foreach ( $tab_labels as $slug => $label ) : ?>
@@ -84,7 +81,7 @@
         <input type="hidden" name="action"    value="sc_save_member">
         <input type="hidden" name="member_id" value="<?php echo esc_attr( $member_id ); ?>">
 
-        <div data-sc-tab-panel="personal"<?php echo $panel_style( 'personal' ); ?>>
+        <div data-sc-tab-panel="personal"<?php echo in_array( $active_tab, [ 'personal' ], true ) ? '' : ' style="display:none;"'; ?>>
 
         <?php /* ── Photo ─────────────────────────────────────────────────── */ ?>
         <div style="margin-bottom:24px;">
@@ -100,105 +97,105 @@
                 <?php endif; ?>
             </div>
             <label class="button" for="sc_photo" style="cursor:pointer;">
-                <?php esc_html_e( 'Choose photo', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Choose photo', 'swim-club-manager' ); ?>
             </label>
             <input type="file" id="sc_photo" name="sc_photo" accept="image/*" style="display:none;">
-            <p class="description"><?php esc_html_e( 'JPEG or PNG, max 5 MB.', 'sc-plugin' ); ?></p>
+            <p class="description"><?php esc_html_e( 'JPEG or PNG, max 5 MB.', 'swim-club-manager' ); ?></p>
         </div>
 
         <?php /* ── Personal information ────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Personal Information', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Personal Information', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
                     <label for="sc_first_name">
-                        <?php esc_html_e( 'First Name', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'First Name', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
                     <input type="text" id="sc_first_name" name="_sc_first_name"
-                           value="<?php echo $val( '_sc_first_name' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_first_name'] ?? '' ); ?>"
                            class="regular-text" required>
                 </td>
             </tr>
             <tr>
                 <th scope="row">
                     <label for="sc_last_name">
-                        <?php esc_html_e( 'Last Name', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Last Name', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
                     <input type="text" id="sc_last_name" name="_sc_last_name"
-                           value="<?php echo $val( '_sc_last_name' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_last_name'] ?? '' ); ?>"
                            class="regular-text" required>
                 </td>
             </tr>
             <tr>
                 <th scope="row">
                     <label for="sc_oib">
-                        <?php esc_html_e( 'OIB', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'OIB', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
                     <input type="text" id="sc_oib" name="_sc_oib"
-                           value="<?php echo $val( '_sc_oib' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_oib'] ?? '' ); ?>"
                            class="regular-text" inputmode="numeric" pattern="\d{11}" maxlength="11" required>
-                    <p class="description"><?php esc_html_e( 'Personal identification number, 11 digits.', 'sc-plugin' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Personal identification number, 11 digits.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_dob"><?php esc_html_e( 'Date of Birth', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_dob"><?php esc_html_e( 'Date of Birth', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="date" id="sc_dob" name="_sc_date_of_birth"
-                           value="<?php echo $val( '_sc_date_of_birth' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_date_of_birth'] ?? '' ); ?>">
                     <span id="sc-age-display" style="margin-left:8px;color:#50575e;font-size:13px;"></span>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_email"><?php esc_html_e( 'Email', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_email"><?php esc_html_e( 'Email', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="email" id="sc_email" name="_sc_email"
-                           value="<?php echo $val( '_sc_email' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_email'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_street"><?php esc_html_e( 'Street', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_street"><?php esc_html_e( 'Street', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_street" name="_sc_street"
-                           value="<?php echo $val( '_sc_street' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_street'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_city"><?php esc_html_e( 'City', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_city"><?php esc_html_e( 'City', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_city" name="_sc_city"
-                           value="<?php echo $val( '_sc_city' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_city'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
         </table>
 
         <?php /* ── Contact ────────────────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Contact', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Contact', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_guardian_name"><?php esc_html_e( 'Parent / Guardian', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_guardian_name"><?php esc_html_e( 'Parent / Guardian', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_guardian_name" name="_sc_guardian_name"
-                           value="<?php echo $val( '_sc_guardian_name' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_guardian_name'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_phone"><?php esc_html_e( 'Phone Number', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_phone"><?php esc_html_e( 'Phone Number', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="tel" id="sc_phone" name="_sc_phone"
-                           value="<?php echo $val( '_sc_phone' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_phone'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
@@ -206,19 +203,19 @@
 
         </div>
 
-        <div data-sc-tab-panel="club"<?php echo $panel_style( 'club' ); ?>>
+        <div data-sc-tab-panel="club"<?php echo in_array( $active_tab, [ 'club' ], true ) ? '' : ' style="display:none;"'; ?>>
 
         <?php /* ── Club details ───────────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Club Details', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Club Details', 'swim-club-manager' ); ?></h3>
 
         <?php if ( $can_manage_members ) : ?>
 
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_group_id"><?php esc_html_e( 'Group', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_group_id"><?php esc_html_e( 'Group', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <select id="sc_group_id" name="_sc_group_id">
-                        <option value="0"><?php esc_html_e( '— No group —', 'sc-plugin' ); ?></option>
+                        <option value="0"><?php esc_html_e( '— No group —', 'swim-club-manager' ); ?></option>
                         <?php foreach ( $all_groups as $g ) : ?>
                             <option value="<?php echo esc_attr( $g->ID ); ?>"
                                     <?php selected( $cur_group_id, $g->ID ); ?>>
@@ -229,7 +226,7 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Status', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Status', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php foreach ( $statuses as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
@@ -241,17 +238,17 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Contestant', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Contestant', 'swim-club-manager' ); ?></th>
                 <td>
                     <label>
                         <input type="checkbox" id="sc_is_contestant" name="_sc_is_contestant" value="1"
                                <?php checked( $is_contestant, 1 ); ?>>
-                        <?php esc_html_e( 'This member competes in competitions', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'This member competes in competitions', 'swim-club-manager' ); ?>
                     </label>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Membership Fee Tier', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Membership Fee Tier', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php foreach ( $fee_tier_labels as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
@@ -261,27 +258,27 @@
                         </label>
                     <?php endforeach; ?>
                     <p class="description">
-                        <?php esc_html_e( 'Use 2nd/3rd Child for siblings in the same family who qualify for a discounted rate.', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Use 2nd/3rd Child for siblings in the same family who qualify for a discounted rate.', 'swim-club-manager' ); ?>
                     </p>
                 </td>
             </tr>
             <tr id="sc-pristupnica-row"<?php echo $is_contestant ? '' : ' style="display:none"'; ?>>
                 <th scope="row">
-                    <label for="sc_pristupnica"><?php esc_html_e( 'Pristupnica (PDF)', 'sc-plugin' ); ?></label>
+                    <label for="sc_pristupnica"><?php esc_html_e( 'Pristupnica (PDF)', 'swim-club-manager' ); ?></label>
                 </th>
                 <td>
                     <?php if ( $pdf_filename ) : ?>
                         <p style="margin:0 0 6px;">
-                            <?php esc_html_e( 'Current file:', 'sc-plugin' ); ?>
+                            <?php esc_html_e( 'Current file:', 'swim-club-manager' ); ?>
                             <strong><?php echo esc_html( $pdf_filename ); ?></strong>
                         </p>
                     <?php endif; ?>
                     <input type="file" id="sc_pristupnica" name="sc_pristupnica" accept=".pdf,application/pdf">
-                    <p class="description"><?php esc_html_e( 'HPS membership form (PDF).', 'sc-plugin' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'HPS membership form (PDF).', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <textarea id="sc_notes" name="_sc_notes" rows="3"
                               class="large-text"><?php echo esc_textarea( $meta['_sc_notes'] ?? '' ); ?></textarea>
@@ -292,11 +289,11 @@
                 $parent_accounts    = get_users( [ 'role' => \SwimClub\Capabilities::ROLE_PARENT, 'orderby' => 'display_name' ] );
             ?>
             <tr>
-                <th scope="row"><label for="sc_linked_user_id"><?php esc_html_e( 'Linked Parent Account', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_linked_user_id"><?php esc_html_e( 'Linked Parent Account', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <?php if ( $parent_accounts ) : ?>
                         <select id="sc_linked_user_id" name="_sc_linked_user_id">
-                            <option value="0"><?php esc_html_e( '— None —', 'sc-plugin' ); ?></option>
+                            <option value="0"><?php esc_html_e( '— None —', 'swim-club-manager' ); ?></option>
                             <?php foreach ( $parent_accounts as $u ) : ?>
                                 <option value="<?php echo esc_attr( $u->ID ); ?>"
                                         <?php selected( $cur_linked_user_id, $u->ID ); ?>>
@@ -305,11 +302,11 @@
                             <?php endforeach; ?>
                         </select>
                         <p class="description">
-                            <?php esc_html_e( 'The WP user account this member\'s parent uses to sign in — grants read-only access to this member\'s page, plus editing their own personal info.', 'sc-plugin' ); ?>
+                            <?php esc_html_e( 'The WP user account this member\'s parent uses to sign in — grants read-only access to this member\'s page, plus editing their own personal info.', 'swim-club-manager' ); ?>
                         </p>
                     <?php else : ?>
                         <p class="description">
-                            <?php esc_html_e( 'No Parent accounts exist yet — create a user with the "Parent" role under Users to link one here.', 'sc-plugin' ); ?>
+                            <?php esc_html_e( 'No Parent accounts exist yet — create a user with the "Parent" role under Users to link one here.', 'swim-club-manager' ); ?>
                         </p>
                     <?php endif; ?>
                 </td>
@@ -320,11 +317,11 @@
 
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><?php esc_html_e( 'Group', 'sc-plugin' ); ?></th>
-                <td><?php echo esc_html( $cur_group_id ? get_the_title( $cur_group_id ) : __( '— No group —', 'sc-plugin' ) ); ?></td>
+                <th scope="row"><?php esc_html_e( 'Group', 'swim-club-manager' ); ?></th>
+                <td><?php echo esc_html( $cur_group_id ? get_the_title( $cur_group_id ) : __( '— No group —', 'swim-club-manager' ) ); ?></td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Status', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Status', 'swim-club-manager' ); ?></th>
                 <td>
                     <span class="sc-badge sc-badge--<?php echo esc_attr( $cur_status ); ?>">
                         <?php echo esc_html( $statuses[ $cur_status ] ?? ucfirst( $cur_status ) ); ?>
@@ -332,38 +329,38 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Contestant', 'sc-plugin' ); ?></th>
-                <td><?php echo $is_contestant ? esc_html__( 'Yes', 'sc-plugin' ) : esc_html__( 'No', 'sc-plugin' ); ?></td>
+                <th scope="row"><?php esc_html_e( 'Contestant', 'swim-club-manager' ); ?></th>
+                <td><?php echo $is_contestant ? esc_html__( 'Yes', 'swim-club-manager' ) : esc_html__( 'No', 'swim-club-manager' ); ?></td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Membership Fee Tier', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Membership Fee Tier', 'swim-club-manager' ); ?></th>
                 <td><?php echo esc_html( $fee_tier_labels[ $cur_fee_tier ] ?? $cur_fee_tier ); ?></td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Pristupnica (PDF)', 'sc-plugin' ); ?></th>
-                <td><?php echo $pdf_filename ? esc_html( $pdf_filename ) : esc_html__( '— None —', 'sc-plugin' ); ?></td>
+                <th scope="row"><?php esc_html_e( 'Pristupnica (PDF)', 'swim-club-manager' ); ?></th>
+                <td><?php echo $pdf_filename ? esc_html( $pdf_filename ) : esc_html__( '— None —', 'swim-club-manager' ); ?></td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></th>
                 <td><?php echo $meta['_sc_notes'] ? nl2br( esc_html( $meta['_sc_notes'] ) ) : '—'; ?></td>
             </tr>
         </table>
         <p class="description">
-            <?php esc_html_e( 'Club Details are managed by club staff and can\'t be changed here.', 'sc-plugin' ); ?>
+            <?php esc_html_e( 'Club Details are managed by club staff and can\'t be changed here.', 'swim-club-manager' ); ?>
         </p>
 
         <?php endif; ?>
 
         </div>
 
-        <p class="submit" data-sc-tab-panel="personal club"<?php echo $panel_style( 'personal club' ); ?>>
+        <p class="submit" data-sc-tab-panel="personal club"<?php echo in_array( $active_tab, [ 'personal', 'club' ], true ) ? '' : ' style="display:none;"'; ?>>
             <?php submit_button(
-                $is_edit ? __( 'Update Member', 'sc-plugin' ) : __( 'Add Member', 'sc-plugin' ),
+                $is_edit ? __( 'Update Member', 'swim-club-manager' ) : __( 'Add Member', 'swim-club-manager' ),
                 'primary', 'submit', false
             ); ?>
             <a href="<?php echo esc_url( $list_url ); ?>" class="button button-secondary"
                style="margin-left:8px;">
-                <?php esc_html_e( 'Cancel', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Cancel', 'swim-club-manager' ); ?>
             </a>
         </p>
 
@@ -406,7 +403,7 @@
             var age  = now.getFullYear() - dob.getFullYear();
             var diff = now.getMonth() - dob.getMonth();
             if (diff < 0 || (diff === 0 && now.getDate() < dob.getDate())) { age--; }
-            ageSpan.textContent = age >= 0 ? '(' + age + ' <?php echo esc_js( __( 'years old', 'sc-plugin' ) ); ?>)' : '';
+            ageSpan.textContent = age >= 0 ? '(' + age + ' <?php echo esc_js( __( 'years old', 'swim-club-manager' ) ); ?>)' : '';
         }
         if (dobInput) {
             dobInput.addEventListener('change', updateAge);
@@ -417,25 +414,25 @@
 
     <?php if ( $is_edit ) : ?>
 
-    <div data-sc-tab-panel="fees"<?php echo $panel_style( 'fees' ); ?>>
+    <div data-sc-tab-panel="fees"<?php echo in_array( $active_tab, [ 'fees' ], true ) ? '' : ' style="display:none;"'; ?>>
         <?php include __DIR__ . '/_member-fee-section.php'; ?>
     </div>
 
-    <div data-sc-tab-panel="attendance"<?php echo $panel_style( 'attendance' ); ?>>
+    <div data-sc-tab-panel="attendance"<?php echo in_array( $active_tab, [ 'attendance' ], true ) ? '' : ' style="display:none;"'; ?>>
         <?php include __DIR__ . '/_member-attendance-section.php'; ?>
     </div>
 
-    <div data-sc-tab-panel="equipment"<?php echo $panel_style( 'equipment' ); ?>>
+    <div data-sc-tab-panel="equipment"<?php echo in_array( $active_tab, [ 'equipment' ], true ) ? '' : ' style="display:none;"'; ?>>
         <?php include __DIR__ . '/_member-equipment-section.php'; ?>
     </div>
 
     <?php if ( $is_contestant ) : ?>
 
-    <div data-sc-tab-panel="competitions"<?php echo $panel_style( 'competitions' ); ?>>
+    <div data-sc-tab-panel="competitions"<?php echo in_array( $active_tab, [ 'competitions' ], true ) ? '' : ' style="display:none;"'; ?>>
         <?php include __DIR__ . '/_member-competition-section.php'; ?>
     </div>
 
-    <div data-sc-tab-panel="results"<?php echo $panel_style( 'results' ); ?>>
+    <div data-sc-tab-panel="results"<?php echo in_array( $active_tab, [ 'results' ], true ) ? '' : ' style="display:none;"'; ?>>
         <?php include __DIR__ . '/_member-results-section.php'; ?>
     </div>
 

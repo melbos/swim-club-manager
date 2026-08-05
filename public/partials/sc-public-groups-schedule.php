@@ -11,13 +11,13 @@
 defined( 'ABSPATH' ) || exit;
 
 $days_map = [
-    'mon' => __( 'Mon', 'sc-plugin' ),
-    'tue' => __( 'Tue', 'sc-plugin' ),
-    'wed' => __( 'Wed', 'sc-plugin' ),
-    'thu' => __( 'Thu', 'sc-plugin' ),
-    'fri' => __( 'Fri', 'sc-plugin' ),
-    'sat' => __( 'Sat', 'sc-plugin' ),
-    'sun' => __( 'Sun', 'sc-plugin' ),
+    'mon' => __( 'Mon', 'swim-club-manager' ),
+    'tue' => __( 'Tue', 'swim-club-manager' ),
+    'wed' => __( 'Wed', 'swim-club-manager' ),
+    'thu' => __( 'Thu', 'swim-club-manager' ),
+    'fri' => __( 'Fri', 'swim-club-manager' ),
+    'sat' => __( 'Sat', 'swim-club-manager' ),
+    'sun' => __( 'Sun', 'swim-club-manager' ),
 ];
 ?>
 <div class="sc-groups-schedule">
@@ -50,10 +50,10 @@ $days_map = [
 
                 if ( $has_morning && in_array( $slug, $active_days_am, true ) ) {
                     if ( $t_am_start && $t_am_end ) {
-                        $sessions[] = [ 'tag' => __( 'AM', 'sc-plugin' ), 'time' => $t_am_start . '–' . $t_am_end ];
+                        $sessions[] = [ 'tag' => __( 'AM', 'swim-club-manager' ), 'time' => $t_am_start . '–' . $t_am_end ];
                     }
                     if ( $t_am_pm_start && $t_am_pm_end ) {
-                        $sessions[] = [ 'tag' => __( 'PM', 'sc-plugin' ), 'time' => $t_am_pm_start . '–' . $t_am_pm_end ];
+                        $sessions[] = [ 'tag' => __( 'PM', 'swim-club-manager' ), 'time' => $t_am_pm_start . '–' . $t_am_pm_end ];
                     }
                 } elseif ( in_array( $slug, $active_days, true ) ) {
                     if ( 'sat' === $slug ) {
@@ -115,7 +115,7 @@ $days_map = [
                         </tbody>
                     </table>
                 <?php else : ?>
-                    <p class="sc-gs-row sc-gs-muted"><?php esc_html_e( 'Schedule not yet published.', 'sc-plugin' ); ?></p>
+                    <p class="sc-gs-row sc-gs-muted"><?php esc_html_e( 'Schedule not yet published.', 'swim-club-manager' ); ?></p>
                 <?php endif; ?>
             </div>
 
@@ -132,7 +132,7 @@ $days_map = [
             <?php endif; ?>
 
             <div class="sc-gs-card__members">
-                <h4 class="sc-gs-card__members-title"><?php esc_html_e( 'Members', 'sc-plugin' ); ?></h4>
+                <h4 class="sc-gs-card__members-title"><?php esc_html_e( 'Members', 'swim-club-manager' ); ?></h4>
                 <?php if ( $members ) : ?>
                     <ul class="sc-gs-member-list">
                         <?php foreach ( $members as $m ) :
@@ -152,7 +152,7 @@ $days_map = [
                     </ul>
                 <?php else : ?>
                     <p class="sc-gs-muted" style="font-size:13px;margin:0;">
-                        <?php esc_html_e( 'No active members in this group yet.', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'No active members in this group yet.', 'swim-club-manager' ); ?>
                     </p>
                 <?php endif; ?>
             </div>

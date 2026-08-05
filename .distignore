@@ -1,0 +1,28 @@
+# Files/directories excluded from release packages (e.g. `wp-cli dist-archive`,
+# WordPress.org deploy actions). Everything else — including vendor/ and
+# public/css/public.css, which ship despite being build output — is included.
+# See README.txt "Developer Notes" for why those two are committed.
+
+.git
+.github
+.gitignore
+.gitattributes
+.distignore
+.idea
+.claude
+.mcp.json
+.DS_Store
+
+node_modules
+package.json
+package-lock.json
+
+public/scss
+
+README.md
+
+phpcs.xml
+phpcs.xml.dist
+phpunit.xml
+phpunit.xml.dist
+tests

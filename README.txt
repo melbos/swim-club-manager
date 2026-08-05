@@ -34,7 +34,7 @@ All data is managed through the WordPress admin. Shortcodes are available for fr
 
 == Installation ==
 
-1. Upload the `sc-plugin` folder to `/wp-content/plugins/`
+1. Upload the `swim-club-manager` folder to `/wp-content/plugins/`
 2. Activate through the Plugins menu
 3. Configure under **Swim Club → Settings**
 
@@ -42,7 +42,7 @@ All data is managed through the WordPress admin. Shortcodes are available for fr
 
 **Autoloading**
 
-Classes are loaded via Composer's PSR-4 autoloader (`vendor/autoload.php`), required once at the top of `sc-plugin.php`.
+Classes are loaded via Composer's PSR-4 autoloader (`vendor/autoload.php`), required once at the top of `swim-club-manager.php`.
 
 `composer.json` maps the `SwimClub` namespace to three base directories:
 

@@ -34,15 +34,15 @@ class Season {
 
     private function labels(): array {
         return [
-            'name'          => __( 'Seasons',           'sc-plugin' ),
-            'singular_name' => __( 'Season',            'sc-plugin' ),
-            'search_items'  => __( 'Search Seasons',    'sc-plugin' ),
-            'all_items'     => __( 'All Seasons',       'sc-plugin' ),
-            'edit_item'     => __( 'Edit Season',       'sc-plugin' ),
-            'update_item'   => __( 'Update Season',     'sc-plugin' ),
-            'add_new_item'  => __( 'Add New Season',    'sc-plugin' ),
-            'new_item_name' => __( 'New Season Name',   'sc-plugin' ),
-            'not_found'     => __( 'No seasons found.', 'sc-plugin' ),
+            'name'          => __( 'Seasons',           'swim-club-manager' ),
+            'singular_name' => __( 'Season',            'swim-club-manager' ),
+            'search_items'  => __( 'Search Seasons',    'swim-club-manager' ),
+            'all_items'     => __( 'All Seasons',       'swim-club-manager' ),
+            'edit_item'     => __( 'Edit Season',       'swim-club-manager' ),
+            'update_item'   => __( 'Update Season',     'swim-club-manager' ),
+            'add_new_item'  => __( 'Add New Season',    'swim-club-manager' ),
+            'new_item_name' => __( 'New Season Name',   'swim-club-manager' ),
+            'not_found'     => __( 'No seasons found.', 'swim-club-manager' ),
         ];
     }
 }

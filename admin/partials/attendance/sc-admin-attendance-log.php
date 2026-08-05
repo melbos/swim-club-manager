@@ -44,18 +44,18 @@ if ( $group_id ) {
 }
 
 $status_labels = [
-    'present' => __( 'P', 'sc-plugin' ),
-    'absent'  => __( 'A', 'sc-plugin' ),
-    'excused' => __( 'E', 'sc-plugin' ),
+    'present' => __( 'P', 'swim-club-manager' ),
+    'absent'  => __( 'A', 'swim-club-manager' ),
+    'excused' => __( 'E', 'swim-club-manager' ),
 ];
 ?>
 <div class="wrap sc-admin">
 
-    <h1><?php esc_html_e( 'Attendance', 'sc-plugin' ); ?></h1>
+    <h1><?php esc_html_e( 'Attendance', 'swim-club-manager' ); ?></h1>
 
     <?php if ( isset( $_GET['saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Attendance saved.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Attendance saved.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -63,9 +63,9 @@ $status_labels = [
     <form method="get" action="" class="sc-att-filter">
         <input type="hidden" name="page" value="sc-attendance">
         <div class="sc-att-filter__row">
-            <label for="sc_group_sel"><?php esc_html_e( 'Group', 'sc-plugin' ); ?></label>
+            <label for="sc_group_sel"><?php esc_html_e( 'Group', 'swim-club-manager' ); ?></label>
             <select id="sc_group_sel" name="group_id">
-                <option value="0"><?php esc_html_e( '— Select group —', 'sc-plugin' ); ?></option>
+                <option value="0"><?php esc_html_e( '— Select group —', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $all_groups as $g ) : ?>
                     <option value="<?php echo esc_attr( $g->ID ); ?>" <?php selected( $group_id, $g->ID ); ?>>
                         <?php echo esc_html( $g->post_title ); ?>
@@ -73,23 +73,23 @@ $status_labels = [
                 <?php endforeach; ?>
             </select>
 
-            <label for="sc_date_sel"><?php esc_html_e( 'Date', 'sc-plugin' ); ?></label>
+            <label for="sc_date_sel"><?php esc_html_e( 'Date', 'swim-club-manager' ); ?></label>
             <input type="date" id="sc_date_sel" name="date" value="<?php echo esc_attr( $date ); ?>">
 
             <button type="submit" class="button button-primary">
-                <?php esc_html_e( 'Load Session', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Load Session', 'swim-club-manager' ); ?>
             </button>
         </div>
     </form>
 
     <?php if ( ! $group_id ) : ?>
         <p style="margin-top:16px; color:#50575e;">
-            <?php esc_html_e( 'Select a group and date above to record attendance.', 'sc-plugin' ); ?>
+            <?php esc_html_e( 'Select a group and date above to record attendance.', 'swim-club-manager' ); ?>
         </p>
 
     <?php elseif ( empty( $members ) ) : ?>
         <div class="notice notice-warning inline" style="margin-top:16px;">
-            <p><?php esc_html_e( 'No members assigned to this group yet.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'No members assigned to this group yet.', 'swim-club-manager' ); ?></p>
         </div>
 
     <?php else : ?>
@@ -98,13 +98,13 @@ $status_labels = [
         <?php if ( array_sum( $summary ) > 0 ) : ?>
             <div class="sc-att-summary">
                 <span class="sc-att-summary__item sc-att-summary__item--present">
-                    <?php echo esc_html( $summary['present'] ); ?> <?php esc_html_e( 'present', 'sc-plugin' ); ?>
+                    <?php echo esc_html( $summary['present'] ); ?> <?php esc_html_e( 'present', 'swim-club-manager' ); ?>
                 </span>
                 <span class="sc-att-summary__item sc-att-summary__item--absent">
-                    <?php echo esc_html( $summary['absent'] ); ?> <?php esc_html_e( 'absent', 'sc-plugin' ); ?>
+                    <?php echo esc_html( $summary['absent'] ); ?> <?php esc_html_e( 'absent', 'swim-club-manager' ); ?>
                 </span>
                 <span class="sc-att-summary__item sc-att-summary__item--excused">
-                    <?php echo esc_html( $summary['excused'] ); ?> <?php esc_html_e( 'excused', 'sc-plugin' ); ?>
+                    <?php echo esc_html( $summary['excused'] ); ?> <?php esc_html_e( 'excused', 'swim-club-manager' ); ?>
                 </span>
             </div>
         <?php endif; ?>
@@ -118,19 +118,19 @@ $status_labels = [
 
             <div class="sc-att-toolbar">
                 <button type="button" class="button sc-att-mark-all" data-status="present">
-                    ✓ <?php esc_html_e( 'All present', 'sc-plugin' ); ?>
+                    ✓ <?php esc_html_e( 'All present', 'swim-club-manager' ); ?>
                 </button>
                 <button type="button" class="button sc-att-mark-all" data-status="absent">
-                    ✗ <?php esc_html_e( 'All absent', 'sc-plugin' ); ?>
+                    ✗ <?php esc_html_e( 'All absent', 'swim-club-manager' ); ?>
                 </button>
             </div>
 
             <table class="wp-list-table widefat fixed striped sc-att-table">
                 <thead>
                     <tr>
-                        <th class="column-primary"><?php esc_html_e( 'Member', 'sc-plugin' ); ?></th>
-                        <th class="sc-att-col-status"><?php esc_html_e( 'Status', 'sc-plugin' ); ?></th>
-                        <th><?php esc_html_e( 'Note', 'sc-plugin' ); ?></th>
+                        <th class="column-primary"><?php esc_html_e( 'Member', 'swim-club-manager' ); ?></th>
+                        <th class="sc-att-col-status"><?php esc_html_e( 'Status', 'swim-club-manager' ); ?></th>
+                        <th><?php esc_html_e( 'Note', 'swim-club-manager' ); ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -145,10 +145,10 @@ $status_labels = [
                             <td class="column-primary">
                                 <strong><?php echo esc_html( $name ); ?></strong>
                                 <button type="button" class="toggle-row">
-                                    <span class="screen-reader-text"><?php esc_html_e( 'Show more details', 'sc-plugin' ); ?></span>
+                                    <span class="screen-reader-text"><?php esc_html_e( 'Show more details', 'swim-club-manager' ); ?></span>
                                 </button>
                             </td>
-                            <td class="sc-att-col-status" data-colname="<?php esc_attr_e( 'Status', 'sc-plugin' ); ?>">
+                            <td class="sc-att-col-status" data-colname="<?php esc_attr_e( 'Status', 'swim-club-manager' ); ?>">
                                 <div class="sc-att-btns">
                                     <?php foreach ( $status_labels as $sv => $sl ) : ?>
                                         <label class="sc-att-btn sc-att-btn--<?php echo esc_attr( $sv ); ?><?php echo $current === $sv ? ' is-active' : ''; ?>">
@@ -161,12 +161,12 @@ $status_labels = [
                                     <?php endforeach; ?>
                                 </div>
                             </td>
-                            <td data-colname="<?php esc_attr_e( 'Note', 'sc-plugin' ); ?>">
+                            <td data-colname="<?php esc_attr_e( 'Note', 'swim-club-manager' ); ?>">
                                 <input type="text"
                                        name="att[<?php echo esc_attr( $m->ID ); ?>][n]"
                                        value="<?php echo esc_attr( $rec['note'] ); ?>"
                                        class="sc-att-note"
-                                       placeholder="<?php esc_attr_e( 'Note…', 'sc-plugin' ); ?>">
+                                       placeholder="<?php esc_attr_e( 'Note…', 'swim-club-manager' ); ?>">
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -174,9 +174,12 @@ $status_labels = [
             </table>
 
             <p class="submit">
-                <?php submit_button( __( 'Save Attendance', 'sc-plugin' ), 'primary', 'submit', false ); ?>
+                <?php submit_button( __( 'Save Attendance', 'swim-club-manager' ), 'primary', 'submit', false ); ?>
                 <span style="margin-left:12px; color:#50575e; font-size:13px;">
-                    <?php printf( esc_html__( '%d members', 'sc-plugin' ), count( $members ) ); ?>
+                    <?php
+                    /* translators: %d: number of members in this training group */
+                    echo esc_html( sprintf( __( '%d members', 'swim-club-manager' ), count( $members ) ) );
+                    ?>
                 </span>
             </p>
         </form>
@@ -184,7 +187,7 @@ $status_labels = [
         <?php /* ── RECENT SESSIONS ─────────────────────────────────── */ ?>
         <?php $recent = \SwimClub\DB\Attendance::recent_dates( $group_id, 8 ); ?>
         <?php if ( ! empty( $recent ) ) : ?>
-            <h3 style="margin-top:32px;"><?php esc_html_e( 'Recent Sessions', 'sc-plugin' ); ?></h3>
+            <h3 style="margin-top:32px;"><?php esc_html_e( 'Recent Sessions', 'swim-club-manager' ); ?></h3>
             <ul class="sc-att-recent">
                 <?php foreach ( $recent as $d ) :
                     $s   = \SwimClub\DB\Attendance::session_summary( $group_id, $d );

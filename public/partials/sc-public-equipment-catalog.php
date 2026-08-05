@@ -10,9 +10,9 @@
 defined( 'ABSPATH' ) || exit;
 
 $condition_labels = [
-    'good' => __( 'Good', 'sc-plugin' ),
-    'fair' => __( 'Fair', 'sc-plugin' ),
-    'poor' => __( 'Poor', 'sc-plugin' ),
+    'good' => __( 'Good', 'swim-club-manager' ),
+    'fair' => __( 'Fair', 'swim-club-manager' ),
+    'poor' => __( 'Poor', 'swim-club-manager' ),
 ];
 
 $order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) : '';
@@ -21,11 +21,11 @@ $order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) :
 
     <?php if ( 'sent' === $order_result ) : ?>
         <p class="sc-eq-notice sc-eq-notice--success">
-            <?php esc_html_e( 'Thanks! Your order request has been sent — we\'ll be in touch by email.', 'sc-plugin' ); ?>
+            <?php esc_html_e( 'Thanks! Your order request has been sent — we\'ll be in touch by email.', 'swim-club-manager' ); ?>
         </p>
     <?php elseif ( 'error' === $order_result ) : ?>
         <p class="sc-eq-notice sc-eq-notice--error">
-            <?php esc_html_e( 'Something went wrong sending your request. Please check the form and try again.', 'sc-plugin' ); ?>
+            <?php esc_html_e( 'Something went wrong sending your request. Please check the form and try again.', 'swim-club-manager' ); ?>
         </p>
     <?php endif; ?>
 
@@ -67,7 +67,7 @@ $order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) :
                         <?php echo esc_html( $condition_labels[ $condition ] ?? ucfirst( $condition ) ); ?>
                     </span>
                     <?php if ( ! $in_stock ) : ?>
-                        <span class="sc-eq-badge sc-eq-badge--out"><?php esc_html_e( 'Out of stock', 'sc-plugin' ); ?></span>
+                        <span class="sc-eq-badge sc-eq-badge--out"><?php esc_html_e( 'Out of stock', 'swim-club-manager' ); ?></span>
                     <?php endif; ?>
                 </div>
 
@@ -77,7 +77,7 @@ $order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) :
 
                 <button type="button" class="sc-eq-card__order-btn button" data-sc-toggle="<?php echo esc_attr( $form_id ); ?>"
                         <?php disabled( $in_stock, false ); ?>>
-                    <?php esc_html_e( 'Order via email', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Order via email', 'swim-club-manager' ); ?>
                 </button>
 
                 <form id="<?php echo esc_attr( $form_id ); ?>" class="sc-eq-order-form" method="post"
@@ -94,30 +94,30 @@ $order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) :
                     </p>
 
                     <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-name"><?php esc_html_e( 'Your name', 'sc-plugin' ); ?> *</label>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-name"><?php esc_html_e( 'Your name', 'swim-club-manager' ); ?> *</label>
                         <input type="text" id="<?php echo esc_attr( $form_id ); ?>-name" name="sc_name" required>
                     </p>
                     <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-email"><?php esc_html_e( 'Email', 'sc-plugin' ); ?> *</label>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-email"><?php esc_html_e( 'Email', 'swim-club-manager' ); ?> *</label>
                         <input type="email" id="<?php echo esc_attr( $form_id ); ?>-email" name="sc_email" required>
                     </p>
                     <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-phone"><?php esc_html_e( 'Phone (optional)', 'sc-plugin' ); ?></label>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-phone"><?php esc_html_e( 'Phone (optional)', 'swim-club-manager' ); ?></label>
                         <input type="tel" id="<?php echo esc_attr( $form_id ); ?>-phone" name="sc_phone">
                     </p>
                     <?php if ( $size_type && $size_stock ) : ?>
                     <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-size"><?php esc_html_e( 'Size', 'sc-plugin' ); ?> *</label>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-size"><?php esc_html_e( 'Size', 'swim-club-manager' ); ?> *</label>
                         <select id="<?php echo esc_attr( $form_id ); ?>-size" name="sc_size" required>
-                            <option value=""><?php esc_html_e( '— Select —', 'sc-plugin' ); ?></option>
+                            <option value=""><?php esc_html_e( '— Select —', 'swim-club-manager' ); ?></option>
                             <?php foreach ( $size_stock as $slug => $row ) :
                                 $avail      = (int) ( $row['avail'] ?? 0 );
                                 $size_label = \SwimClub\PostTypes\Equipment::size_label( $size_type, $slug );
                                 $option_label = $avail > 0
                                     /* translators: 1: size label, 2: number available in this size */
-                                    ? sprintf( __( '%1$s (%2$d available)', 'sc-plugin' ), $size_label, $avail )
+                                    ? sprintf( __( '%1$s (%2$d available)', 'swim-club-manager' ), $size_label, $avail )
                                     /* translators: %s: size label */
-                                    : sprintf( __( '%s — out of stock', 'sc-plugin' ), $size_label );
+                                    : sprintf( __( '%s — out of stock', 'swim-club-manager' ), $size_label );
                             ?>
                                 <option value="<?php echo esc_attr( $slug ); ?>" <?php disabled( $avail, 0 ); ?>>
                                     <?php echo esc_html( $option_label ); ?>
@@ -127,15 +127,15 @@ $order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) :
                     </p>
                     <?php endif; ?>
                     <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-qty"><?php esc_html_e( 'Quantity', 'sc-plugin' ); ?></label>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-qty"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label>
                         <input type="number" id="<?php echo esc_attr( $form_id ); ?>-qty" name="sc_quantity" min="1" step="1" value="1">
                     </p>
                     <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-notes"><?php esc_html_e( 'Notes (optional)', 'sc-plugin' ); ?></label>
+                        <label for="<?php echo esc_attr( $form_id ); ?>-notes"><?php esc_html_e( 'Notes (optional)', 'swim-club-manager' ); ?></label>
                         <textarea id="<?php echo esc_attr( $form_id ); ?>-notes" name="sc_notes" rows="2"></textarea>
                     </p>
 
-                    <button type="submit" class="button button-primary"><?php esc_html_e( 'Send order request', 'sc-plugin' ); ?></button>
+                    <button type="submit" class="button button-primary"><?php esc_html_e( 'Send order request', 'swim-club-manager' ); ?></button>
                 </form>
             </div>
         </div>

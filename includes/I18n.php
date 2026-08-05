@@ -13,7 +13,7 @@ class I18n {
 
     public function load_plugin_textdomain(): void {
         load_plugin_textdomain(
-            'sc-plugin',
+            'swim-club-manager',
             false,
             dirname( plugin_basename( SC_PLUGIN_FILE ) ) . '/languages/'
         );

@@ -1,9 +1,9 @@
     <?php defined( 'ABSPATH' ) || exit; ?>
     <?php /* ════════════════════════════════════════════════════ RESULTS ══ */ ?>
 
-    <h2 style="margin-top:0;"><?php esc_html_e( 'Results', 'sc-plugin' ); ?></h2>
+    <h2 style="margin-top:0;"><?php esc_html_e( 'Results', 'swim-club-manager' ); ?></h2>
     <p class="description" style="margin-top:-6px;">
-        <?php esc_html_e( 'Personal-best times per discipline, derived from the competition entries logged above.', 'sc-plugin' ); ?>
+        <?php esc_html_e( 'Personal-best times per discipline, derived from the competition entries logged above.', 'swim-club-manager' ); ?>
     </p>
 
     <?php

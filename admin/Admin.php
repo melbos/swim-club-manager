@@ -46,16 +46,16 @@ class Admin {
             SC_VERSION,
             true
         );
-        wp_set_script_translations( 'sc-admin', 'sc-plugin' );
+        wp_set_script_translations( 'sc-admin', 'swim-club-manager' );
         wp_localize_script( 'sc-admin', 'scData', [
             'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
             'restUrl'  => rest_url( 'sc/v1/' ),
             'nonce'    => wp_create_nonce( 'sc_admin_nonce' ),
             'season'   => get_option( 'sc_active_season', '2025-26' ),
             'i18n'     => [
-                'confirmDelete' => __( 'Are you sure you want to delete this?', 'sc-plugin' ),
-                'saved'         => __( 'Changes saved.',                        'sc-plugin' ),
-                'error'         => __( 'An error occurred. Please try again.',  'sc-plugin' ),
+                'confirmDelete' => __( 'Are you sure you want to delete this?', 'swim-club-manager' ),
+                'saved'         => __( 'Changes saved.',                        'swim-club-manager' ),
+                'error'         => __( 'An error occurred. Please try again.',  'swim-club-manager' ),
             ],
         ] );
     }
@@ -80,8 +80,8 @@ class Admin {
         $top_slug   = $can_manage ? self::MENU_SLUG : 'sc-members';
 
         add_menu_page(
-            __( 'Swim Club', 'sc-plugin' ),
-            __( 'Swim Club', 'sc-plugin' ),
+            __( 'Swim Club', 'swim-club-manager' ),
+            __( 'Swim Club', 'swim-club-manager' ),
             'view_sc_members',
             $top_slug,
             [ $this, $can_manage ? 'render_dashboard' : 'render_members' ],
@@ -90,14 +90,14 @@ class Admin {
         );
 
         $submenus = [
-            [ self::MENU_SLUG,   __( 'Swim Club',           'sc-plugin' ), 'manage_sc_members',      'render_dashboard' ],
-            [ 'sc-members',      __( 'Members',             'sc-plugin' ), 'view_sc_members',        'render_members' ],
-            [ 'sc-attendance',   __( 'Attendance',          'sc-plugin' ), 'manage_sc_attendance',   'render_attendance' ],
-            [ 'sc-groups',       __( 'Groups & Schedules',  'sc-plugin' ), 'manage_sc_groups',       'render_groups' ],
-            [ 'sc-competitions', __( 'Competitions',        'sc-plugin' ), 'manage_sc_competitions', 'render_competitions' ],
-            [ 'sc-equipment',    __( 'Club Equipment',      'sc-plugin' ), 'manage_sc_equipment',    'render_equipment' ],
-            [ 'sc-orders',       __( 'Orders',              'sc-plugin' ), 'manage_sc_equipment',    'render_orders' ],
-            [ 'sc-settings',     __( 'Settings',            'sc-plugin' ), 'manage_options',         'render_settings' ],
+            [ self::MENU_SLUG,   __( 'Swim Club',           'swim-club-manager' ), 'manage_sc_members',      'render_dashboard' ],
+            [ 'sc-members',      __( 'Members',             'swim-club-manager' ), 'view_sc_members',        'render_members' ],
+            [ 'sc-attendance',   __( 'Attendance',          'swim-club-manager' ), 'manage_sc_attendance',   'render_attendance' ],
+            [ 'sc-groups',       __( 'Groups & Schedules',  'swim-club-manager' ), 'manage_sc_groups',       'render_groups' ],
+            [ 'sc-competitions', __( 'Competitions',        'swim-club-manager' ), 'manage_sc_competitions', 'render_competitions' ],
+            [ 'sc-equipment',    __( 'Club Equipment',      'swim-club-manager' ), 'manage_sc_equipment',    'render_equipment' ],
+            [ 'sc-orders',       __( 'Orders',              'swim-club-manager' ), 'manage_sc_equipment',    'render_orders' ],
+            [ 'sc-settings',     __( 'Settings',            'swim-club-manager' ), 'manage_options',         'render_settings' ],
         ];
 
         foreach ( $submenus as [ $slug, $label, $cap, $cb ] ) {
@@ -129,25 +129,25 @@ class Admin {
         $boxes = [
             [
                 'sc_member_details',
-                __( 'Member Details',      'sc-plugin' ),
+                __( 'Member Details',      'swim-club-manager' ),
                 'Meta_Boxes\\Member',
                 'sc_member',
             ],
             [
                 'sc_group_details',
-                __( 'Group Details',       'sc-plugin' ),
+                __( 'Group Details',       'swim-club-manager' ),
                 'Meta_Boxes\\Group',
                 'sc_group',
             ],
             [
                 'sc_competition_details',
-                __( 'Competition Details', 'sc-plugin' ),
+                __( 'Competition Details', 'swim-club-manager' ),
                 'Meta_Boxes\\Competition',
                 'sc_competition',
             ],
             [
                 'sc_equipment_details',
-                __( 'Club Equipment Details', 'sc-plugin' ),
+                __( 'Club Equipment Details', 'swim-club-manager' ),
                 'Meta_Boxes\\Equipment',
                 'sc_equipment',
             ],
@@ -186,9 +186,9 @@ class Admin {
         return array_merge(
             [
                 '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG ) ) . '">'
-                . esc_html__( 'Dashboard', 'sc-plugin' ) . '</a>',
+                . esc_html__( 'Dashboard', 'swim-club-manager' ) . '</a>',
                 '<a href="' . esc_url( admin_url( 'admin.php?page=sc-settings' ) ) . '">'
-                . esc_html__( 'Settings', 'sc-plugin' ) . '</a>',
+                . esc_html__( 'Settings', 'swim-club-manager' ) . '</a>',
             ],
             $links
         );

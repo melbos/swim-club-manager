@@ -91,16 +91,16 @@ class Group {
 
     private function labels(): array {
         return [
-            'name'               => __( 'Groups',              'sc-plugin' ),
-            'singular_name'      => __( 'Group',               'sc-plugin' ),
-            'add_new'            => __( 'Add Group',           'sc-plugin' ),
-            'add_new_item'       => __( 'Add New Group',       'sc-plugin' ),
-            'edit_item'          => __( 'Edit Group',          'sc-plugin' ),
-            'new_item'           => __( 'New Group',           'sc-plugin' ),
-            'view_item'          => __( 'View Group',          'sc-plugin' ),
-            'search_items'       => __( 'Search Groups',       'sc-plugin' ),
-            'not_found'          => __( 'No groups found.',    'sc-plugin' ),
-            'not_found_in_trash' => __( 'No groups in trash.', 'sc-plugin' ),
+            'name'               => __( 'Groups',              'swim-club-manager' ),
+            'singular_name'      => __( 'Group',               'swim-club-manager' ),
+            'add_new'            => __( 'Add Group',           'swim-club-manager' ),
+            'add_new_item'       => __( 'Add New Group',       'swim-club-manager' ),
+            'edit_item'          => __( 'Edit Group',          'swim-club-manager' ),
+            'new_item'           => __( 'New Group',           'swim-club-manager' ),
+            'view_item'          => __( 'View Group',          'swim-club-manager' ),
+            'search_items'       => __( 'Search Groups',       'swim-club-manager' ),
+            'not_found'          => __( 'No groups found.',    'swim-club-manager' ),
+            'not_found_in_trash' => __( 'No groups in trash.', 'swim-club-manager' ),
         ];
     }
 }

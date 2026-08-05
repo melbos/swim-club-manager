@@ -13,12 +13,12 @@ $fee_second_child  = get_option( 'sc_membership_fee_2nd_child', '' );
 $fee_third_child   = get_option( 'sc_membership_fee_3rd_child', '' );
 ?>
 <div class="wrap sc-admin">
-    <h1><?php esc_html_e( 'Settings', 'sc-plugin' ); ?></h1>
+    <h1><?php esc_html_e( 'Settings', 'swim-club-manager' ); ?></h1>
     <hr class="wp-header-end">
 
     <?php if ( isset( $_GET['saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Settings saved.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Settings saved.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -26,58 +26,58 @@ $fee_third_child   = get_option( 'sc_membership_fee_3rd_child', '' );
         <?php wp_nonce_field( 'sc_save_settings', 'sc_settings_nonce' ); ?>
         <input type="hidden" name="action" value="sc_save_settings">
 
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Membership Fees', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Membership Fees', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_membership_fee"><?php esc_html_e( 'Monthly Membership Fee', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_membership_fee"><?php esc_html_e( 'Monthly Membership Fee', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_membership_fee" name="sc_membership_fee"
                            value="<?php echo esc_attr( $fee_standard ); ?>"
                            class="regular-text" placeholder="0.00">
                     <p class="description">
-                        <?php esc_html_e( 'Standard monthly fee each member pays.', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Standard monthly fee each member pays.', 'swim-club-manager' ); ?>
                     </p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_membership_fee_2nd_child"><?php esc_html_e( '2nd Child Monthly Fee', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_membership_fee_2nd_child"><?php esc_html_e( '2nd Child Monthly Fee', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_membership_fee_2nd_child" name="sc_membership_fee_2nd_child"
                            value="<?php echo esc_attr( $fee_second_child ); ?>"
                            class="regular-text" placeholder="0.00">
                     <p class="description">
-                        <?php esc_html_e( 'Discounted monthly fee for a family\'s 2nd enrolled child.', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Discounted monthly fee for a family\'s 2nd enrolled child.', 'swim-club-manager' ); ?>
                     </p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_membership_fee_3rd_child"><?php esc_html_e( '3rd Child Monthly Fee', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_membership_fee_3rd_child"><?php esc_html_e( '3rd Child Monthly Fee', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_membership_fee_3rd_child" name="sc_membership_fee_3rd_child"
                            value="<?php echo esc_attr( $fee_third_child ); ?>"
                            class="regular-text" placeholder="0.00">
                     <p class="description">
-                        <?php esc_html_e( 'Discounted monthly fee for a family\'s 3rd enrolled child (and beyond).', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Discounted monthly fee for a family\'s 3rd enrolled child (and beyond).', 'swim-club-manager' ); ?>
                     </p>
                 </td>
             </tr>
         </table>
 
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Club Equipment Orders', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Club Equipment Orders', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_club_email"><?php esc_html_e( 'Orders Email Recipient', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_club_email"><?php esc_html_e( 'Orders Email Recipient', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="email" id="sc_club_email" name="sc_club_email"
                            value="<?php echo esc_attr( $orders_email ); ?>"
                            class="regular-text" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
                     <p class="description">
-                        <?php esc_html_e( 'Club equipment order requests submitted from the website are sent here. Leave blank to use the site admin email.', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Club equipment order requests submitted from the website are sent here. Leave blank to use the site admin email.', 'swim-club-manager' ); ?>
                     </p>
                 </td>
             </tr>
         </table>
 
-        <?php submit_button( __( 'Save Settings', 'sc-plugin' ) ); ?>
+        <?php submit_button( __( 'Save Settings', 'swim-club-manager' ) ); ?>
     </form>
 </div>

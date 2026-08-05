@@ -34,17 +34,17 @@ class Program {
 
     private function labels(): array {
         return [
-            'name'              => __( 'Programmes',           'sc-plugin' ),
-            'singular_name'     => __( 'Programme',            'sc-plugin' ),
-            'search_items'      => __( 'Search Programmes',    'sc-plugin' ),
-            'all_items'         => __( 'All Programmes',       'sc-plugin' ),
-            'parent_item'       => __( 'Parent Programme',     'sc-plugin' ),
-            'parent_item_colon' => __( 'Parent Programme:',    'sc-plugin' ),
-            'edit_item'         => __( 'Edit Programme',       'sc-plugin' ),
-            'update_item'       => __( 'Update Programme',     'sc-plugin' ),
-            'add_new_item'      => __( 'Add New Programme',    'sc-plugin' ),
-            'new_item_name'     => __( 'New Programme Name',   'sc-plugin' ),
-            'not_found'         => __( 'No programmes found.', 'sc-plugin' ),
+            'name'              => __( 'Programmes',           'swim-club-manager' ),
+            'singular_name'     => __( 'Programme',            'swim-club-manager' ),
+            'search_items'      => __( 'Search Programmes',    'swim-club-manager' ),
+            'all_items'         => __( 'All Programmes',       'swim-club-manager' ),
+            'parent_item'       => __( 'Parent Programme',     'swim-club-manager' ),
+            'parent_item_colon' => __( 'Parent Programme:',    'swim-club-manager' ),
+            'edit_item'         => __( 'Edit Programme',       'swim-club-manager' ),
+            'update_item'       => __( 'Update Programme',     'swim-club-manager' ),
+            'add_new_item'      => __( 'Add New Programme',    'swim-club-manager' ),
+            'new_item_name'     => __( 'New Programme Name',   'swim-club-manager' ),
+            'not_found'         => __( 'No programmes found.', 'swim-club-manager' ),
         ];
     }
 }

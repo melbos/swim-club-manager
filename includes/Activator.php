@@ -125,11 +125,11 @@ class Activator {
 
     private static function seed_taxonomies(): void {
         $programs = [
-            'beginner'         => __( 'Beginners',          'sc-plugin' ),
-            'swimming-school'  => __( 'Swimming School',    'sc-plugin' ),
-            'advanced'         => __( 'Advanced',           'sc-plugin' ),
-            'advanced-adults'  => __( 'Advanced – Adults',  'sc-plugin' ),
-            'competitive'      => __( 'Competitive',        'sc-plugin' ),
+            'beginner'         => __( 'Beginners',          'swim-club-manager' ),
+            'swimming-school'  => __( 'Swimming School',    'swim-club-manager' ),
+            'advanced'         => __( 'Advanced',           'swim-club-manager' ),
+            'advanced-adults'  => __( 'Advanced – Adults',  'swim-club-manager' ),
+            'competitive'      => __( 'Competitive',        'swim-club-manager' ),
         ];
 
         foreach ( $programs as $slug => $name ) {

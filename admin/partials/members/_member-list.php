@@ -72,12 +72,12 @@
         <input type="hidden" name="page" value="sc-members">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input type="search" name="s"
-                   placeholder="<?php esc_attr_e( 'Search by name…', 'sc-plugin' ); ?>"
+                   placeholder="<?php esc_attr_e( 'Search by name…', 'swim-club-manager' ); ?>"
                    value="<?php echo esc_attr( $search ); ?>"
                    class="regular-text">
 
             <select name="filter_group">
-                <option value="0"><?php esc_html_e( 'All groups', 'sc-plugin' ); ?></option>
+                <option value="0"><?php esc_html_e( 'All groups', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $all_groups as $g ) : ?>
                     <option value="<?php echo esc_attr( $g->ID ); ?>"
                             <?php selected( $filter_group, $g->ID ); ?>>
@@ -87,7 +87,7 @@
             </select>
 
             <select name="filter_status">
-                <option value=""><?php esc_html_e( 'All statuses', 'sc-plugin' ); ?></option>
+                <option value=""><?php esc_html_e( 'All statuses', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $statuses as $slug => $label ) : ?>
                     <option value="<?php echo esc_attr( $slug ); ?>"
                             <?php selected( $filter_status, $slug ); ?>>
@@ -97,7 +97,7 @@
             </select>
 
             <span style="color:#8c8f94;padding:0 2px;">|</span>
-            <span style="font-size:13px;color:#50575e;"><?php esc_html_e( 'Fee check:', 'sc-plugin' ); ?></span>
+            <span style="font-size:13px;color:#50575e;"><?php esc_html_e( 'Fee check:', 'swim-club-manager' ); ?></span>
 
             <?php if ( ! empty( $all_seasons ) && ! is_wp_error( $all_seasons ) ) : ?>
                 <select name="fee_season">
@@ -119,12 +119,12 @@
             </select>
 
             <button type="submit" class="button">
-                <?php esc_html_e( 'Filter', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Filter', 'swim-club-manager' ); ?>
             </button>
 
             <?php if ( $is_filtered ) : ?>
                 <a href="<?php echo esc_url( $list_url ); ?>" class="button button-link">
-                    <?php esc_html_e( 'Clear', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Clear', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -133,11 +133,11 @@
     <p style="color:#50575e;margin:6px 0 12px;font-size:13px;">
         <?php printf(
             /* translators: %d: member count */
-            esc_html( _n( '%d member', '%d members', $total, 'sc-plugin' ) ),
-            $total
+            esc_html( _n( '%d member', '%d members', $total, 'swim-club-manager' ) ),
+            absint( $total )
         ); ?>
         <?php if ( $is_filtered ) : ?>
-            &mdash; <a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'show all', 'sc-plugin' ); ?></a>
+            &mdash; <a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'show all', 'swim-club-manager' ); ?></a>
         <?php endif; ?>
     </p>
 
@@ -149,13 +149,13 @@
                   style="font-size:56px;width:56px;height:56px;color:#dcdcde;display:block;margin:0 auto 12px;"></span>
             <p style="font-size:15px;color:#50575e;margin:0 0 16px;">
                 <?php echo $is_filtered
-                    ? esc_html__( 'No members match your filters.', 'sc-plugin' )
-                    : esc_html__( 'No members yet.', 'sc-plugin' ); ?>
+                    ? esc_html__( 'No members match your filters.', 'swim-club-manager' )
+                    : esc_html__( 'No members yet.', 'swim-club-manager' ); ?>
             </p>
             <?php if ( ! $is_filtered ) : ?>
                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members&action=new' ) ); ?>"
                    class="button button-primary">
-                    <?php esc_html_e( 'Add your first member', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Add your first member', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -166,13 +166,13 @@
             <thead>
                 <tr>
                     <th style="width:52px;"></th>
-                    <th class="column-primary" style="width:160px;"><?php esc_html_e( 'Name',       'sc-plugin' ); ?></th>
-                    <th style="width:120px;"><?php esc_html_e( 'Birthday',    'sc-plugin' ); ?></th>
-                    <th style="width:160px;"><?php esc_html_e( 'Group',       'sc-plugin' ); ?></th>
-                    <th style="width:90px;"><?php esc_html_e( 'Status',      'sc-plugin' ); ?></th>
-                    <th style="width:88px;"><?php esc_html_e( 'Contestant',  'sc-plugin' ); ?></th>
+                    <th class="column-primary" style="width:160px;"><?php esc_html_e( 'Name',       'swim-club-manager' ); ?></th>
+                    <th style="width:120px;"><?php esc_html_e( 'Birthday',    'swim-club-manager' ); ?></th>
+                    <th style="width:160px;"><?php esc_html_e( 'Group',       'swim-club-manager' ); ?></th>
+                    <th style="width:90px;"><?php esc_html_e( 'Status',      'swim-club-manager' ); ?></th>
+                    <th style="width:88px;"><?php esc_html_e( 'Contestant',  'swim-club-manager' ); ?></th>
                     <th style="width:100px;">
-                        <?php esc_html_e( 'Membership Fee', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Membership Fee', 'swim-club-manager' ); ?>
                         <?php if ( isset( $season_periods[ $fee_period ] ) ) : ?>
                             <br><span style="font-weight:400;color:#8c8f94;"><?php echo esc_html( $season_periods[ $fee_period ] ); ?></span>
                         <?php endif; ?>
@@ -200,7 +200,7 @@
                     if ( $dob ) {
                         try {
                             $age_str = ( new \DateTime() )->diff( new \DateTime( $dob ) )->y
-                                . ' ' . __( 'y', 'sc-plugin' );
+                                . ' ' . __( 'y', 'swim-club-manager' );
                         } catch ( \Exception $e ) {
                             // ignore malformed date
                         }
@@ -228,15 +228,15 @@
                         <div class="row-actions">
                             <span class="edit">
                                 <a href="<?php echo esc_url( $edit_url ); ?>">
-                                    <?php esc_html_e( 'Edit', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Edit', 'swim-club-manager' ); ?>
                                 </a> |
                             </span>
                             <span class="delete">
                                 <a href="<?php echo esc_url( $del_url ); ?>"
                                    class="sc-delete-confirm"
                                    style="color:#b32d2e;"
-                                   data-confirm="<?php esc_attr_e( 'Delete this member? This cannot be undone.', 'sc-plugin' ); ?>">
-                                    <?php esc_html_e( 'Delete', 'sc-plugin' ); ?>
+                                   data-confirm="<?php esc_attr_e( 'Delete this member? This cannot be undone.', 'swim-club-manager' ); ?>">
+                                    <?php esc_html_e( 'Delete', 'swim-club-manager' ); ?>
                                 </a>
                             </span>
                         </div>
@@ -257,7 +257,7 @@
                     </td>
                     <td style="vertical-align:middle;">
                         <?php if ( $contestant ) : ?>
-                            <span class="sc-badge sc-badge--active"><?php esc_html_e( 'Yes', 'sc-plugin' ); ?></span>
+                            <span class="sc-badge sc-badge--active"><?php esc_html_e( 'Yes', 'swim-club-manager' ); ?></span>
                         <?php else : ?>
                             —
                         <?php endif; ?>

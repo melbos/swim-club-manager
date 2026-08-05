@@ -16,7 +16,7 @@ $bar_color = $rate >= 80 ? '#28a745' : ( $rate >= 50 ? '#ffc107' : '#dc3545' );
 ?>
 <div class="sc-attendance-stats">
     <div class="sc-as-header">
-        <span class="sc-as-label"><?php esc_html_e( 'Attendance Rate', 'sc-plugin' ); ?></span>
+        <span class="sc-as-label"><?php esc_html_e( 'Attendance Rate', 'swim-club-manager' ); ?></span>
         <?php if ( $season ) : ?>
             <span class="sc-as-season"><?php echo esc_html( $season ); ?></span>
         <?php endif; ?>

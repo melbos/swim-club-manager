@@ -52,7 +52,7 @@ class Pagination {
             <span style="flex:1;text-align:left;">
                 <?php if ( $current_page > 1 ) : ?>
                     <a class="button" href="<?php echo esc_url( add_query_arg( $param, $current_page - 1, $base_url ) ); ?>">
-                        <?php esc_html_e( '‹ Previous', 'sc-plugin' ); ?>
+                        <?php esc_html_e( '‹ Previous', 'swim-club-manager' ); ?>
                     </a>
                 <?php endif; ?>
             </span>
@@ -60,16 +60,16 @@ class Pagination {
                 <?php
                 printf(
                     /* translators: 1: current page number, 2: total number of pages */
-                    esc_html__( 'Page %1$d of %2$d', 'sc-plugin' ),
-                    $current_page,
-                    $total_pages
+                    esc_html__( 'Page %1$d of %2$d', 'swim-club-manager' ),
+                    absint( $current_page ),
+                    absint( $total_pages )
                 );
                 ?>
             </span>
             <span style="flex:1;text-align:right;">
                 <?php if ( $current_page < $total_pages ) : ?>
                     <a class="button" href="<?php echo esc_url( add_query_arg( $param, $current_page + 1, $base_url ) ); ?>">
-                        <?php esc_html_e( 'Next ›', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Next ›', 'swim-club-manager' ); ?>
                     </a>
                 <?php endif; ?>
             </span>

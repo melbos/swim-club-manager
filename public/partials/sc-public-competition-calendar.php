@@ -11,16 +11,16 @@
 defined( 'ABSPATH' ) || exit;
 
 $type_labels = [
-    'local'         => __( 'Local',         'sc-plugin' ),
-    'regional'      => __( 'Regional',      'sc-plugin' ),
-    'national'      => __( 'National',      'sc-plugin' ),
-    'international' => __( 'International', 'sc-plugin' ),
+    'local'         => __( 'Local',         'swim-club-manager' ),
+    'regional'      => __( 'Regional',      'swim-club-manager' ),
+    'national'      => __( 'National',      'swim-club-manager' ),
+    'international' => __( 'International', 'swim-club-manager' ),
 ];
 
 $obligation_labels = [
-    'none'        => __( 'Not obligatory', 'sc-plugin' ),
-    'mandatory'   => __( 'Mandatory', 'sc-plugin' ),
-    'club_funded' => __( 'Mandatory — club co-funded', 'sc-plugin' ),
+    'none'        => __( 'Not obligatory', 'swim-club-manager' ),
+    'mandatory'   => __( 'Mandatory', 'swim-club-manager' ),
+    'club_funded' => __( 'Mandatory — club co-funded', 'swim-club-manager' ),
 ];
 
 $today = current_time( 'Y-m-d' );
@@ -30,12 +30,12 @@ $today = current_time( 'Y-m-d' );
     <table class="sc-cc-table">
         <thead>
             <tr>
-                <th><?php esc_html_e( 'Date',       'sc-plugin' ); ?></th>
-                <th><?php esc_html_e( 'Competition', 'sc-plugin' ); ?></th>
-                <th><?php esc_html_e( 'City',        'sc-plugin' ); ?></th>
-                <th><?php esc_html_e( 'Type',        'sc-plugin' ); ?></th>
-                <th><?php esc_html_e( 'Obligation',  'sc-plugin' ); ?></th>
-                <th><?php esc_html_e( 'Categories',  'sc-plugin' ); ?></th>
+                <th><?php esc_html_e( 'Date',       'swim-club-manager' ); ?></th>
+                <th><?php esc_html_e( 'Competition', 'swim-club-manager' ); ?></th>
+                <th><?php esc_html_e( 'City',        'swim-club-manager' ); ?></th>
+                <th><?php esc_html_e( 'Type',        'swim-club-manager' ); ?></th>
+                <th><?php esc_html_e( 'Obligation',  'swim-club-manager' ); ?></th>
+                <th><?php esc_html_e( 'Categories',  'swim-club-manager' ); ?></th>
             </tr>
         </thead>
         <tbody>
@@ -66,10 +66,10 @@ $today = current_time( 'Y-m-d' );
                 }
             ?>
             <tr class="<?php echo $is_past ? 'sc-cc-row--past' : ''; ?>">
-                <td data-colname="<?php esc_attr_e( 'Date', 'sc-plugin' ); ?>"><?php echo esc_html( $date_display ); ?></td>
-                <td data-colname="<?php esc_attr_e( 'Competition', 'sc-plugin' ); ?>"><?php echo esc_html( $comp->post_title ); ?></td>
-                <td data-colname="<?php esc_attr_e( 'City', 'sc-plugin' ); ?>"><?php echo esc_html( $c_city ?: '—' ); ?></td>
-                <td data-colname="<?php esc_attr_e( 'Type', 'sc-plugin' ); ?>">
+                <td data-colname="<?php esc_attr_e( 'Date', 'swim-club-manager' ); ?>"><?php echo esc_html( $date_display ); ?></td>
+                <td data-colname="<?php esc_attr_e( 'Competition', 'swim-club-manager' ); ?>"><?php echo esc_html( $comp->post_title ); ?></td>
+                <td data-colname="<?php esc_attr_e( 'City', 'swim-club-manager' ); ?>"><?php echo esc_html( $c_city ?: '—' ); ?></td>
+                <td data-colname="<?php esc_attr_e( 'Type', 'swim-club-manager' ); ?>">
                     <?php if ( $c_type ) : ?>
                         <span class="sc-cc-badge sc-cc-badge--type-<?php echo esc_attr( $c_type ); ?>">
                             <?php echo esc_html( $type_labels[ $c_type ] ?? ucfirst( $c_type ) ); ?>
@@ -78,13 +78,13 @@ $today = current_time( 'Y-m-d' );
                         —
                     <?php endif; ?>
                 </td>
-                <td data-colname="<?php esc_attr_e( 'Obligation', 'sc-plugin' ); ?>">
+                <td data-colname="<?php esc_attr_e( 'Obligation', 'swim-club-manager' ); ?>">
                     <span class="sc-cc-badge sc-cc-badge--obligation-<?php echo esc_attr( $c_obligation ); ?>">
                         <?php echo esc_html( $obligation_labels[ $c_obligation ] ?? ucfirst( $c_obligation ) ); ?>
                     </span>
                 </td>
-                <td data-colname="<?php esc_attr_e( 'Categories', 'sc-plugin' ); ?>">
-                    <?php echo $age_cat_names ? esc_html( implode( ', ', $age_cat_names ) ) : esc_html__( 'All categories', 'sc-plugin' ); ?>
+                <td data-colname="<?php esc_attr_e( 'Categories', 'swim-club-manager' ); ?>">
+                    <?php echo $age_cat_names ? esc_html( implode( ', ', $age_cat_names ) ) : esc_html__( 'All categories', 'swim-club-manager' ); ?>
                 </td>
             </tr>
             <?php endforeach; ?>

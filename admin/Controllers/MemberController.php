@@ -17,7 +17,7 @@ class MemberController extends Controller {
         $can_manage = current_user_can( 'manage_sc_members' );
 
         if ( ! $can_manage && ! current_user_can( 'view_sc_members' ) ) {
-            wp_die( esc_html__( 'Insufficient permissions.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Insufficient permissions.', 'swim-club-manager' ) );
         }
 
         $member_id = absint( $_POST['member_id'] ?? 0 );
@@ -27,7 +27,7 @@ class MemberController extends Controller {
         if ( ! $can_manage ) {
             $linked_ids = \SwimClub\PostTypes\Member::linked_member_ids( get_current_user_id() );
             if ( ! $member_id || ! in_array( $member_id, $linked_ids, true ) ) {
-                wp_die( esc_html__( 'Insufficient permissions.', 'sc-plugin' ) );
+                wp_die( esc_html__( 'Insufficient permissions.', 'swim-club-manager' ) );
             }
         }
 
@@ -36,13 +36,13 @@ class MemberController extends Controller {
         $name       = trim( $first_name . ' ' . $last_name );
 
         if ( ! $name ) {
-            wp_die( esc_html__( 'First name and last name are required.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'First name and last name are required.', 'swim-club-manager' ) );
         }
 
         $oib = \SwimClub\PostTypes\Member::sanitize_oib( wp_unslash( $_POST['_sc_oib'] ?? '' ) );
 
         if ( ! \SwimClub\PostTypes\Member::is_valid_oib( $oib ) ) {
-            wp_die( esc_html__( 'A valid 11-digit OIB is required.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'A valid 11-digit OIB is required.', 'swim-club-manager' ) );
         }
 
         $oib_owner = get_posts( [
@@ -56,14 +56,14 @@ class MemberController extends Controller {
         ] );
 
         if ( $oib_owner ) {
-            wp_die( esc_html__( 'This OIB is already assigned to another member.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'This OIB is already assigned to another member.', 'swim-club-manager' ) );
         }
 
         $member_id = $this->upsert_post( $member_id, [
             'post_type'   => 'sc_member',
             'post_title'  => $name,
             'post_status' => 'publish',
-        ], __( 'Failed to save member.', 'sc-plugin' ) );
+        ], __( 'Failed to save member.', 'swim-club-manager' ) );
 
         // Handle photo upload (personal info — allowed for view-only accounts too).
         if ( ! empty( $_FILES['sc_photo']['name'] ) ) {

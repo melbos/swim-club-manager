@@ -20,10 +20,10 @@ class EquipmentOrderController extends Controller {
         $equipment_id = absint( $_POST['equipment_id'] ?? 0 );
 
         if ( ! $member_id || ! get_post( $member_id ) ) {
-            wp_die( esc_html__( 'Invalid member.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Invalid member.', 'swim-club-manager' ) );
         }
         if ( ! $equipment_id || 'sc_equipment' !== get_post_type( $equipment_id ) ) {
-            wp_die( esc_html__( 'Please choose a club equipment item.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Please choose a club equipment item.', 'swim-club-manager' ) );
         }
 
         \SwimClub\DB\EquipmentOrders::save( [
@@ -46,12 +46,12 @@ class EquipmentOrderController extends Controller {
         $back_to   = sanitize_key( $_REQUEST['back'] ?? '' );
 
         if ( ! $order_id ) {
-            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
         $this->verify_request_nonce_or_die( 'sc_delete_equipment_order_' . $order_id );
 
         if ( ! current_user_can( 'manage_sc_members' ) && ! current_user_can( 'manage_sc_equipment' ) ) {
-            wp_die( esc_html__( 'Insufficient permissions.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Insufficient permissions.', 'swim-club-manager' ) );
         }
 
         \SwimClub\DB\EquipmentOrders::delete( $order_id );
@@ -68,7 +68,7 @@ class EquipmentOrderController extends Controller {
         $order_id = absint( $_POST['order_id'] ?? 0 );
 
         if ( ! $order_id ) {
-            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
         $this->verify_nonce_or_die( 'sc_order_status_nonce', 'sc_update_order_status_' . $order_id );
         $this->require_cap_or_die( 'manage_sc_equipment' );
@@ -76,7 +76,7 @@ class EquipmentOrderController extends Controller {
         $status = sanitize_key( wp_unslash( $_POST['status'] ?? '' ) );
 
         if ( ! in_array( $status, \SwimClub\DB\EquipmentOrders::STATUSES, true ) ) {
-            wp_die( esc_html__( 'Invalid status.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Invalid status.', 'swim-club-manager' ) );
         }
 
         \SwimClub\DB\EquipmentOrders::update_status( $order_id, $status );

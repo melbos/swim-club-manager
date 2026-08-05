@@ -95,16 +95,16 @@ class Member {
 
     private function labels(): array {
         return [
-            'name'               => __( 'Members',              'sc-plugin' ),
-            'singular_name'      => __( 'Member',               'sc-plugin' ),
-            'add_new'            => __( 'Add Member',           'sc-plugin' ),
-            'add_new_item'       => __( 'Add New Member',       'sc-plugin' ),
-            'edit_item'          => __( 'Edit Member',          'sc-plugin' ),
-            'new_item'           => __( 'New Member',           'sc-plugin' ),
-            'view_item'          => __( 'View Member',          'sc-plugin' ),
-            'search_items'       => __( 'Search Members',       'sc-plugin' ),
-            'not_found'          => __( 'No members found.',    'sc-plugin' ),
-            'not_found_in_trash' => __( 'No members in trash.', 'sc-plugin' ),
+            'name'               => __( 'Members',              'swim-club-manager' ),
+            'singular_name'      => __( 'Member',               'swim-club-manager' ),
+            'add_new'            => __( 'Add Member',           'swim-club-manager' ),
+            'add_new_item'       => __( 'Add New Member',       'swim-club-manager' ),
+            'edit_item'          => __( 'Edit Member',          'swim-club-manager' ),
+            'new_item'           => __( 'New Member',           'swim-club-manager' ),
+            'view_item'          => __( 'View Member',          'swim-club-manager' ),
+            'search_items'       => __( 'Search Members',       'swim-club-manager' ),
+            'not_found'          => __( 'No members found.',    'swim-club-manager' ),
+            'not_found_in_trash' => __( 'No members in trash.', 'swim-club-manager' ),
         ];
     }
 
@@ -330,7 +330,7 @@ class Member {
      * the site's configured timezone.
      */
     public static function last_month_key(): string {
-        return date( 'Y-m', strtotime( current_time( 'Y-m-d' ) . ' first day of last month' ) );
+        return gmdate( 'Y-m', strtotime( current_time( 'Y-m-d' ) . ' first day of last month' ) );
     }
 
     /**

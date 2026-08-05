@@ -8,10 +8,10 @@
 defined( 'ABSPATH' ) || exit;
 
 $status_labels = [
-    'pending'   => __( 'Pending',   'sc-plugin' ),
-    'delivered' => __( 'Delivered', 'sc-plugin' ),
-    'closed'    => __( 'Closed',    'sc-plugin' ),
-    'completed' => __( 'Completed', 'sc-plugin' ),
+    'pending'   => __( 'Pending',   'swim-club-manager' ),
+    'delivered' => __( 'Delivered', 'swim-club-manager' ),
+    'closed'    => __( 'Closed',    'swim-club-manager' ),
+    'completed' => __( 'Completed', 'swim-club-manager' ),
 ];
 
 $status_badge = [
@@ -33,18 +33,18 @@ $total      = $pagination['total'];
 ?>
 <div class="wrap sc-admin">
 
-    <h1 class="wp-heading-inline"><?php esc_html_e( 'Club Equipment Orders', 'sc-plugin' ); ?></h1>
+    <h1 class="wp-heading-inline"><?php esc_html_e( 'Club Equipment Orders', 'swim-club-manager' ); ?></h1>
     <hr class="wp-header-end">
 
     <?php if ( isset( $_GET['status_updated'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Order status updated.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Order status updated.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
     <?php if ( isset( $_GET['order_deleted'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Order removed.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Order removed.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -54,7 +54,7 @@ $total      = $pagination['total'];
         <input type="hidden" name="page" value="sc-orders">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <select name="filter_status">
-                <option value=""><?php esc_html_e( 'All statuses', 'sc-plugin' ); ?></option>
+                <option value=""><?php esc_html_e( 'All statuses', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $status_labels as $slug => $label ) : ?>
                     <option value="<?php echo esc_attr( $slug ); ?>"
                             <?php selected( $filter_status, $slug ); ?>>
@@ -64,12 +64,12 @@ $total      = $pagination['total'];
             </select>
 
             <button type="submit" class="button">
-                <?php esc_html_e( 'Filter', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Filter', 'swim-club-manager' ); ?>
             </button>
 
             <?php if ( $filter_status ) : ?>
                 <a href="<?php echo esc_url( $list_url ); ?>" class="button button-link">
-                    <?php esc_html_e( 'Clear', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Clear', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -78,11 +78,11 @@ $total      = $pagination['total'];
     <p style="color:#50575e;margin:6px 0 12px;font-size:13px;">
         <?php printf(
             /* translators: %d: order count */
-            esc_html( _n( '%d order', '%d orders', $total, 'sc-plugin' ) ),
-            $total
+            esc_html( _n( '%d order', '%d orders', $total, 'swim-club-manager' ) ),
+            absint( $total )
         ); ?>
         <?php if ( $filter_status ) : ?>
-            &mdash; <a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'show all', 'sc-plugin' ); ?></a>
+            &mdash; <a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'show all', 'swim-club-manager' ); ?></a>
         <?php endif; ?>
     </p>
 
@@ -94,8 +94,8 @@ $total      = $pagination['total'];
                   style="font-size:56px;width:56px;height:56px;color:#dcdcde;display:block;margin:0 auto 12px;"></span>
             <p style="font-size:15px;color:#50575e;margin:0;">
                 <?php echo $filter_status
-                    ? esc_html__( 'No orders match this filter.', 'sc-plugin' )
-                    : esc_html__( 'No club equipment orders yet.', 'sc-plugin' ); ?>
+                    ? esc_html__( 'No orders match this filter.', 'swim-club-manager' )
+                    : esc_html__( 'No club equipment orders yet.', 'swim-club-manager' ); ?>
             </p>
         </div>
 
@@ -104,13 +104,13 @@ $total      = $pagination['total'];
         <table class="wp-list-table widefat fixed striped sc-orders-table">
             <thead>
                 <tr>
-                    <th><?php esc_html_e( 'Member',   'sc-plugin' ); ?></th>
-                    <th><?php esc_html_e( 'Item',     'sc-plugin' ); ?></th>
-                    <th style="width:60px;"><?php esc_html_e( 'Qty',   'sc-plugin' ); ?></th>
-                    <th style="width:110px;"><?php esc_html_e( 'Date',  'sc-plugin' ); ?></th>
-                    <th style="width:90px;"><?php esc_html_e( 'Price', 'sc-plugin' ); ?></th>
-                    <th><?php esc_html_e( 'Notes',    'sc-plugin' ); ?></th>
-                    <th style="width:260px;"><?php esc_html_e( 'Status', 'sc-plugin' ); ?></th>
+                    <th><?php esc_html_e( 'Member',   'swim-club-manager' ); ?></th>
+                    <th><?php esc_html_e( 'Item',     'swim-club-manager' ); ?></th>
+                    <th style="width:60px;"><?php esc_html_e( 'Qty',   'swim-club-manager' ); ?></th>
+                    <th style="width:110px;"><?php esc_html_e( 'Date',  'swim-club-manager' ); ?></th>
+                    <th style="width:90px;"><?php esc_html_e( 'Price', 'swim-club-manager' ); ?></th>
+                    <th><?php esc_html_e( 'Notes',    'swim-club-manager' ); ?></th>
+                    <th style="width:260px;"><?php esc_html_e( 'Status', 'swim-club-manager' ); ?></th>
                     <th style="width:70px;"></th>
                 </tr>
             </thead>
@@ -128,19 +128,19 @@ $total      = $pagination['total'];
                     <td style="vertical-align:middle;">
                         <?php if ( $member_edit_url ) : ?>
                             <a href="<?php echo esc_url( $member_edit_url ); ?>">
-                                <?php echo esc_html( $o['member_name'] ?: __( '(unnamed member)', 'sc-plugin' ) ); ?>
+                                <?php echo esc_html( $o['member_name'] ?: __( '(unnamed member)', 'swim-club-manager' ) ); ?>
                             </a>
                         <?php else : ?>
-                            <?php esc_html_e( '(deleted member)', 'sc-plugin' ); ?>
+                            <?php esc_html_e( '(deleted member)', 'swim-club-manager' ); ?>
                         <?php endif; ?>
                     </td>
                     <td style="vertical-align:middle;">
                         <?php if ( $equipment_edit_url ) : ?>
                             <a href="<?php echo esc_url( $equipment_edit_url ); ?>">
-                                <?php echo esc_html( $o['equipment_title'] ?: __( '(unnamed item)', 'sc-plugin' ) ); ?>
+                                <?php echo esc_html( $o['equipment_title'] ?: __( '(unnamed item)', 'swim-club-manager' ) ); ?>
                             </a>
                         <?php else : ?>
-                            <?php esc_html_e( '(deleted item)', 'sc-plugin' ); ?>
+                            <?php esc_html_e( '(deleted item)', 'swim-club-manager' ); ?>
                         <?php endif; ?>
                     </td>
                     <td style="vertical-align:middle;"><?php echo esc_html( $o['quantity'] ); ?></td>
@@ -181,7 +181,7 @@ $total      = $pagination['total'];
                                     <?php endforeach; ?>
                                 </select>
                                 <button type="submit" class="button button-small">
-                                    <?php esc_html_e( 'Update', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Update', 'swim-club-manager' ); ?>
                                 </button>
                             </form>
                         </div>
@@ -189,8 +189,8 @@ $total      = $pagination['total'];
                     <td style="vertical-align:middle;">
                         <a href="<?php echo esc_url( $del_url ); ?>"
                            class="sc-delete-confirm" style="color:#b32d2e;"
-                           data-confirm="<?php esc_attr_e( 'Remove this order record?', 'sc-plugin' ); ?>">
-                            <?php esc_html_e( 'Remove', 'sc-plugin' ); ?>
+                           data-confirm="<?php esc_attr_e( 'Remove this order record?', 'swim-club-manager' ); ?>">
+                            <?php esc_html_e( 'Remove', 'swim-club-manager' ); ?>
                         </a>
                     </td>
                 </tr>

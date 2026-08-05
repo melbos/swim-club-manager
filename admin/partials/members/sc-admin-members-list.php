@@ -55,9 +55,9 @@ if ( 'edit' === $action && $member_id ) {
 
 // ── Shared data ───────────────────────────────────────────────────────────────
 $statuses = [
-    'active'   => __( 'Active',   'sc-plugin' ),
-    'inactive' => __( 'Inactive', 'sc-plugin' ),
-    'pending'  => __( 'Pending',  'sc-plugin' ),
+    'active'   => __( 'Active',   'swim-club-manager' ),
+    'inactive' => __( 'Inactive', 'swim-club-manager' ),
+    'pending'  => __( 'Pending',  'swim-club-manager' ),
 ];
 
 $all_groups = get_posts( [
@@ -69,16 +69,16 @@ $all_groups = get_posts( [
 ] );
 
 $month_names = [
-    1 => __( 'January', 'sc-plugin' ),   2 => __( 'February', 'sc-plugin' ), 3 => __( 'March', 'sc-plugin' ),
-    4 => __( 'April', 'sc-plugin' ),     5 => __( 'May', 'sc-plugin' ),      6 => __( 'June', 'sc-plugin' ),
-    7 => __( 'July', 'sc-plugin' ),      8 => __( 'August', 'sc-plugin' ),   9 => __( 'September', 'sc-plugin' ),
-    10 => __( 'October', 'sc-plugin' ), 11 => __( 'November', 'sc-plugin' ), 12 => __( 'December', 'sc-plugin' ),
+    1 => __( 'January', 'swim-club-manager' ),   2 => __( 'February', 'swim-club-manager' ), 3 => __( 'March', 'swim-club-manager' ),
+    4 => __( 'April', 'swim-club-manager' ),     5 => __( 'May', 'swim-club-manager' ),      6 => __( 'June', 'swim-club-manager' ),
+    7 => __( 'July', 'swim-club-manager' ),      8 => __( 'August', 'swim-club-manager' ),   9 => __( 'September', 'swim-club-manager' ),
+    10 => __( 'October', 'swim-club-manager' ), 11 => __( 'November', 'swim-club-manager' ), 12 => __( 'December', 'swim-club-manager' ),
 ];
 
 $fee_status_labels = [
-    'pending' => __( 'Pending', 'sc-plugin' ),
-    'paid'    => __( 'Paid',    'sc-plugin' ),
-    'waived'  => __( 'Waived',  'sc-plugin' ),
+    'pending' => __( 'Pending', 'swim-club-manager' ),
+    'paid'    => __( 'Paid',    'swim-club-manager' ),
+    'waived'  => __( 'Waived',  'swim-club-manager' ),
 ];
 $fee_status_badge = [
     'pending' => 'sc-badge--pending',
@@ -88,12 +88,12 @@ $fee_status_badge = [
 ?>
 <div class="wrap sc-admin">
 
-    <h1 class="wp-heading-inline"><?php esc_html_e( 'Members', 'sc-plugin' ); ?></h1>
+    <h1 class="wp-heading-inline"><?php esc_html_e( 'Members', 'swim-club-manager' ); ?></h1>
 
     <?php if ( ! $is_form && $can_manage_members ) : ?>
         <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members&action=new' ) ); ?>"
            class="page-title-action">
-            <?php esc_html_e( 'Add New Member', 'sc-plugin' ); ?>
+            <?php esc_html_e( 'Add New Member', 'swim-club-manager' ); ?>
         </a>
     <?php endif; ?>
 
@@ -101,13 +101,13 @@ $fee_status_badge = [
 
     <?php if ( isset( $_GET['saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Member saved successfully.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Member saved successfully.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
     <?php if ( isset( $_GET['deleted'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Member deleted.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Member deleted.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -122,7 +122,7 @@ $fee_status_badge = [
     <?php elseif ( ! empty( $linked_member_ids ) ) : ?>
 
         <?php // Parent account linked to more than one child (siblings) — pick one. ?>
-        <p><?php esc_html_e( 'Choose a member to view:', 'sc-plugin' ); ?></p>
+        <p><?php esc_html_e( 'Choose a member to view:', 'swim-club-manager' ); ?></p>
         <ul>
             <?php foreach ( $linked_member_ids as $lid ) :
                 $lm = get_post( $lid );
@@ -141,7 +141,7 @@ $fee_status_badge = [
     <?php else : ?>
 
         <div class="notice notice-warning inline">
-            <p><?php esc_html_e( 'No member record is linked to your account yet. Please contact the club.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'No member record is linked to your account yet. Please contact the club.', 'swim-club-manager' ); ?></p>
         </div>
 
     <?php endif; ?>

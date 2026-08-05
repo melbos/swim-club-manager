@@ -1,16 +1,16 @@
     <?php defined( 'ABSPATH' ) || exit; ?>
     <?php /* ════════════════════════════════════════════════ MEMBERSHIP FEES ══ */ ?>
 
-    <h2 style="margin-top:0;"><?php esc_html_e( 'Membership Fee Payments', 'sc-plugin' ); ?></h2>
+    <h2 style="margin-top:0;"><?php esc_html_e( 'Membership Fee Payments', 'swim-club-manager' ); ?></h2>
 
     <?php if ( isset( $_GET['fee_saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Payment record saved.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Payment record saved.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
     <?php if ( isset( $_GET['fee_deleted'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Payment record removed.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Payment record removed.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -28,10 +28,10 @@
         <?php
         printf(
             /* translators: %s: monthly fee amount, or a note that none is configured */
-            esc_html__( 'Expected monthly fee for this member\'s tier: %s', 'sc-plugin' ),
+            esc_html__( 'Expected monthly fee for this member\'s tier: %s', 'swim-club-manager' ),
             '' !== $expected_fee
                 ? esc_html( number_format_i18n( (float) $expected_fee, 2 ) . ' €' )
-                : esc_html__( 'not set — configure under Swim Club → Settings', 'sc-plugin' )
+                : esc_html__( 'not set — configure under Swim Club → Settings', 'swim-club-manager' )
         );
         ?>
     </p>
@@ -40,12 +40,12 @@
         <table class="wp-list-table widefat fixed striped" style="max-width:800px;">
             <thead>
                 <tr>
-                    <th style="width:110px;"><?php esc_html_e( 'Season',    'sc-plugin' ); ?></th>
-                    <th><?php esc_html_e( 'Month',     'sc-plugin' ); ?></th>
-                    <th style="width:90px;"><?php esc_html_e( 'Amount',    'sc-plugin' ); ?></th>
-                    <th style="width:110px;"><?php esc_html_e( 'Paid Date', 'sc-plugin' ); ?></th>
-                    <th style="width:100px;"><?php esc_html_e( 'Status',   'sc-plugin' ); ?></th>
-                    <th><?php esc_html_e( 'Reference', 'sc-plugin' ); ?></th>
+                    <th style="width:110px;"><?php esc_html_e( 'Season',    'swim-club-manager' ); ?></th>
+                    <th><?php esc_html_e( 'Month',     'swim-club-manager' ); ?></th>
+                    <th style="width:90px;"><?php esc_html_e( 'Amount',    'swim-club-manager' ); ?></th>
+                    <th style="width:110px;"><?php esc_html_e( 'Paid Date', 'swim-club-manager' ); ?></th>
+                    <th style="width:100px;"><?php esc_html_e( 'Status',   'swim-club-manager' ); ?></th>
+                    <th><?php esc_html_e( 'Reference', 'swim-club-manager' ); ?></th>
                     <?php if ( $can_manage_members ) : ?>
                         <th style="width:70px;"></th>
                     <?php endif; ?>
@@ -78,8 +78,8 @@
                         <td style="vertical-align:middle;">
                             <a href="<?php echo esc_url( $del_fee_url ); ?>"
                                class="sc-delete-confirm" style="color:#b32d2e;"
-                               data-confirm="<?php esc_attr_e( 'Remove this payment record?', 'sc-plugin' ); ?>">
-                                <?php esc_html_e( 'Remove', 'sc-plugin' ); ?>
+                               data-confirm="<?php esc_attr_e( 'Remove this payment record?', 'swim-club-manager' ); ?>">
+                                <?php esc_html_e( 'Remove', 'swim-club-manager' ); ?>
                             </a>
                         </td>
                     <?php endif; ?>
@@ -91,12 +91,12 @@
             $fee_base_url, 'fee_page', $fee_pagination['current_page'], $fee_pagination['total_pages']
         ); ?>
     <?php else : ?>
-        <p class="description"><?php esc_html_e( 'No membership fee payments recorded yet.', 'sc-plugin' ); ?></p>
+        <p class="description"><?php esc_html_e( 'No membership fee payments recorded yet.', 'swim-club-manager' ); ?></p>
     <?php endif; ?>
 
     <?php if ( $can_manage_members ) : ?>
 
-    <h3 style="margin-top:20px;"><?php esc_html_e( 'Log a Monthly Payment', 'sc-plugin' ); ?></h3>
+    <h3 style="margin-top:20px;"><?php esc_html_e( 'Log a Monthly Payment', 'swim-club-manager' ); ?></h3>
     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:600px;">
         <?php wp_nonce_field( 'sc_save_membership_fee', 'sc_membership_fee_nonce' ); ?>
         <input type="hidden" name="action"    value="sc_save_membership_fee">
@@ -104,7 +104,7 @@
 
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_fee_month"><?php esc_html_e( 'Month', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_fee_month"><?php esc_html_e( 'Month', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <select id="sc_fee_month" name="month">
                         <?php foreach ( $month_names as $num => $label ) : ?>
@@ -126,7 +126,7 @@
                 $fee_amount_options = array_filter( $fee_amount_options, fn( $amount ) => '' !== $amount );
             ?>
             <tr>
-                <th scope="row"><label for="sc_fee_amount"><?php esc_html_e( 'Amount (EUR)', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_fee_amount"><?php esc_html_e( 'Amount (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <?php if ( $fee_amount_options ) : ?>
                         <select id="sc_fee_amount" name="amount">
@@ -142,23 +142,23 @@
                             <?php endforeach; ?>
                         </select>
                         <p class="description">
-                            <?php esc_html_e( 'Amounts are configured under Swim Club → Settings.', 'sc-plugin' ); ?>
+                            <?php esc_html_e( 'Amounts are configured under Swim Club → Settings.', 'swim-club-manager' ); ?>
                         </p>
                     <?php else : ?>
                         <p class="description">
-                            <?php esc_html_e( 'No membership fee amounts configured yet — set them under Swim Club → Settings.', 'sc-plugin' ); ?>
+                            <?php esc_html_e( 'No membership fee amounts configured yet — set them under Swim Club → Settings.', 'swim-club-manager' ); ?>
                         </p>
                     <?php endif; ?>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_fee_paid_date"><?php esc_html_e( 'Paid Date', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_fee_paid_date"><?php esc_html_e( 'Paid Date', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="date" id="sc_fee_paid_date" name="paid_date">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Status', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Status', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php foreach ( $fee_status_labels as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
@@ -169,15 +169,15 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_fee_reference"><?php esc_html_e( 'Reference / Note', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_fee_reference"><?php esc_html_e( 'Reference / Note', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_fee_reference" name="reference" class="regular-text"
-                           placeholder="<?php esc_attr_e( 'e.g. bank transaction note', 'sc-plugin' ); ?>">
+                           placeholder="<?php esc_attr_e( 'e.g. bank transaction note', 'swim-club-manager' ); ?>">
                 </td>
             </tr>
         </table>
 
-        <?php submit_button( __( 'Save Payment', 'sc-plugin' ), 'secondary', 'submit', false ); ?>
+        <?php submit_button( __( 'Save Payment', 'swim-club-manager' ), 'secondary', 'submit', false ); ?>
     </form>
 
     <?php endif; ?>

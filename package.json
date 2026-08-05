@@ -1,5 +1,5 @@
 {
-  "name": "sc-plugin",
+  "name": "swim-club-manager",
   "private": true,
   "version": "1.2.0",
   "description": "Sass build for the Swim Club Manager plugin's public-facing shortcode styles.",

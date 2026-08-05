@@ -13,19 +13,19 @@ abstract class Controller {
 
     protected function verify_nonce_or_die( string $field, string $action ): void {
         if ( ! isset( $_POST[ $field ] ) || ! wp_verify_nonce( sanitize_key( $_POST[ $field ] ), $action ) ) {
-            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
     }
 
     protected function verify_request_nonce_or_die( string $action ): void {
         if ( ! wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ?? '' ), $action ) ) {
-            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
     }
 
     protected function require_cap_or_die( string $cap ): void {
         if ( ! current_user_can( $cap ) ) {
-            wp_die( esc_html__( 'Insufficient permissions.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Insufficient permissions.', 'swim-club-manager' ) );
         }
     }
 
@@ -100,7 +100,7 @@ abstract class Controller {
         $id = absint( $_REQUEST['id'] ?? 0 );
 
         if ( ! $id ) {
-            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
         $this->verify_request_nonce_or_die( $nonce_action_prefix . $id );
         $this->require_cap_or_die( $capability );

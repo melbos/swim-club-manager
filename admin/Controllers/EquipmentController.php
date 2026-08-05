@@ -19,14 +19,14 @@ class EquipmentController extends Controller {
         $name         = sanitize_text_field( wp_unslash( $_POST['sc_name'] ?? '' ) );
 
         if ( ! $name ) {
-            wp_die( esc_html__( 'Club equipment name is required.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Club equipment name is required.', 'swim-club-manager' ) );
         }
 
         $equipment_id = $this->upsert_post( $equipment_id, [
             'post_type'   => 'sc_equipment',
             'post_title'  => $name,
             'post_status' => 'publish',
-        ], __( 'Failed to save club equipment.', 'sc-plugin' ) );
+        ], __( 'Failed to save club equipment.', 'swim-club-manager' ) );
 
         // Handle photo upload.
         if ( ! empty( $_FILES['sc_photo']['name'] ) ) {

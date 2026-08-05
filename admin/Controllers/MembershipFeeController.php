@@ -21,7 +21,7 @@ class MembershipFeeController extends Controller {
         $year      = absint( $_POST['year'] ?? 0 );
 
         if ( ! $member_id || ! get_post( $member_id ) || $month < 1 || $month > 12 || ! $year ) {
-            wp_die( esc_html__( 'Invalid member, month, or year.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Invalid member, month, or year.', 'swim-club-manager' ) );
         }
 
         \SwimClub\DB\Fees::save( [
@@ -43,7 +43,7 @@ class MembershipFeeController extends Controller {
         $member_id = absint( $_REQUEST['member_id'] ?? 0 );
 
         if ( ! $fee_id ) {
-            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
         $this->verify_request_nonce_or_die( 'sc_delete_membership_fee_' . $fee_id );
         $this->require_cap_or_die( 'manage_sc_members' );

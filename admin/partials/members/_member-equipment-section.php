@@ -1,25 +1,25 @@
     <?php defined( 'ABSPATH' ) || exit; ?>
     <?php /* ════════════════════════════════════════════════ EQUIPMENT ORDERS ══ */ ?>
 
-    <h2 style="margin-top:0;"><?php esc_html_e( 'Club Equipment Orders', 'sc-plugin' ); ?></h2>
+    <h2 style="margin-top:0;"><?php esc_html_e( 'Club Equipment Orders', 'swim-club-manager' ); ?></h2>
 
     <?php if ( isset( $_GET['order_saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Club equipment order added.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Club equipment order added.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
     <?php if ( isset( $_GET['order_deleted'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Club equipment order removed.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Club equipment order removed.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
     <?php
         $order_status_labels = [
-            'pending'   => __( 'Pending',   'sc-plugin' ),
-            'delivered' => __( 'Delivered', 'sc-plugin' ),
-            'closed'    => __( 'Closed',    'sc-plugin' ),
-            'completed' => __( 'Completed', 'sc-plugin' ),
+            'pending'   => __( 'Pending',   'swim-club-manager' ),
+            'delivered' => __( 'Delivered', 'swim-club-manager' ),
+            'closed'    => __( 'Closed',    'swim-club-manager' ),
+            'completed' => __( 'Completed', 'swim-club-manager' ),
         ];
         $order_status_badge = [
             'pending'   => 'sc-badge--pending',
@@ -48,12 +48,12 @@
         <table class="wp-list-table widefat fixed striped" style="max-width:800px;">
             <thead>
                 <tr>
-                    <th><?php esc_html_e( 'Item',     'sc-plugin' ); ?></th>
-                    <th style="width:70px;"><?php esc_html_e( 'Qty',    'sc-plugin' ); ?></th>
-                    <th style="width:110px;"><?php esc_html_e( 'Date',   'sc-plugin' ); ?></th>
-                    <th style="width:90px;"><?php esc_html_e( 'Price',  'sc-plugin' ); ?></th>
-                    <th><?php esc_html_e( 'Notes',   'sc-plugin' ); ?></th>
-                    <th style="width:110px;"><?php esc_html_e( 'Status', 'sc-plugin' ); ?></th>
+                    <th><?php esc_html_e( 'Item',     'swim-club-manager' ); ?></th>
+                    <th style="width:70px;"><?php esc_html_e( 'Qty',    'swim-club-manager' ); ?></th>
+                    <th style="width:110px;"><?php esc_html_e( 'Date',   'swim-club-manager' ); ?></th>
+                    <th style="width:90px;"><?php esc_html_e( 'Price',  'swim-club-manager' ); ?></th>
+                    <th><?php esc_html_e( 'Notes',   'swim-club-manager' ); ?></th>
+                    <th style="width:110px;"><?php esc_html_e( 'Status', 'swim-club-manager' ); ?></th>
                     <?php if ( $can_manage_members ) : ?>
                         <th style="width:70px;"></th>
                     <?php endif; ?>
@@ -70,7 +70,7 @@
                 ?>
                 <tr>
                     <td style="vertical-align:middle;">
-                        <?php echo esc_html( $o['equipment_title'] ?: __( '(deleted item)', 'sc-plugin' ) ); ?>
+                        <?php echo esc_html( $o['equipment_title'] ?: __( '(deleted item)', 'swim-club-manager' ) ); ?>
                     </td>
                     <td style="vertical-align:middle;"><?php echo esc_html( $o['quantity'] ); ?></td>
                     <td style="vertical-align:middle;">
@@ -93,8 +93,8 @@
                         <td style="vertical-align:middle;">
                             <a href="<?php echo esc_url( $del_order_url ); ?>"
                                class="sc-delete-confirm" style="color:#b32d2e;"
-                               data-confirm="<?php esc_attr_e( 'Remove this order record?', 'sc-plugin' ); ?>">
-                                <?php esc_html_e( 'Remove', 'sc-plugin' ); ?>
+                               data-confirm="<?php esc_attr_e( 'Remove this order record?', 'swim-club-manager' ); ?>">
+                                <?php esc_html_e( 'Remove', 'swim-club-manager' ); ?>
                             </a>
                         </td>
                     <?php endif; ?>
@@ -106,12 +106,12 @@
             $equip_base_url, 'equip_page', $equip_pagination['current_page'], $equip_pagination['total_pages']
         ); ?>
     <?php else : ?>
-        <p class="description"><?php esc_html_e( 'No club equipment ordered yet.', 'sc-plugin' ); ?></p>
+        <p class="description"><?php esc_html_e( 'No club equipment ordered yet.', 'swim-club-manager' ); ?></p>
     <?php endif; ?>
 
     <?php if ( $can_manage_members ) : ?>
 
-    <h3 style="margin-top:20px;"><?php esc_html_e( 'Add Club Equipment Order', 'sc-plugin' ); ?></h3>
+    <h3 style="margin-top:20px;"><?php esc_html_e( 'Add Club Equipment Order', 'swim-club-manager' ); ?></h3>
     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:600px;">
         <?php wp_nonce_field( 'sc_save_equipment_order', 'sc_equipment_order_nonce' ); ?>
         <input type="hidden" name="action"    value="sc_save_equipment_order">
@@ -121,13 +121,13 @@
             <tr>
                 <th scope="row">
                     <label for="sc_order_equipment_id">
-                        <?php esc_html_e( 'Club Equipment', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Club Equipment', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
                     <select id="sc_order_equipment_id" name="equipment_id" required>
-                        <option value=""><?php esc_html_e( '— Select —', 'sc-plugin' ); ?></option>
+                        <option value=""><?php esc_html_e( '— Select —', 'swim-club-manager' ); ?></option>
                         <?php foreach ( $all_equipment as $e ) : ?>
                             <option value="<?php echo esc_attr( $e->ID ); ?>">
                                 <?php echo esc_html( $e->post_title ); ?>
@@ -137,33 +137,33 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_order_qty"><?php esc_html_e( 'Quantity', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_order_qty"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="number" id="sc_order_qty" name="quantity" min="1" step="1" value="1" class="small-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_order_date"><?php esc_html_e( 'Purchase Date', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_order_date"><?php esc_html_e( 'Purchase Date', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="date" id="sc_order_date" name="purchase_date"
                            value="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_order_price"><?php esc_html_e( 'Price (EUR)', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_order_price"><?php esc_html_e( 'Price (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_order_price" name="price" class="regular-text" placeholder="0.00">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_order_notes"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_order_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_order_notes" name="notes" class="regular-text">
                 </td>
             </tr>
         </table>
 
-        <?php submit_button( __( 'Add Order', 'sc-plugin' ), 'secondary', 'submit', false ); ?>
+        <?php submit_button( __( 'Add Order', 'swim-club-manager' ), 'secondary', 'submit', false ); ?>
     </form>
 
     <?php endif; ?>

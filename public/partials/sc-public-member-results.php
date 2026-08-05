@@ -13,8 +13,8 @@
 defined( 'ABSPATH' ) || exit;
 
 $pool_length_labels = [
-    '50' => __( '50m Pool', 'sc-plugin' ),
-    '25' => __( '25m Pool', 'sc-plugin' ),
+    '50' => __( '50m Pool', 'swim-club-manager' ),
+    '25' => __( '25m Pool', 'swim-club-manager' ),
 ];
 
 $stroke_labels = \SwimClub\PostTypes\Competition::RELAY_STROKES; // free/back/breast/fly => label
@@ -71,7 +71,7 @@ $relays_pagination = \SwimClub\Pagination::slice(
 <div class="sc-member-results">
 
     <?php if ( ! $has_any_matrix_data && ! $has_relays ) : ?>
-        <p class="sc-mr-empty"><?php esc_html_e( 'No competition results recorded yet.', 'sc-plugin' ); ?></p>
+        <p class="sc-mr-empty"><?php esc_html_e( 'No competition results recorded yet.', 'swim-club-manager' ); ?></p>
     <?php endif; ?>
 
     <?php foreach ( $pool_length_labels as $pool_length => $pool_label ) :
@@ -102,7 +102,7 @@ $relays_pagination = \SwimClub\Pagination::slice(
                 <tbody>
                     <?php if ( $pl_data['all_time'] ) : ?>
                         <tr class="sc-mr-row--best">
-                            <td class="sc-mr-row-label"><?php esc_html_e( 'Best Ever', 'sc-plugin' ); ?></td>
+                            <td class="sc-mr-row-label"><?php esc_html_e( 'Best Ever', 'swim-club-manager' ); ?></td>
                             <?php foreach ( $stroke_groups as $slugs ) : ?>
                                 <?php foreach ( $slugs as $slug ) :
                                     $best = $pl_data['all_time'][ $slug ] ?? null;
@@ -112,7 +112,7 @@ $relays_pagination = \SwimClub\Pagination::slice(
                                             <span class="sc-mr-time"
                                                   title="<?php echo esc_attr( sprintf(
                                                       /* translators: 1: date, 2: competition name */
-                                                      __( '%1$s — %2$s', 'sc-plugin' ),
+                                                      __( '%1$s — %2$s', 'swim-club-manager' ),
                                                       $best['date'] ? date_i18n( 'd.m.Y', strtotime( $best['date'] ) ) : '',
                                                       $best['competition']
                                                   ) ); ?>">
@@ -149,7 +149,7 @@ $relays_pagination = \SwimClub\Pagination::slice(
                                             <span class="sc-mr-time"
                                                   title="<?php echo esc_attr( sprintf(
                                                       /* translators: 1: date, 2: competition name, 3: number of times swum that year */
-                                                      _n( '%1$s — %2$s (%3$d start)', '%1$s — %2$s (%3$d starts)', $best['starts'], 'sc-plugin' ),
+                                                      _n( '%1$s — %2$s (%3$d start)', '%1$s — %2$s (%3$d starts)', $best['starts'], 'swim-club-manager' ),
                                                       $best['date'] ? date_i18n( 'd.m.Y', strtotime( $best['date'] ) ) : '',
                                                       $best['competition'],
                                                       $best['starts']
@@ -174,24 +174,24 @@ $relays_pagination = \SwimClub\Pagination::slice(
     ); ?>
 
     <?php if ( $has_relays ) : ?>
-        <h3 class="sc-mr-pool-title"><?php esc_html_e( 'Relay Results', 'sc-plugin' ); ?></h3>
+        <h3 class="sc-mr-pool-title"><?php esc_html_e( 'Relay Results', 'swim-club-manager' ); ?></h3>
         <div class="sc-mr-table-wrap" style="overflow-x:auto;">
             <table class="wp-list-table widefat fixed striped sc-mr-table sc-mr-table--relays">
                 <thead>
                     <tr>
-                        <th><?php esc_html_e( 'Competition', 'sc-plugin' ); ?></th>
-                        <th><?php esc_html_e( 'Date', 'sc-plugin' ); ?></th>
-                        <th><?php esc_html_e( 'Pool', 'sc-plugin' ); ?></th>
-                        <th><?php esc_html_e( 'Discipline', 'sc-plugin' ); ?></th>
-                        <th><?php esc_html_e( 'Leg', 'sc-plugin' ); ?></th>
-                        <th><?php esc_html_e( 'Stroke', 'sc-plugin' ); ?></th>
-                        <th><?php esc_html_e( 'Time', 'sc-plugin' ); ?></th>
+                        <th><?php esc_html_e( 'Competition', 'swim-club-manager' ); ?></th>
+                        <th><?php esc_html_e( 'Date', 'swim-club-manager' ); ?></th>
+                        <th><?php esc_html_e( 'Pool', 'swim-club-manager' ); ?></th>
+                        <th><?php esc_html_e( 'Discipline', 'swim-club-manager' ); ?></th>
+                        <th><?php esc_html_e( 'Leg', 'swim-club-manager' ); ?></th>
+                        <th><?php esc_html_e( 'Stroke', 'swim-club-manager' ); ?></th>
+                        <th><?php esc_html_e( 'Time', 'swim-club-manager' ); ?></th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ( $relays_pagination['items'] as $relay ) : ?>
                         <tr>
-                            <td><?php echo esc_html( $relay['competition'] ?: __( '(deleted competition)', 'sc-plugin' ) ); ?></td>
+                            <td><?php echo esc_html( $relay['competition'] ?: __( '(deleted competition)', 'swim-club-manager' ) ); ?></td>
                             <td><?php echo $relay['date'] ? esc_html( date_i18n( 'd.m.Y', strtotime( $relay['date'] ) ) ) : '—'; ?></td>
                             <td><?php echo esc_html( $pool_length_labels[ $relay['pool_length'] ] ?? '—' ); ?></td>
                             <td><?php echo esc_html( \SwimClub\PostTypes\Competition::DISCIPLINES[ $relay['discipline'] ] ?? $relay['discipline'] ); ?></td>

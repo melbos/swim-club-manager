@@ -30,23 +30,23 @@ if ( 'edit' === $action && $group_id ) {
 
 // ── Shared data ───────────────────────────────────────────────────────────────
 $days_map = [
-    'mon' => __( 'Monday',    'sc-plugin' ),
-    'tue' => __( 'Tuesday',   'sc-plugin' ),
-    'wed' => __( 'Wednesday', 'sc-plugin' ),
-    'thu' => __( 'Thursday',  'sc-plugin' ),
-    'fri' => __( 'Friday',    'sc-plugin' ),
-    'sat' => __( 'Saturday',  'sc-plugin' ),
-    'sun' => __( 'Sunday',    'sc-plugin' ),
+    'mon' => __( 'Monday',    'swim-club-manager' ),
+    'tue' => __( 'Tuesday',   'swim-club-manager' ),
+    'wed' => __( 'Wednesday', 'swim-club-manager' ),
+    'thu' => __( 'Thursday',  'swim-club-manager' ),
+    'fri' => __( 'Friday',    'swim-club-manager' ),
+    'sat' => __( 'Saturday',  'swim-club-manager' ),
+    'sun' => __( 'Sunday',    'swim-club-manager' ),
 ];
 
 $days_short = [
-    'mon' => __( 'Mon', 'sc-plugin' ),
-    'tue' => __( 'Tue', 'sc-plugin' ),
-    'wed' => __( 'Wed', 'sc-plugin' ),
-    'thu' => __( 'Thu', 'sc-plugin' ),
-    'fri' => __( 'Fri', 'sc-plugin' ),
-    'sat' => __( 'Sat', 'sc-plugin' ),
-    'sun' => __( 'Sun', 'sc-plugin' ),
+    'mon' => __( 'Mon', 'swim-club-manager' ),
+    'tue' => __( 'Tue', 'swim-club-manager' ),
+    'wed' => __( 'Wed', 'swim-club-manager' ),
+    'thu' => __( 'Thu', 'swim-club-manager' ),
+    'fri' => __( 'Fri', 'swim-club-manager' ),
+    'sat' => __( 'Sat', 'swim-club-manager' ),
+    'sun' => __( 'Sun', 'swim-club-manager' ),
 ];
 
 $all_programs = get_terms( [ 'taxonomy' => 'sc_program', 'hide_empty' => false ] );
@@ -54,12 +54,12 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
 ?>
 <div class="wrap sc-admin">
 
-    <h1 class="wp-heading-inline"><?php esc_html_e( 'Groups & Schedules', 'sc-plugin' ); ?></h1>
+    <h1 class="wp-heading-inline"><?php esc_html_e( 'Groups & Schedules', 'swim-club-manager' ); ?></h1>
 
     <?php if ( ! $is_form ) : ?>
         <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups&action=new' ) ); ?>"
            class="page-title-action">
-            <?php esc_html_e( 'Add New Group', 'sc-plugin' ); ?>
+            <?php esc_html_e( 'Add New Group', 'swim-club-manager' ); ?>
         </a>
     <?php endif; ?>
 
@@ -67,13 +67,13 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
 
     <?php if ( isset( $_GET['saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Group saved successfully.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Group saved successfully.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
     <?php if ( isset( $_GET['deleted'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Group deleted.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Group deleted.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -82,7 +82,6 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
 
     <?php
         $is_edit         = ( 'edit' === $action && $group instanceof \WP_Post );
-        $val             = fn( string $key ): string => esc_attr( $meta[ $key ] ?? '' );
         $active_days     = array_filter( explode( ',', $meta['_sc_days'] ?? '' ) );
         $has_saturday    = in_array( 'sat', $active_days, true );
         $has_morning     = ! empty( $meta['_sc_has_morning'] );
@@ -93,8 +92,8 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
     ?>
 
     <h2 style="margin-top:0;"><?php echo $is_edit
-        ? esc_html__( 'Edit Group', 'sc-plugin' )
-        : esc_html__( 'Add New Group', 'sc-plugin' ); ?></h2>
+        ? esc_html__( 'Edit Group', 'swim-club-manager' )
+        : esc_html__( 'Add New Group', 'swim-club-manager' ); ?></h2>
 
     <form method="post"
           action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
@@ -105,12 +104,12 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
         <input type="hidden" name="group_id" value="<?php echo esc_attr( $group_id ); ?>">
 
         <?php /* ── Group Information ───────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Group Information', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Group Information', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
                     <label for="sc_name">
-                        <?php esc_html_e( 'Group Name', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Group Name', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
@@ -121,10 +120,10 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_season"><?php esc_html_e( 'Season', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_season"><?php esc_html_e( 'Season', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <select id="sc_season" name="sc_season">
-                        <option value="0"><?php esc_html_e( '— None —', 'sc-plugin' ); ?></option>
+                        <option value="0"><?php esc_html_e( '— None —', 'swim-club-manager' ); ?></option>
                         <?php foreach ( $all_seasons as $term ) : ?>
                             <option value="<?php echo esc_attr( $term->term_id ); ?>"
                                     <?php selected( $current_season, $term->term_id ); ?>>
@@ -134,7 +133,7 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
                     </select>
                     <?php if ( empty( $all_seasons ) ) : ?>
                         <p class="description">
-                            <?php esc_html_e( 'No seasons yet.', 'sc-plugin' ); ?>
+                            <?php esc_html_e( 'No seasons yet.', 'swim-club-manager' ); ?>
                         </p>
                     <?php endif; ?>
                 </td>
@@ -142,10 +141,10 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
         </table>
 
         <?php /* ── Schedule ─────────────────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Schedule', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Schedule', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><?php esc_html_e( 'Training Days', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Training Days', 'swim-club-manager' ); ?></th>
                 <td>
                     <fieldset>
                         <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -168,45 +167,45 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
             <tr>
                 <th scope="row" id="sc-time-label">
                     <?php echo $has_saturday
-                        ? esc_html__( 'Weekday time', 'sc-plugin' )
-                        : esc_html__( 'Time', 'sc-plugin' ); ?>
+                        ? esc_html__( 'Weekday time', 'swim-club-manager' )
+                        : esc_html__( 'Time', 'swim-club-manager' ); ?>
                 </th>
                 <td style="display:flex;align-items:center;gap:8px;padding-top:10px;">
-                    <label for="sc_time_start" class="screen-reader-text"><?php esc_html_e( 'Start time', 'sc-plugin' ); ?></label>
+                    <label for="sc_time_start" class="screen-reader-text"><?php esc_html_e( 'Start time', 'swim-club-manager' ); ?></label>
                     <input type="time" id="sc_time_start" name="_sc_time_start"
-                           value="<?php echo $val( '_sc_time_start' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_time_start'] ?? '' ); ?>">
                     <span style="color:#50575e;">–</span>
-                    <label for="sc_time_end" class="screen-reader-text"><?php esc_html_e( 'End time', 'sc-plugin' ); ?></label>
+                    <label for="sc_time_end" class="screen-reader-text"><?php esc_html_e( 'End time', 'swim-club-manager' ); ?></label>
                     <input type="time" id="sc_time_end" name="_sc_time_end"
-                           value="<?php echo $val( '_sc_time_end' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_time_end'] ?? '' ); ?>">
                     <span id="sc-duration" style="color:#50575e;font-size:13px;margin-left:4px;"></span>
                 </td>
             </tr>
             <tr id="sc-sat-time-row" <?php echo $has_saturday ? '' : 'style="display:none;"'; ?>>
-                <th scope="row"><?php esc_html_e( 'Saturday time', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Saturday time', 'swim-club-manager' ); ?></th>
                 <td style="display:flex;align-items:center;gap:8px;padding-top:10px;">
-                    <label for="sc_time_sat_start" class="screen-reader-text"><?php esc_html_e( 'Saturday start', 'sc-plugin' ); ?></label>
+                    <label for="sc_time_sat_start" class="screen-reader-text"><?php esc_html_e( 'Saturday start', 'swim-club-manager' ); ?></label>
                     <input type="time" id="sc_time_sat_start" name="_sc_time_sat_start"
-                           value="<?php echo $val( '_sc_time_sat_start' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_time_sat_start'] ?? '' ); ?>">
                     <span style="color:#50575e;">–</span>
-                    <label for="sc_time_sat_end" class="screen-reader-text"><?php esc_html_e( 'Saturday end', 'sc-plugin' ); ?></label>
+                    <label for="sc_time_sat_end" class="screen-reader-text"><?php esc_html_e( 'Saturday end', 'swim-club-manager' ); ?></label>
                     <input type="time" id="sc_time_sat_end" name="_sc_time_sat_end"
-                           value="<?php echo $val( '_sc_time_sat_end' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_time_sat_end'] ?? '' ); ?>">
                     <span id="sc-sat-duration" style="color:#50575e;font-size:13px;margin-left:4px;"></span>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Double training', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Double training', 'swim-club-manager' ); ?></th>
                 <td style="padding-top:10px;">
                     <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
                         <input type="checkbox" id="sc_has_morning" name="_sc_has_morning"
                                value="1" <?php checked( $has_morning ); ?>>
-                        <?php esc_html_e( 'This group has a morning or second training session', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'This group has a morning or second training session', 'swim-club-manager' ); ?>
                     </label>
                 </td>
             </tr>
             <tr class="sc-am-section" <?php echo $has_morning ? '' : 'style="display:none;"'; ?>>
-                <th scope="row"><?php esc_html_e( 'Second session days', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Second session days', 'swim-club-manager' ); ?></th>
                 <td>
                     <fieldset>
                         <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -226,71 +225,71 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
                 </td>
             </tr>
             <tr class="sc-am-section" <?php echo $has_morning ? '' : 'style="display:none;"'; ?>>
-                <th scope="row"><?php esc_html_e( 'Second session time', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Second session time', 'swim-club-manager' ); ?></th>
                 <td style="display:flex;align-items:center;gap:8px;padding-top:10px;">
-                    <label for="sc_time_am_start" class="screen-reader-text"><?php esc_html_e( 'Morning start', 'sc-plugin' ); ?></label>
+                    <label for="sc_time_am_start" class="screen-reader-text"><?php esc_html_e( 'Morning start', 'swim-club-manager' ); ?></label>
                     <input type="time" id="sc_time_am_start" name="_sc_time_am_start"
-                           value="<?php echo $val( '_sc_time_am_start' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_time_am_start'] ?? '' ); ?>">
                     <span style="color:#50575e;">–</span>
-                    <label for="sc_time_am_end" class="screen-reader-text"><?php esc_html_e( 'Morning end', 'sc-plugin' ); ?></label>
+                    <label for="sc_time_am_end" class="screen-reader-text"><?php esc_html_e( 'Morning end', 'swim-club-manager' ); ?></label>
                     <input type="time" id="sc_time_am_end" name="_sc_time_am_end"
-                           value="<?php echo $val( '_sc_time_am_end' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_time_am_end'] ?? '' ); ?>">
                     <span id="sc-am-duration" style="color:#50575e;font-size:13px;margin-left:4px;"></span>
                 </td>
             </tr>
             <tr class="sc-am-section" <?php echo $has_morning ? '' : 'style="display:none;"'; ?>>
                 <th scope="row">
-                    <?php esc_html_e( 'Afternoon time', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Afternoon time', 'swim-club-manager' ); ?>
                     <p class="description" style="font-weight:400;">
-                        <?php esc_html_e( 'Main session time on double-training days', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Main session time on double-training days', 'swim-club-manager' ); ?>
                     </p>
                 </th>
                 <td style="display:flex;align-items:center;gap:8px;padding-top:10px;">
-                    <label for="sc_time_am_pm_start" class="screen-reader-text"><?php esc_html_e( 'Afternoon start', 'sc-plugin' ); ?></label>
+                    <label for="sc_time_am_pm_start" class="screen-reader-text"><?php esc_html_e( 'Afternoon start', 'swim-club-manager' ); ?></label>
                     <input type="time" id="sc_time_am_pm_start" name="_sc_time_am_pm_start"
-                           value="<?php echo $val( '_sc_time_am_pm_start' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_time_am_pm_start'] ?? '' ); ?>">
                     <span style="color:#50575e;">–</span>
-                    <label for="sc_time_am_pm_end" class="screen-reader-text"><?php esc_html_e( 'Afternoon end', 'sc-plugin' ); ?></label>
+                    <label for="sc_time_am_pm_end" class="screen-reader-text"><?php esc_html_e( 'Afternoon end', 'swim-club-manager' ); ?></label>
                     <input type="time" id="sc_time_am_pm_end" name="_sc_time_am_pm_end"
-                           value="<?php echo $val( '_sc_time_am_pm_end' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_time_am_pm_end'] ?? '' ); ?>">
                     <span id="sc-am-pm-duration" style="color:#50575e;font-size:13px;margin-left:4px;"></span>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_location"><?php esc_html_e( 'Location', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_location"><?php esc_html_e( 'Location', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_location" name="_sc_location"
-                           value="<?php echo $val( '_sc_location' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_location'] ?? '' ); ?>"
                            class="regular-text"
-                           placeholder="<?php esc_attr_e( 'e.g. Pool A, Lane 3', 'sc-plugin' ); ?>">
+                           placeholder="<?php esc_attr_e( 'e.g. Pool A, Lane 3', 'swim-club-manager' ); ?>">
                 </td>
             </tr>
         </table>
 
         <?php /* ── Details ───────────────────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Details', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Details', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_trainer"><?php esc_html_e( 'Trainer', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_trainer"><?php esc_html_e( 'Trainer', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_trainer" name="_sc_trainer"
-                           value="<?php echo $val( '_sc_trainer' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_trainer'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_capacity"><?php esc_html_e( 'Capacity', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_capacity"><?php esc_html_e( 'Capacity', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="number" id="sc_capacity" name="_sc_capacity"
-                           value="<?php echo $val( '_sc_capacity' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_capacity'] ?? '' ); ?>"
                            min="0" step="1" class="small-text">
                     <p class="description">
-                        <?php esc_html_e( 'Maximum number of members. Leave at 0 for unlimited.', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Maximum number of members. Leave at 0 for unlimited.', 'swim-club-manager' ); ?>
                     </p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <textarea id="sc_notes" name="_sc_notes" rows="3"
                               class="large-text"><?php echo esc_textarea( $meta['_sc_notes'] ?? '' ); ?></textarea>
@@ -300,12 +299,12 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
 
         <p class="submit">
             <?php submit_button(
-                $is_edit ? __( 'Update Group', 'sc-plugin' ) : __( 'Add Group', 'sc-plugin' ),
+                $is_edit ? __( 'Update Group', 'swim-club-manager' ) : __( 'Add Group', 'swim-club-manager' ),
                 'primary', 'submit', false
             ); ?>
             <a href="<?php echo esc_url( $list_url ); ?>" class="button button-secondary"
                style="margin-left:8px;">
-                <?php esc_html_e( 'Cancel', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Cancel', 'swim-club-manager' ); ?>
             </a>
         </p>
 
@@ -398,8 +397,8 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
         var satCheckbox  = document.querySelector('input[name="_sc_days[]"][value="sat"]');
         var satRow       = document.getElementById('sc-sat-time-row');
         var wdLabel      = document.getElementById('sc-time-label');
-        var labelWeekday = '<?php echo esc_js( __( 'Weekday time', 'sc-plugin' ) ); ?>';
-        var labelTime    = '<?php echo esc_js( __( 'Time', 'sc-plugin' ) ); ?>';
+        var labelWeekday = '<?php echo esc_js( __( 'Weekday time', 'swim-club-manager' ) ); ?>';
+        var labelTime    = '<?php echo esc_js( __( 'Time', 'swim-club-manager' ) ); ?>';
 
         function toggleSatRow() {
             if (!satRow || !satCheckbox) return;
@@ -463,13 +462,13 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
         <input type="hidden" name="page" value="sc-groups">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input type="search" name="s"
-                   placeholder="<?php esc_attr_e( 'Search by name…', 'sc-plugin' ); ?>"
+                   placeholder="<?php esc_attr_e( 'Search by name…', 'swim-club-manager' ); ?>"
                    value="<?php echo esc_attr( $search ); ?>"
                    class="regular-text">
 
             <?php if ( ! empty( $all_programs ) ) : ?>
                 <select name="filter_program">
-                    <option value="0"><?php esc_html_e( 'All programmes', 'sc-plugin' ); ?></option>
+                    <option value="0"><?php esc_html_e( 'All programmes', 'swim-club-manager' ); ?></option>
                     <?php foreach ( $all_programs as $term ) : ?>
                         <option value="<?php echo esc_attr( $term->term_id ); ?>"
                                 <?php selected( $filter_program, $term->term_id ); ?>>
@@ -481,7 +480,7 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
 
             <?php if ( ! empty( $all_seasons ) ) : ?>
                 <select name="filter_season">
-                    <option value="0"><?php esc_html_e( 'All seasons', 'sc-plugin' ); ?></option>
+                    <option value="0"><?php esc_html_e( 'All seasons', 'swim-club-manager' ); ?></option>
                     <?php foreach ( $all_seasons as $term ) : ?>
                         <option value="<?php echo esc_attr( $term->term_id ); ?>"
                                 <?php selected( $filter_season, $term->term_id ); ?>>
@@ -492,12 +491,12 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
             <?php endif; ?>
 
             <button type="submit" class="button">
-                <?php esc_html_e( 'Filter', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Filter', 'swim-club-manager' ); ?>
             </button>
 
             <?php if ( $is_filtered ) : ?>
                 <a href="<?php echo esc_url( $list_url ); ?>" class="button button-link">
-                    <?php esc_html_e( 'Clear', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Clear', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -506,11 +505,11 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
     <p style="color:#50575e;margin:6px 0 12px;font-size:13px;">
         <?php printf(
             /* translators: %d: group count */
-            esc_html( _n( '%d group', '%d groups', $total, 'sc-plugin' ) ),
-            $total
+            esc_html( _n( '%d group', '%d groups', $total, 'swim-club-manager' ) ),
+            absint( $total )
         ); ?>
         <?php if ( $is_filtered ) : ?>
-            &mdash; <a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'show all', 'sc-plugin' ); ?></a>
+            &mdash; <a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'show all', 'swim-club-manager' ); ?></a>
         <?php endif; ?>
     </p>
 
@@ -522,13 +521,13 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
                   style="font-size:56px;width:56px;height:56px;color:#dcdcde;display:block;margin:0 auto 12px;"></span>
             <p style="font-size:15px;color:#50575e;margin:0 0 16px;">
                 <?php echo $is_filtered
-                    ? esc_html__( 'No groups match your filters.', 'sc-plugin' )
-                    : esc_html__( 'No groups yet.', 'sc-plugin' ); ?>
+                    ? esc_html__( 'No groups match your filters.', 'swim-club-manager' )
+                    : esc_html__( 'No groups yet.', 'swim-club-manager' ); ?>
             </p>
             <?php if ( ! $is_filtered ) : ?>
                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups&action=new' ) ); ?>"
                    class="button button-primary">
-                    <?php esc_html_e( 'Add your first group', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Add your first group', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -538,13 +537,13 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
         <table class="wp-list-table widefat fixed striped sc-groups-table">
             <thead>
                 <tr>
-                    <th class="column-primary"><?php esc_html_e( 'Group',      'sc-plugin' ); ?></th>
-                    <th style="width:120px;"><?php esc_html_e( 'Programme',  'sc-plugin' ); ?></th>
-                    <th style="width:100px;"><?php esc_html_e( 'Season',     'sc-plugin' ); ?></th>
-                    <th><?php esc_html_e( 'Schedule',   'sc-plugin' ); ?></th>
-                    <th style="width:130px;"><?php esc_html_e( 'Location',   'sc-plugin' ); ?></th>
-                    <th style="width:130px;"><?php esc_html_e( 'Trainer',    'sc-plugin' ); ?></th>
-                    <th style="width:80px;text-align:center;"><?php esc_html_e( 'Members', 'sc-plugin' ); ?></th>
+                    <th class="column-primary"><?php esc_html_e( 'Group',      'swim-club-manager' ); ?></th>
+                    <th style="width:120px;"><?php esc_html_e( 'Programme',  'swim-club-manager' ); ?></th>
+                    <th style="width:100px;"><?php esc_html_e( 'Season',     'swim-club-manager' ); ?></th>
+                    <th><?php esc_html_e( 'Schedule',   'swim-club-manager' ); ?></th>
+                    <th style="width:130px;"><?php esc_html_e( 'Location',   'swim-club-manager' ); ?></th>
+                    <th style="width:130px;"><?php esc_html_e( 'Trainer',    'swim-club-manager' ); ?></th>
+                    <th style="width:80px;text-align:center;"><?php esc_html_e( 'Members', 'swim-club-manager' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -607,8 +606,8 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
                     );
 
                     $cap_display = $capacity
-                        ? esc_html( $member_count . ' / ' . $capacity )
-                        : esc_html( $member_count );
+                        ? $member_count . ' / ' . $capacity
+                        : (string) $member_count;
 
                     $cap_color = ( $capacity && $member_count >= $capacity ) ? '#b32d2e' : '#1d2327';
                 ?>
@@ -622,15 +621,15 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
                         <div class="row-actions">
                             <span class="edit">
                                 <a href="<?php echo esc_url( $edit_url ); ?>">
-                                    <?php esc_html_e( 'Edit', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Edit', 'swim-club-manager' ); ?>
                                 </a> |
                             </span>
                             <span class="delete">
                                 <a href="<?php echo esc_url( $del_url ); ?>"
                                    class="sc-delete-confirm"
                                    style="color:#b32d2e;"
-                                   data-confirm="<?php esc_attr_e( 'Delete this group? This cannot be undone.', 'sc-plugin' ); ?>">
-                                    <?php esc_html_e( 'Delete', 'sc-plugin' ); ?>
+                                   data-confirm="<?php esc_attr_e( 'Delete this group? This cannot be undone.', 'swim-club-manager' ); ?>">
+                                    <?php esc_html_e( 'Delete', 'swim-club-manager' ); ?>
                                 </a>
                             </span>
                         </div>
@@ -678,11 +677,11 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'sc_season',  'hide_empty' => false ]
                     <td style="vertical-align:middle;"><?php echo esc_html( $trainer ?: '—' ); ?></td>
                     <td style="vertical-align:middle;text-align:center;">
                         <span style="font-weight:700;color:<?php echo esc_attr( $cap_color ); ?>;">
-                            <?php echo $cap_display; ?>
+                            <?php echo esc_html( $cap_display ); ?>
                         </span>
                         <?php if ( $capacity && $member_count >= $capacity ) : ?>
                             <br><span style="font-size:11px;color:#b32d2e;font-weight:600;">
-                                <?php esc_html_e( 'FULL', 'sc-plugin' ); ?>
+                                <?php esc_html_e( 'FULL', 'swim-club-manager' ); ?>
                             </span>
                         <?php endif; ?>
                     </td>

@@ -47,15 +47,15 @@ class Age_Category {
 
     private function labels(): array {
         return [
-            'name'          => __( 'Age Categories',       'sc-plugin' ),
-            'singular_name' => __( 'Age Category',         'sc-plugin' ),
-            'search_items'  => __( 'Search Age Categories', 'sc-plugin' ),
-            'all_items'     => __( 'All Age Categories',    'sc-plugin' ),
-            'edit_item'     => __( 'Edit Age Category',     'sc-plugin' ),
-            'update_item'   => __( 'Update Age Category',   'sc-plugin' ),
-            'add_new_item'  => __( 'Add New Age Category',  'sc-plugin' ),
-            'new_item_name' => __( 'New Age Category Name', 'sc-plugin' ),
-            'not_found'     => __( 'No age categories found.', 'sc-plugin' ),
+            'name'          => __( 'Age Categories',       'swim-club-manager' ),
+            'singular_name' => __( 'Age Category',         'swim-club-manager' ),
+            'search_items'  => __( 'Search Age Categories', 'swim-club-manager' ),
+            'all_items'     => __( 'All Age Categories',    'swim-club-manager' ),
+            'edit_item'     => __( 'Edit Age Category',     'swim-club-manager' ),
+            'update_item'   => __( 'Update Age Category',   'swim-club-manager' ),
+            'add_new_item'  => __( 'Add New Age Category',  'swim-club-manager' ),
+            'new_item_name' => __( 'New Age Category Name', 'swim-club-manager' ),
+            'not_found'     => __( 'No age categories found.', 'swim-club-manager' ),
         ];
     }
 }

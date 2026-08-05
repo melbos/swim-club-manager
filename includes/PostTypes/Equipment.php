@@ -85,8 +85,8 @@ class Equipment {
      */
     public static function status_label( string $status ): string {
         return match ( $status ) {
-            'inactive' => __( 'Inactive', 'sc-plugin' ),
-            default    => __( 'Active',   'sc-plugin' ),
+            'inactive' => __( 'Inactive', 'swim-club-manager' ),
+            default    => __( 'Active',   'swim-club-manager' ),
         };
     }
 
@@ -95,8 +95,8 @@ class Equipment {
      */
     public static function size_type_label( string $type ): string {
         return match ( $type ) {
-            'adult' => __( 'Adult', 'sc-plugin' ),
-            'kids'  => __( 'Kids',  'sc-plugin' ),
+            'adult' => __( 'Adult', 'swim-club-manager' ),
+            'kids'  => __( 'Kids',  'swim-club-manager' ),
             default => '',
         };
     }
@@ -107,7 +107,7 @@ class Equipment {
     public static function size_label( string $type, string $slug ): string {
         $sizes = 'kids' === $type ? self::KIDS_SIZES : self::ADULT_SIZES;
         $label = $sizes[ $slug ] ?? strtoupper( $slug );
-        return 'kids' === $type ? $label . __( 'y', 'sc-plugin' ) : $label;
+        return 'kids' === $type ? $label . __( 'y', 'swim-club-manager' ) : $label;
     }
 
     /**
@@ -164,16 +164,16 @@ class Equipment {
 
     private function labels(): array {
         return [
-            'name'               => __( 'Club Equipment',              'sc-plugin' ),
-            'singular_name'      => __( 'Club Equipment Item',         'sc-plugin' ),
-            'add_new'            => __( 'Add Club Equipment',          'sc-plugin' ),
-            'add_new_item'       => __( 'Add New Club Equipment',      'sc-plugin' ),
-            'edit_item'          => __( 'Edit Club Equipment',         'sc-plugin' ),
-            'new_item'           => __( 'New Club Equipment Item',     'sc-plugin' ),
-            'view_item'          => __( 'View Club Equipment',         'sc-plugin' ),
-            'search_items'       => __( 'Search Club Equipment',       'sc-plugin' ),
-            'not_found'          => __( 'No club equipment found.',    'sc-plugin' ),
-            'not_found_in_trash' => __( 'No club equipment in trash.', 'sc-plugin' ),
+            'name'               => __( 'Club Equipment',              'swim-club-manager' ),
+            'singular_name'      => __( 'Club Equipment Item',         'swim-club-manager' ),
+            'add_new'            => __( 'Add Club Equipment',          'swim-club-manager' ),
+            'add_new_item'       => __( 'Add New Club Equipment',      'swim-club-manager' ),
+            'edit_item'          => __( 'Edit Club Equipment',         'swim-club-manager' ),
+            'new_item'           => __( 'New Club Equipment Item',     'swim-club-manager' ),
+            'view_item'          => __( 'View Club Equipment',         'swim-club-manager' ),
+            'search_items'       => __( 'Search Club Equipment',       'swim-club-manager' ),
+            'not_found'          => __( 'No club equipment found.',    'swim-club-manager' ),
+            'not_found_in_trash' => __( 'No club equipment in trash.', 'swim-club-manager' ),
         ];
     }
 }

@@ -126,16 +126,16 @@ class Competition {
 
     private function labels(): array {
         return [
-            'name'               => __( 'Competitions',              'sc-plugin' ),
-            'singular_name'      => __( 'Competition',               'sc-plugin' ),
-            'add_new'            => __( 'Add Competition',           'sc-plugin' ),
-            'add_new_item'       => __( 'Add New Competition',       'sc-plugin' ),
-            'edit_item'          => __( 'Edit Competition',          'sc-plugin' ),
-            'new_item'           => __( 'New Competition',           'sc-plugin' ),
-            'view_item'          => __( 'View Competition',          'sc-plugin' ),
-            'search_items'       => __( 'Search Competitions',       'sc-plugin' ),
-            'not_found'          => __( 'No competitions found.',    'sc-plugin' ),
-            'not_found_in_trash' => __( 'No competitions in trash.', 'sc-plugin' ),
+            'name'               => __( 'Competitions',              'swim-club-manager' ),
+            'singular_name'      => __( 'Competition',               'swim-club-manager' ),
+            'add_new'            => __( 'Add Competition',           'swim-club-manager' ),
+            'add_new_item'       => __( 'Add New Competition',       'swim-club-manager' ),
+            'edit_item'          => __( 'Edit Competition',          'swim-club-manager' ),
+            'new_item'           => __( 'New Competition',           'swim-club-manager' ),
+            'view_item'          => __( 'View Competition',          'swim-club-manager' ),
+            'search_items'       => __( 'Search Competitions',       'swim-club-manager' ),
+            'not_found'          => __( 'No competitions found.',    'swim-club-manager' ),
+            'not_found_in_trash' => __( 'No competitions in trash.', 'swim-club-manager' ),
         ];
     }
 }

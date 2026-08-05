@@ -19,14 +19,14 @@ class GroupController extends Controller {
         $name     = sanitize_text_field( wp_unslash( $_POST['sc_name'] ?? '' ) );
 
         if ( ! $name ) {
-            wp_die( esc_html__( 'Group name is required.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Group name is required.', 'swim-club-manager' ) );
         }
 
         $group_id = $this->upsert_post( $group_id, [
             'post_type'   => 'sc_group',
             'post_title'  => $name,
             'post_status' => 'publish',
-        ], __( 'Failed to save group.', 'sc-plugin' ) );
+        ], __( 'Failed to save group.', 'swim-club-manager' ) );
 
         // Checkbox arrays — join to comma strings.
         $days    = isset( $_POST['_sc_days'] ) && is_array( $_POST['_sc_days'] )

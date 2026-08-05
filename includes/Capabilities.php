@@ -54,7 +54,7 @@ class Capabilities {
     public static function role_definitions(): array {
         return [
             self::ROLE_ADMIN => [
-                'label' => __( 'Swim Club Admin', 'sc-plugin' ),
+                'label' => __( 'Swim Club Admin', 'swim-club-manager' ),
                 'caps'  => [
                     'read'                          => true,
                     self::CAP_MANAGE_MEMBERS        => true,
@@ -68,7 +68,7 @@ class Capabilities {
                 ],
             ],
             self::ROLE_TRAINER => [
-                'label' => __( 'Trainer', 'sc-plugin' ),
+                'label' => __( 'Trainer', 'swim-club-manager' ),
                 'caps'  => [
                     'read'                          => true,
                     self::CAP_MANAGE_MEMBERS        => true,
@@ -79,7 +79,7 @@ class Capabilities {
                 ],
             ],
             self::ROLE_PARENT => [
-                'label' => __( 'Parent', 'sc-plugin' ),
+                'label' => __( 'Parent', 'swim-club-manager' ),
                 'caps'  => [
                     'read'                 => true,
                     self::CAP_VIEW_MEMBERS => true,

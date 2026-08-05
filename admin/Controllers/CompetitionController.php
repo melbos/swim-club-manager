@@ -19,14 +19,14 @@ class CompetitionController extends Controller {
         $name           = sanitize_text_field( wp_unslash( $_POST['sc_name'] ?? '' ) );
 
         if ( ! $name ) {
-            wp_die( esc_html__( 'Competition name is required.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Competition name is required.', 'swim-club-manager' ) );
         }
 
         $competition_id = $this->upsert_post( $competition_id, [
             'post_type'   => 'sc_competition',
             'post_title'  => $name,
             'post_status' => 'publish',
-        ], __( 'Failed to save competition.', 'sc-plugin' ) );
+        ], __( 'Failed to save competition.', 'swim-club-manager' ) );
 
         $this->save_meta_fields( $competition_id, \SwimClub\PostTypes\Competition::META_FIELDS );
 

@@ -30,9 +30,9 @@ if ( 'edit' === $action && $equipment_id ) {
 
 // ── Shared data ───────────────────────────────────────────────────────────────
 $condition_labels = [
-    'good' => __( 'Good', 'sc-plugin' ),
-    'fair' => __( 'Fair', 'sc-plugin' ),
-    'poor' => __( 'Poor', 'sc-plugin' ),
+    'good' => __( 'Good', 'swim-club-manager' ),
+    'fair' => __( 'Fair', 'swim-club-manager' ),
+    'poor' => __( 'Poor', 'swim-club-manager' ),
 ];
 
 $condition_badge = [
@@ -42,8 +42,8 @@ $condition_badge = [
 ];
 
 $status_labels = [
-    'active'   => __( 'Active',   'sc-plugin' ),
-    'inactive' => __( 'Inactive', 'sc-plugin' ),
+    'active'   => __( 'Active',   'swim-club-manager' ),
+    'inactive' => __( 'Inactive', 'swim-club-manager' ),
 ];
 
 $status_badge = [
@@ -52,19 +52,19 @@ $status_badge = [
 ];
 
 $size_type_labels = [
-    ''      => __( 'No sizing', 'sc-plugin' ),
-    'adult' => __( 'Adult',     'sc-plugin' ),
-    'kids'  => __( 'Kids',      'sc-plugin' ),
+    ''      => __( 'No sizing', 'swim-club-manager' ),
+    'adult' => __( 'Adult',     'swim-club-manager' ),
+    'kids'  => __( 'Kids',      'swim-club-manager' ),
 ];
 ?>
 <div class="wrap sc-admin">
 
-    <h1 class="wp-heading-inline"><?php esc_html_e( 'Club Equipment', 'sc-plugin' ); ?></h1>
+    <h1 class="wp-heading-inline"><?php esc_html_e( 'Club Equipment', 'swim-club-manager' ); ?></h1>
 
     <?php if ( ! $is_form ) : ?>
         <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-equipment&action=new' ) ); ?>"
            class="page-title-action">
-            <?php esc_html_e( 'Add Club Equipment', 'sc-plugin' ); ?>
+            <?php esc_html_e( 'Add Club Equipment', 'swim-club-manager' ); ?>
         </a>
     <?php endif; ?>
 
@@ -72,13 +72,13 @@ $size_type_labels = [
 
     <?php if ( isset( $_GET['saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Club equipment saved successfully.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Club equipment saved successfully.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
     <?php if ( isset( $_GET['deleted'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
-            <p><?php esc_html_e( 'Club equipment deleted.', 'sc-plugin' ); ?></p>
+            <p><?php esc_html_e( 'Club equipment deleted.', 'swim-club-manager' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -87,7 +87,6 @@ $size_type_labels = [
 
     <?php
         $is_edit    = ( 'edit' === $action && $equipment instanceof \WP_Post );
-        $val        = fn( string $key ): string => esc_attr( $meta[ $key ] ?? '' );
         $cur_cond   = $meta['_sc_condition'] ?: 'good';
         $cur_status = $meta['_sc_status'] ?: 'active';
 
@@ -96,8 +95,8 @@ $size_type_labels = [
     ?>
 
     <h2 style="margin-top:0;"><?php echo $is_edit
-        ? esc_html__( 'Edit Club Equipment', 'sc-plugin' )
-        : esc_html__( 'Add Club Equipment', 'sc-plugin' ); ?></h2>
+        ? esc_html__( 'Edit Club Equipment', 'swim-club-manager' )
+        : esc_html__( 'Add Club Equipment', 'swim-club-manager' ); ?></h2>
 
     <form method="post"
           enctype="multipart/form-data"
@@ -122,19 +121,19 @@ $size_type_labels = [
                 <?php endif; ?>
             </div>
             <label class="button" for="sc_photo" style="cursor:pointer;">
-                <?php esc_html_e( 'Choose photo', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Choose photo', 'swim-club-manager' ); ?>
             </label>
             <input type="file" id="sc_photo" name="sc_photo" accept="image/*" style="display:none;">
-            <p class="description"><?php esc_html_e( 'JPEG or PNG, max 5 MB.', 'sc-plugin' ); ?></p>
+            <p class="description"><?php esc_html_e( 'JPEG or PNG, max 5 MB.', 'swim-club-manager' ); ?></p>
         </div>
 
         <?php /* ── Item information ──────────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Item Information', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Item Information', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
                     <label for="sc_name">
-                        <?php esc_html_e( 'Name', 'sc-plugin' ); ?>
+                        <?php esc_html_e( 'Name', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
@@ -145,24 +144,24 @@ $size_type_labels = [
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_category"><?php esc_html_e( 'Category', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_category"><?php esc_html_e( 'Category', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_category" name="_sc_category"
-                           value="<?php echo $val( '_sc_category' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_category'] ?? '' ); ?>"
                            class="regular-text" list="sc-category-suggestions"
-                           placeholder="<?php esc_attr_e( 'e.g. Fins, Goggles, Kickboards', 'sc-plugin' ); ?>">
+                           placeholder="<?php esc_attr_e( 'e.g. Fins, Goggles, Kickboards', 'swim-club-manager' ); ?>">
                     <datalist id="sc-category-suggestions">
-                        <option value="<?php esc_attr_e( 'Fins', 'sc-plugin' ); ?>">
-                        <option value="<?php esc_attr_e( 'Goggles', 'sc-plugin' ); ?>">
-                        <option value="<?php esc_attr_e( 'Kickboards', 'sc-plugin' ); ?>">
-                        <option value="<?php esc_attr_e( 'Pull buoys', 'sc-plugin' ); ?>">
-                        <option value="<?php esc_attr_e( 'Paddles', 'sc-plugin' ); ?>">
-                        <option value="<?php esc_attr_e( 'Snorkels', 'sc-plugin' ); ?>">
+                        <option value="<?php esc_attr_e( 'Fins', 'swim-club-manager' ); ?>">
+                        <option value="<?php esc_attr_e( 'Goggles', 'swim-club-manager' ); ?>">
+                        <option value="<?php esc_attr_e( 'Kickboards', 'swim-club-manager' ); ?>">
+                        <option value="<?php esc_attr_e( 'Pull buoys', 'swim-club-manager' ); ?>">
+                        <option value="<?php esc_attr_e( 'Paddles', 'swim-club-manager' ); ?>">
+                        <option value="<?php esc_attr_e( 'Snorkels', 'swim-club-manager' ); ?>">
                     </datalist>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Sizing', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Sizing', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php
                         $cur_size_type = $meta['_sc_size_type'] ?? '';
@@ -180,11 +179,11 @@ $size_type_labels = [
                             <?php echo esc_html( $label ); ?>
                         </label>
                     <?php endforeach; ?>
-                    <p class="description"><?php esc_html_e( 'Choose Adult or Kids to track inventory separately per size below.', 'sc-plugin' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Choose Adult or Kids to track inventory separately per size below.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Condition', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Condition', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php foreach ( $condition_labels as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
@@ -196,7 +195,7 @@ $size_type_labels = [
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Status', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Status', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php foreach ( $status_labels as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
@@ -205,20 +204,20 @@ $size_type_labels = [
                             <?php echo esc_html( $label ); ?>
                         </label>
                     <?php endforeach; ?>
-                    <p class="description"><?php esc_html_e( 'Inactive items are hidden from the public equipment catalog but kept for records.', 'sc-plugin' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Inactive items are hidden from the public equipment catalog but kept for records.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
         </table>
 
         <?php /* ── Inventory ─────────────────────────────────────────────────── */ ?>
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Inventory', 'sc-plugin' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Inventory', 'swim-club-manager' ); ?></h3>
 
         <div id="sc-stock-by-size" style="<?php echo $cur_size_type ? '' : 'display:none;'; ?> margin-bottom:16px;">
             <table class="widefat striped" style="max-width:480px;">
                 <thead>
                     <tr>
-                        <th><?php esc_html_e( 'Size', 'sc-plugin' ); ?></th>
-                        <th style="width:120px;"><?php esc_html_e( 'Quantity', 'sc-plugin' ); ?></th>
+                        <th><?php esc_html_e( 'Size', 'swim-club-manager' ); ?></th>
+                        <th style="width:120px;"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></th>
                     </tr>
                 </thead>
                 <tbody id="sc-stock-rows">
@@ -238,7 +237,7 @@ $size_type_labels = [
                     <?php endif; ?>
                 </tbody>
             </table>
-            <p class="description"><?php esc_html_e( 'The total below is calculated automatically from this table — every unit entered here counts as available.', 'sc-plugin' ); ?></p>
+            <p class="description"><?php esc_html_e( 'The total below is calculated automatically from this table — every unit entered here counts as available.', 'swim-club-manager' ); ?></p>
         </div>
 
         <script id="sc-size-lists" type="application/json">
@@ -250,45 +249,45 @@ $size_type_labels = [
 
         <table class="form-table" role="presentation">
             <tr class="sc-stock-single-row" style="<?php echo $cur_size_type ? 'display:none;' : ''; ?>">
-                <th scope="row"><label for="sc_quantity"><?php esc_html_e( 'Quantity', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_quantity"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="number" id="sc_quantity" name="_sc_quantity" min="0" step="1"
-                           value="<?php echo $val( '_sc_quantity' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_quantity'] ?? '' ); ?>"
                            class="small-text">
                 </td>
             </tr>
             <tr class="sc-stock-totals-row" style="<?php echo $cur_size_type ? '' : 'display:none;'; ?>">
-                <th scope="row"><?php esc_html_e( 'Totals', 'sc-plugin' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Totals', 'swim-club-manager' ); ?></th>
                 <td>
                     <span id="sc-stock-totals-display" style="color:#50575e;">
                         <?php
                         $totals = \SwimClub\PostTypes\Equipment::stock_totals( $size_stock );
                         printf(
                             /* translators: %d: total quantity across all sizes */
-                            esc_html__( '%d total', 'sc-plugin' ),
-                            $totals['quantity']
+                            esc_html__( '%d total', 'swim-club-manager' ),
+                            absint( $totals['quantity'] )
                         );
                         ?>
                     </span>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_price"><?php esc_html_e( 'Price (EUR)', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_price"><?php esc_html_e( 'Price (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="text" id="sc_price" name="_sc_price"
-                           value="<?php echo $val( '_sc_price' ); ?>"
+                           value="<?php echo esc_attr( $meta['_sc_price'] ?? '' ); ?>"
                            class="regular-text" placeholder="0.00">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_purchase_date"><?php esc_html_e( 'Purchase Date', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_purchase_date"><?php esc_html_e( 'Purchase Date', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="date" id="sc_purchase_date" name="_sc_purchase_date"
-                           value="<?php echo $val( '_sc_purchase_date' ); ?>">
+                           value="<?php echo esc_attr( $meta['_sc_purchase_date'] ?? '' ); ?>">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></label></th>
+                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <textarea id="sc_notes" name="_sc_notes" rows="4"
                               class="large-text"><?php echo esc_textarea( $meta['_sc_notes'] ?? '' ); ?></textarea>
@@ -298,12 +297,12 @@ $size_type_labels = [
 
         <p class="submit">
             <?php submit_button(
-                $is_edit ? __( 'Update Club Equipment', 'sc-plugin' ) : __( 'Add Club Equipment', 'sc-plugin' ),
+                $is_edit ? __( 'Update Club Equipment', 'swim-club-manager' ) : __( 'Add Club Equipment', 'swim-club-manager' ),
                 'primary', 'submit', false
             ); ?>
             <a href="<?php echo esc_url( $list_url ); ?>" class="button button-secondary"
                style="margin-left:8px;">
-                <?php esc_html_e( 'Cancel', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Cancel', 'swim-club-manager' ); ?>
             </a>
         </p>
 
@@ -336,7 +335,7 @@ $size_type_labels = [
         var singleRows     = document.querySelectorAll('.sc-stock-single-row');
         var totalsRow      = document.querySelector('.sc-stock-totals-row');
         var typeRadios     = document.querySelectorAll('.sc-size-type-radio');
-        var yearsSuffix    = ' <?php echo esc_js( __( 'years', 'sc-plugin' ) ); ?>';
+        var yearsSuffix    = ' <?php echo esc_js( __( 'years', 'swim-club-manager' ) ); ?>';
 
         function recomputeTotals() {
             if (!totalsDisplay) { return; }
@@ -345,7 +344,7 @@ $size_type_labels = [
                 var q = tr.querySelector('input[name$="[qty]"]');
                 qty += q ? (parseInt(q.value, 10) || 0) : 0;
             });
-            totalsDisplay.textContent = qty + ' <?php echo esc_js( __( 'total', 'sc-plugin' ) ); ?>';
+            totalsDisplay.textContent = qty + ' <?php echo esc_js( __( 'total', 'swim-club-manager' ) ); ?>';
         }
 
         function buildStockRows(type) {
@@ -452,13 +451,13 @@ $size_type_labels = [
         <input type="hidden" name="page" value="sc-equipment">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input type="search" name="s"
-                   placeholder="<?php esc_attr_e( 'Search by name…', 'sc-plugin' ); ?>"
+                   placeholder="<?php esc_attr_e( 'Search by name…', 'swim-club-manager' ); ?>"
                    value="<?php echo esc_attr( $search ); ?>"
                    class="regular-text">
 
             <?php if ( ! empty( $all_categories ) ) : ?>
                 <select name="filter_category">
-                    <option value=""><?php esc_html_e( 'All categories', 'sc-plugin' ); ?></option>
+                    <option value=""><?php esc_html_e( 'All categories', 'swim-club-manager' ); ?></option>
                     <?php foreach ( $all_categories as $cat ) : ?>
                         <option value="<?php echo esc_attr( $cat ); ?>"
                                 <?php selected( $filter_category, $cat ); ?>>
@@ -469,7 +468,7 @@ $size_type_labels = [
             <?php endif; ?>
 
             <select name="filter_condition">
-                <option value=""><?php esc_html_e( 'All conditions', 'sc-plugin' ); ?></option>
+                <option value=""><?php esc_html_e( 'All conditions', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $condition_labels as $slug => $label ) : ?>
                     <option value="<?php echo esc_attr( $slug ); ?>"
                             <?php selected( $filter_condition, $slug ); ?>>
@@ -479,7 +478,7 @@ $size_type_labels = [
             </select>
 
             <select name="filter_status">
-                <option value=""><?php esc_html_e( 'All statuses', 'sc-plugin' ); ?></option>
+                <option value=""><?php esc_html_e( 'All statuses', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $status_labels as $slug => $label ) : ?>
                     <option value="<?php echo esc_attr( $slug ); ?>"
                             <?php selected( $filter_status, $slug ); ?>>
@@ -489,12 +488,12 @@ $size_type_labels = [
             </select>
 
             <button type="submit" class="button">
-                <?php esc_html_e( 'Filter', 'sc-plugin' ); ?>
+                <?php esc_html_e( 'Filter', 'swim-club-manager' ); ?>
             </button>
 
             <?php if ( $is_filtered ) : ?>
                 <a href="<?php echo esc_url( $list_url ); ?>" class="button button-link">
-                    <?php esc_html_e( 'Clear', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Clear', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -503,11 +502,11 @@ $size_type_labels = [
     <p style="color:#50575e;margin:6px 0 12px;font-size:13px;">
         <?php printf(
             /* translators: %d: equipment item count */
-            esc_html( _n( '%d item', '%d items', $total, 'sc-plugin' ) ),
-            $total
+            esc_html( _n( '%d item', '%d items', $total, 'swim-club-manager' ) ),
+            absint( $total )
         ); ?>
         <?php if ( $is_filtered ) : ?>
-            &mdash; <a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'show all', 'sc-plugin' ); ?></a>
+            &mdash; <a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'show all', 'swim-club-manager' ); ?></a>
         <?php endif; ?>
     </p>
 
@@ -519,13 +518,13 @@ $size_type_labels = [
                   style="font-size:56px;width:56px;height:56px;color:#dcdcde;display:block;margin:0 auto 12px;"></span>
             <p style="font-size:15px;color:#50575e;margin:0 0 16px;">
                 <?php echo $is_filtered
-                    ? esc_html__( 'No club equipment matches your filters.', 'sc-plugin' )
-                    : esc_html__( 'No club equipment yet.', 'sc-plugin' ); ?>
+                    ? esc_html__( 'No club equipment matches your filters.', 'swim-club-manager' )
+                    : esc_html__( 'No club equipment yet.', 'swim-club-manager' ); ?>
             </p>
             <?php if ( ! $is_filtered ) : ?>
                 <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-equipment&action=new' ) ); ?>"
                    class="button button-primary">
-                    <?php esc_html_e( 'Add your first club equipment item', 'sc-plugin' ); ?>
+                    <?php esc_html_e( 'Add your first club equipment item', 'swim-club-manager' ); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -536,15 +535,15 @@ $size_type_labels = [
             <thead>
                 <tr>
                     <th style="width:52px;"></th>
-                    <th class="column-primary"><?php esc_html_e( 'Name',      'sc-plugin' ); ?></th>
-                    <th style="width:110px;"><?php esc_html_e( 'Category',    'sc-plugin' ); ?></th>
-                    <th class="sc-col-size" style="width:70px;"><?php esc_html_e( 'Size',        'sc-plugin' ); ?></th>
-                    <th style="width:70px;"><?php esc_html_e( 'Price',        'sc-plugin' ); ?></th>
-                    <th style="width:60px;"><?php esc_html_e( 'Quantity',     'sc-plugin' ); ?></th>
-                    <th class="sc-col-condition" style="width:80px;"><?php esc_html_e( 'Condition',   'sc-plugin' ); ?></th>
-                    <th style="width:80px;"><?php esc_html_e( 'Status',      'sc-plugin' ); ?></th>
-                    <th class="sc-col-purchased" style="width:90px;"><?php esc_html_e( 'Purchased',   'sc-plugin' ); ?></th>
-                    <th class="sc-col-notes"><?php esc_html_e( 'Notes', 'sc-plugin' ); ?></th>
+                    <th class="column-primary"><?php esc_html_e( 'Name',      'swim-club-manager' ); ?></th>
+                    <th style="width:110px;"><?php esc_html_e( 'Category',    'swim-club-manager' ); ?></th>
+                    <th class="sc-col-size" style="width:70px;"><?php esc_html_e( 'Size',        'swim-club-manager' ); ?></th>
+                    <th style="width:70px;"><?php esc_html_e( 'Price',        'swim-club-manager' ); ?></th>
+                    <th style="width:60px;"><?php esc_html_e( 'Quantity',     'swim-club-manager' ); ?></th>
+                    <th class="sc-col-condition" style="width:80px;"><?php esc_html_e( 'Condition',   'swim-club-manager' ); ?></th>
+                    <th style="width:80px;"><?php esc_html_e( 'Status',      'swim-club-manager' ); ?></th>
+                    <th class="sc-col-purchased" style="width:90px;"><?php esc_html_e( 'Purchased',   'swim-club-manager' ); ?></th>
+                    <th class="sc-col-notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -600,15 +599,15 @@ $size_type_labels = [
                         <div class="row-actions">
                             <span class="edit">
                                 <a href="<?php echo esc_url( $edit_url ); ?>">
-                                    <?php esc_html_e( 'Edit', 'sc-plugin' ); ?>
+                                    <?php esc_html_e( 'Edit', 'swim-club-manager' ); ?>
                                 </a> |
                             </span>
                             <span class="delete">
                                 <a href="<?php echo esc_url( $del_url ); ?>"
                                    class="sc-delete-confirm"
                                    style="color:#b32d2e;"
-                                   data-confirm="<?php esc_attr_e( 'Delete this club equipment item? This cannot be undone.', 'sc-plugin' ); ?>">
-                                    <?php esc_html_e( 'Delete', 'sc-plugin' ); ?>
+                                   data-confirm="<?php esc_attr_e( 'Delete this club equipment item? This cannot be undone.', 'swim-club-manager' ); ?>">
+                                    <?php esc_html_e( 'Delete', 'swim-club-manager' ); ?>
                                 </a>
                             </span>
                         </div>

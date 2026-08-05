@@ -65,7 +65,7 @@ class Shortcodes {
         $groups = get_posts( $args );
 
         if ( empty( $groups ) ) {
-            return '<p>' . esc_html__( 'No training groups available.', 'sc-plugin' ) . '</p>';
+            return '<p>' . esc_html__( 'No training groups available.', 'swim-club-manager' ) . '</p>';
         }
 
         ob_start();
@@ -95,7 +95,7 @@ class Shortcodes {
         ] );
 
         if ( empty( $competitions ) ) {
-            return '<p>' . esc_html__( 'No competitions scheduled.', 'sc-plugin' ) . '</p>';
+            return '<p>' . esc_html__( 'No competitions scheduled.', 'swim-club-manager' ) . '</p>';
         }
 
         ob_start();
@@ -149,7 +149,7 @@ class Shortcodes {
         $items = get_posts( $args );
 
         if ( empty( $items ) ) {
-            return '<p>' . esc_html__( 'No club equipment items found.', 'sc-plugin' ) . '</p>';
+            return '<p>' . esc_html__( 'No club equipment items found.', 'swim-club-manager' ) . '</p>';
         }
 
         ob_start();
@@ -224,13 +224,13 @@ class Shortcodes {
             if ( $size_label ) {
                 $order_notes_parts[] = sprintf(
                     /* translators: %s: size label, e.g. "M" or "10y" */
-                    __( 'Size: %s', 'sc-plugin' ), $size_label
+                    __( 'Size: %s', 'swim-club-manager' ), $size_label
                 );
             }
             if ( $phone ) {
                 $order_notes_parts[] = sprintf(
                     /* translators: %s: phone number */
-                    __( 'Phone: %s', 'sc-plugin' ), $phone
+                    __( 'Phone: %s', 'swim-club-manager' ), $phone
                 );
             }
             if ( $notes ) {
@@ -252,21 +252,21 @@ class Shortcodes {
 
         $subject = sprintf(
             /* translators: %s: equipment item name */
-            __( 'Club equipment order request: %s', 'sc-plugin' ),
+            __( 'Club equipment order request: %s', 'swim-club-manager' ),
             $equipment->post_title
         );
 
         $body = sprintf(
             "%s\n\n%s: %s\n%s: %s\n%s: %d\n\n%s: %s\n%s: %s\n%s: %s\n%s: %s\n\n%s:\n%s\n",
-            __( 'A new club equipment order request was submitted from the website.', 'sc-plugin' ),
-            __( 'Item',     'sc-plugin' ), $equipment->post_title,
-            __( 'Size',     'sc-plugin' ), $size_label ?: '—',
-            __( 'Quantity', 'sc-plugin' ), $quantity,
-            __( 'Name',     'sc-plugin' ), $name,
-            __( 'Email',    'sc-plugin' ), $email,
-            __( 'Phone',    'sc-plugin' ), $phone ?: '—',
-            __( 'Matched member', 'sc-plugin' ), $member_id ? get_the_title( $member_id ) : __( 'no match — not a registered member', 'sc-plugin' ),
-            __( 'Notes',    'sc-plugin' ), $notes ?: '—'
+            __( 'A new club equipment order request was submitted from the website.', 'swim-club-manager' ),
+            __( 'Item',     'swim-club-manager' ), $equipment->post_title,
+            __( 'Size',     'swim-club-manager' ), $size_label ?: '—',
+            __( 'Quantity', 'swim-club-manager' ), $quantity,
+            __( 'Name',     'swim-club-manager' ), $name,
+            __( 'Email',    'swim-club-manager' ), $email,
+            __( 'Phone',    'swim-club-manager' ), $phone ?: '—',
+            __( 'Matched member', 'swim-club-manager' ), $member_id ? get_the_title( $member_id ) : __( 'no match — not a registered member', 'swim-club-manager' ),
+            __( 'Notes',    'swim-club-manager' ), $notes ?: '—'
         );
 
         $headers = [ 'Reply-To: ' . $name . ' <' . $email . '>' ];
@@ -281,27 +281,27 @@ class Shortcodes {
 
         $confirmation_subject = sprintf(
             /* translators: %s: equipment item name */
-            __( 'Your order: %s', 'sc-plugin' ),
+            __( 'Your order: %s', 'swim-club-manager' ),
             $equipment->post_title
         );
 
         $payment_notice = sprintf(
             /* translators: 1: number of days to pay, 2: payment due date */
-            __( 'Please arrange payment within %1$d days of your order — by %2$s. If payment isn\'t received by then, this order will automatically be closed.', 'sc-plugin' ),
+            __( 'Please arrange payment within %1$d days of your order — by %2$s. If payment isn\'t received by then, this order will automatically be closed.', 'swim-club-manager' ),
             \SwimClub\DB\EquipmentOrders::PAYMENT_WINDOW_DAYS,
             $due_date
         );
 
         $confirmation_body = sprintf(
             "%s %s,\n\n%s\n\n%s: %s\n%s: %s\n%s: %d\n\n%s\n\n%s\n\n%s,\n%s\n",
-            __( 'Hi', 'sc-plugin' ), $name,
-            __( 'Thanks for your order — here are the details:', 'sc-plugin' ),
-            __( 'Item',     'sc-plugin' ), $equipment->post_title,
-            __( 'Size',     'sc-plugin' ), $size_label ?: '—',
-            __( 'Quantity', 'sc-plugin' ), $quantity,
+            __( 'Hi', 'swim-club-manager' ), $name,
+            __( 'Thanks for your order — here are the details:', 'swim-club-manager' ),
+            __( 'Item',     'swim-club-manager' ), $equipment->post_title,
+            __( 'Size',     'swim-club-manager' ), $size_label ?: '—',
+            __( 'Quantity', 'swim-club-manager' ), $quantity,
             $payment_notice,
-            __( 'If you have any questions, just reply to this email.', 'sc-plugin' ),
-            __( 'Thanks', 'sc-plugin' ), $club_name
+            __( 'If you have any questions, just reply to this email.', 'swim-club-manager' ),
+            __( 'Thanks', 'swim-club-manager' ), $club_name
         );
 
         wp_mail( $email, $confirmation_subject, $confirmation_body, [ 'Reply-To: ' . $to ] );

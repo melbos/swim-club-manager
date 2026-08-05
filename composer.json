@@ -1,5 +1,5 @@
 {
-    "name": "wcc-unipu/sc-plugin",
+    "name": "wcc-unipu/swim-club-manager",
     "description": "Member management, training attendance, groups & schedules, competition calendar, and club equipment catalog for swimming clubs.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",

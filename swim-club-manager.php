@@ -10,7 +10,7 @@
  * Author URI:        https://github.com/melbos
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       sc-plugin
+ * Text Domain:       swim-club-manager
  * Domain Path:       /languages
  *
  * @package SwimClub

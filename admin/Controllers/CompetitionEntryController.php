@@ -20,10 +20,10 @@ class CompetitionEntryController extends Controller {
         $competition_id = absint( $_POST['competition_id'] ?? 0 );
 
         if ( ! $member_id || ! get_post( $member_id ) ) {
-            wp_die( esc_html__( 'Invalid member.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Invalid member.', 'swim-club-manager' ) );
         }
         if ( ! $competition_id || 'sc_competition' !== get_post_type( $competition_id ) ) {
-            wp_die( esc_html__( 'Please choose a competition.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Please choose a competition.', 'swim-club-manager' ) );
         }
 
         $disciplines = array_values( array_intersect(
@@ -76,7 +76,7 @@ class CompetitionEntryController extends Controller {
         $member_id = absint( $_REQUEST['member_id'] ?? 0 );
 
         if ( ! $entry_id ) {
-            wp_die( esc_html__( 'Security check failed.', 'sc-plugin' ) );
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
         $this->verify_request_nonce_or_die( 'sc_delete_competition_entry_' . $entry_id );
         $this->require_cap_or_die( 'manage_sc_members' );

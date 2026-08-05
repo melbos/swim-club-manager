@@ -1,16 +1,16 @@
     <?php defined( 'ABSPATH' ) || exit; ?>
     <?php /* ══════════════════════════════════════════════════════ ATTENDANCE ══ */ ?>
 
-    <h2 style="margin-top:0;"><?php esc_html_e( 'Attendance', 'sc-plugin' ); ?></h2>
+    <h2 style="margin-top:0;"><?php esc_html_e( 'Attendance', 'swim-club-manager' ); ?></h2>
     <p class="description" style="margin-top:-6px;">
-        <?php esc_html_e( 'Training session attendance recorded for this member, most recent first.', 'sc-plugin' ); ?>
+        <?php esc_html_e( 'Training session attendance recorded for this member, most recent first.', 'swim-club-manager' ); ?>
     </p>
 
     <?php
         $attendance_status_labels = [
-            'present' => __( 'Present', 'sc-plugin' ),
-            'absent'  => __( 'Absent',  'sc-plugin' ),
-            'excused' => __( 'Excused', 'sc-plugin' ),
+            'present' => __( 'Present', 'swim-club-manager' ),
+            'absent'  => __( 'Absent',  'swim-club-manager' ),
+            'excused' => __( 'Excused', 'swim-club-manager' ),
         ];
         $attendance_status_badge = [
             'present' => 'sc-badge--active',
@@ -67,11 +67,11 @@
         <table class="wp-list-table widefat fixed striped" style="max-width:800px;">
             <thead>
                 <tr>
-                    <th style="width:140px;"><?php esc_html_e( 'Month',  'sc-plugin' ); ?></th>
-                    <th style="width:110px;"><?php esc_html_e( 'Date',   'sc-plugin' ); ?></th>
-                    <th><?php esc_html_e( 'Group',  'sc-plugin' ); ?></th>
-                    <th style="width:100px;"><?php esc_html_e( 'Status', 'sc-plugin' ); ?></th>
-                    <th><?php esc_html_e( 'Note',   'sc-plugin' ); ?></th>
+                    <th style="width:140px;"><?php esc_html_e( 'Month',  'swim-club-manager' ); ?></th>
+                    <th style="width:110px;"><?php esc_html_e( 'Date',   'swim-club-manager' ); ?></th>
+                    <th><?php esc_html_e( 'Group',  'swim-club-manager' ); ?></th>
+                    <th style="width:100px;"><?php esc_html_e( 'Status', 'swim-club-manager' ); ?></th>
+                    <th><?php esc_html_e( 'Note',   'swim-club-manager' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -91,7 +91,7 @@
                         <?php if ( $a['group_name'] ) : ?>
                             <a href="<?php echo esc_url( $group_url ); ?>"><?php echo esc_html( $a['group_name'] ); ?></a>
                         <?php else : ?>
-                            <?php esc_html_e( '(deleted group)', 'sc-plugin' ); ?>
+                            <?php esc_html_e( '(deleted group)', 'swim-club-manager' ); ?>
                         <?php endif; ?>
                     </td>
                     <td style="vertical-align:middle;">
@@ -108,18 +108,18 @@
             $att_base_url, 'att_page', $att_pagination['current_page'], $att_pagination['total_pages']
         ); ?>
     <?php else : ?>
-        <p class="description"><?php esc_html_e( 'No attendance recorded yet.', 'sc-plugin' ); ?></p>
+        <p class="description"><?php esc_html_e( 'No attendance recorded yet.', 'swim-club-manager' ); ?></p>
     <?php endif; ?>
 
     <?php if ( $monthly_attendance ) : ?>
-        <h3><?php esc_html_e( 'Attendance Rate by Month', 'sc-plugin' ); ?></h3>
+        <h3><?php esc_html_e( 'Attendance Rate by Month', 'swim-club-manager' ); ?></h3>
         <table class="wp-list-table widefat fixed striped" style="max-width:480px;">
             <thead>
                 <tr>
-                    <th><?php esc_html_e( 'Month',    'sc-plugin' ); ?></th>
-                    <th style="width:100px;"><?php esc_html_e( 'Sessions', 'sc-plugin' ); ?></th>
-                    <th style="width:100px;"><?php esc_html_e( 'Present',  'sc-plugin' ); ?></th>
-                    <th style="width:100px;"><?php esc_html_e( 'Rate',     'sc-plugin' ); ?></th>
+                    <th><?php esc_html_e( 'Month',    'swim-club-manager' ); ?></th>
+                    <th style="width:100px;"><?php esc_html_e( 'Sessions', 'swim-club-manager' ); ?></th>
+                    <th style="width:100px;"><?php esc_html_e( 'Present',  'swim-club-manager' ); ?></th>
+                    <th style="width:100px;"><?php esc_html_e( 'Rate',     'swim-club-manager' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -146,7 +146,7 @@
                         <a class="button" href="<?php echo esc_url( add_query_arg( 'att_year', $att_prev_year, $att_base_url ) ); ?>">
                             <?php
                             /* translators: %d: year */
-                            printf( esc_html__( '‹ %d', 'sc-plugin' ), $att_prev_year );
+                            printf( esc_html__( '‹ %d', 'swim-club-manager' ), absint( $att_prev_year ) );
                             ?>
                         </a>
                     <?php endif; ?>
@@ -159,7 +159,7 @@
                         <a class="button" href="<?php echo esc_url( add_query_arg( 'att_year', $att_next_year, $att_base_url ) ); ?>">
                             <?php
                             /* translators: %d: year */
-                            printf( esc_html__( '%d ›', 'sc-plugin' ), $att_next_year );
+                            printf( esc_html__( '%d ›', 'swim-club-manager' ), absint( $att_next_year ) );
                             ?>
                         </a>
                     <?php endif; ?>
