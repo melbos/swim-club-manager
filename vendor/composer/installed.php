@@ -3,7 +3,7 @@
         'name' => 'wcc-unipu/swim-club-manager',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'a117211e4814e26de714a4fba09a8714aa19a7e3',
+        'reference' => '28550cb53de1ab6470a0b38d9a3ce373f757b1e6',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -49,7 +49,7 @@
         'wcc-unipu/swim-club-manager' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'a117211e4814e26de714a4fba09a8714aa19a7e3',
+            'reference' => '28550cb53de1ab6470a0b38d9a3ce373f757b1e6',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

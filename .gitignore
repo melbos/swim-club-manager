@@ -1,5 +1,3 @@
 node_modules/
 .DS_Store
 .idea/
-.mcp.json
-.claude/settings.local.json

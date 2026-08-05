@@ -9,7 +9,6 @@
 .gitattributes
 .distignore
 .idea
-.claude
 .DS_Store
 
 node_modules
