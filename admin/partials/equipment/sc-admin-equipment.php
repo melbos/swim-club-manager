@@ -101,8 +101,8 @@ $size_type_labels = [
 
     <?php
         $is_edit    = ( 'edit' === $action && $equipment instanceof \WP_Post );
-        $cur_cond   = $meta['_sc_condition'] ?: 'good';
-        $cur_status = $meta['_sc_status'] ?: 'active';
+        $cur_cond   = ( $meta['_sc_condition'] ?? '' ) ?: 'good';
+        $cur_status = ( $meta['_sc_status'] ?? '' ) ?: 'active';
 
         $photo_id  = (int) ( $meta['_sc_photo_id'] ?? 0 );
         $photo_url = $photo_id ? wp_get_attachment_image_url( $photo_id, [ 96, 96 ] ) : '';
@@ -254,13 +254,6 @@ $size_type_labels = [
             <p class="description"><?php esc_html_e( 'The total below is calculated automatically from this table — every unit entered here counts as available.', 'swim-club-manager' ); ?></p>
         </div>
 
-        <script id="sc-size-lists" type="application/json">
-            <?php echo wp_json_encode( [
-                'adult' => \SwimClub\PostTypes\Equipment::ADULT_SIZES,
-                'kids'  => \SwimClub\PostTypes\Equipment::KIDS_SIZES,
-            ] ); ?>
-        </script>
-
         <table class="form-table" role="presentation">
             <tr class="sc-stock-single-row" style="<?php echo $cur_size_type ? 'display:none;' : ''; ?>">
                 <th scope="row"><label for="sc_quantity"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label></th>
@@ -321,80 +314,6 @@ $size_type_labels = [
         </p>
 
     </form>
-
-    <script>
-    (function () {
-        // Photo preview on file select.
-        var photoInput = document.getElementById('sc_photo');
-        var preview    = document.getElementById('sc-photo-preview');
-        if (photoInput && preview) {
-            photoInput.addEventListener('change', function () {
-                var file = this.files[0];
-                if (!file) { return; }
-                var reader = new FileReader();
-                reader.onload = function (e) {
-                    preview.innerHTML = '<img src="' + e.target.result
-                        + '" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:6px;display:block;">';
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        // Sizing — rebuild the per-size stock table when the No sizing/Adult/Kids radio changes,
-        // and toggle it against the plain Quantity field.
-        var sizeLists      = JSON.parse(document.getElementById('sc-size-lists').textContent);
-        var stockWrap      = document.getElementById('sc-stock-by-size');
-        var stockRows      = document.getElementById('sc-stock-rows');
-        var totalsDisplay  = document.getElementById('sc-stock-totals-display');
-        var singleRows     = document.querySelectorAll('.sc-stock-single-row');
-        var totalsRow      = document.querySelector('.sc-stock-totals-row');
-        var typeRadios     = document.querySelectorAll('.sc-size-type-radio');
-        var yearsSuffix    = ' <?php echo esc_js( __( 'years', 'swim-club-manager' ) ); ?>';
-
-        function recomputeTotals() {
-            if (!totalsDisplay) { return; }
-            var qty = 0;
-            stockRows.querySelectorAll('tr').forEach(function (tr) {
-                var q = tr.querySelector('input[name$="[qty]"]');
-                qty += q ? (parseInt(q.value, 10) || 0) : 0;
-            });
-            totalsDisplay.textContent = qty + ' <?php echo esc_js( __( 'total', 'swim-club-manager' ) ); ?>';
-        }
-
-        function buildStockRows(type) {
-            stockRows.innerHTML = '';
-            var list = sizeLists[type] || {};
-            Object.keys(list).forEach(function (slug) {
-                var label = list[slug] + (type === 'kids' ? yearsSuffix : '');
-                var tr = document.createElement('tr');
-                tr.innerHTML = '<td>' + label + '</td>'
-                    + '<td><input type="number" min="0" step="1" class="small-text" name="_sc_size_stock[' + slug + '][qty]" value="0"></td>';
-                stockRows.appendChild(tr);
-            });
-            stockRows.addEventListener('input', recomputeTotals);
-            recomputeTotals();
-        }
-
-        typeRadios.forEach(function (radio) {
-            radio.addEventListener('change', function () {
-                if (!this.checked) { return; }
-                var hasSizing = this.value !== '';
-                stockWrap.style.display   = hasSizing ? '' : 'none';
-                if (totalsRow) { totalsRow.style.display = hasSizing ? '' : 'none'; }
-                singleRows.forEach(function (row) { row.style.display = hasSizing ? 'none' : ''; });
-                if (hasSizing) {
-                    buildStockRows(this.value);
-                } else {
-                    stockRows.innerHTML = '';
-                }
-            });
-        });
-
-        if (stockRows) {
-            stockRows.addEventListener('input', recomputeTotals);
-        }
-    }());
-    </script>
 
     <?php else : ?>
     <?php /* ════════════════════════════════════════════════════ LIST ══ */ ?>
@@ -664,18 +583,6 @@ $size_type_labels = [
                 <?php endforeach; ?>
             </tbody>
         </table>
-
-        <style>
-        .sc-equipment-table td { vertical-align: middle; }
-        @media (max-width: 1499px) {
-            .sc-equipment-table .sc-col-size,
-            .sc-equipment-table .sc-col-condition,
-            .sc-equipment-table .sc-col-purchased,
-            .sc-equipment-table .sc-col-notes {
-                display: none;
-            }
-        }
-        </style>
 
         <?php \SwimClub\Pagination::render_links(
             remove_query_arg( 'paged' ), 'paged', $pagination['current_page'], $pagination['total_pages']

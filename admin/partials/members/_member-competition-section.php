@@ -56,6 +56,15 @@
             $competition_pool_length_map[ $comp->ID ] = get_post_meta( $comp->ID, '_sc_pool_length', true );
         }
 
+        wp_add_inline_script(
+            'sc-admin',
+            'var scCompetitionData = ' . wp_json_encode( [
+                'fees'        => $competition_fee_map,
+                'poolLengths' => $competition_pool_length_map,
+            ] ) . ';',
+            'before'
+        );
+
         $competition_entries_all = \SwimClub\DB\CompetitionEntries::get_for_member( $member_id );
 
         $comp_page       = \SwimClub\Pagination::current_page( 'comp_page' );
@@ -364,78 +373,6 @@
 
         <?php submit_button( __( 'Save Entry', 'swim-club-manager' ), 'secondary', 'submit', false ); ?>
     </form>
-
-    <script id="sc-competition-fees" type="application/json">
-        <?php echo wp_json_encode( $competition_fee_map ); ?>
-    </script>
-    <script id="sc-competition-pool-lengths" type="application/json">
-        <?php echo wp_json_encode( $competition_pool_length_map ); ?>
-    </script>
-    <script>
-    (function () {
-        var fees        = JSON.parse(document.getElementById('sc-competition-fees').textContent);
-        var poolLengths = JSON.parse(document.getElementById('sc-competition-pool-lengths').textContent);
-        var sel         = document.getElementById('sc_entry_competition');
-        var feeIn       = document.getElementById('sc_entry_fee');
-        if (sel && feeIn) {
-            sel.addEventListener('change', function () {
-                var fee = fees[this.value];
-                feeIn.value = (fee !== undefined && fee !== null) ? fee : '';
-
-                var poolLength = poolLengths[this.value] || '';
-                document.querySelectorAll('input[name="pool_length"]').forEach(function (radio) {
-                    radio.checked = ( radio.value === poolLength );
-                });
-            });
-        }
-
-        // Populate the form from an existing entry when "Edit" is clicked.
-        var form = document.getElementById('sc-entry-form');
-        document.querySelectorAll('.sc-entry-edit').forEach(function (link) {
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                var data = JSON.parse(this.getAttribute('data-entry'));
-
-                form.querySelector('#sc_entry_competition').value    = data.competition_id;
-                form.querySelector('#sc_entry_consent').checked      = !! data.consent;
-                form.querySelector('#sc_entry_consent_date').value   = data.consent_date || '';
-                form.querySelector('#sc_entry_fee').value            = data.fee_amount || '';
-                form.querySelector('#sc_entry_payment_date').value   = data.payment_date || '';
-                form.querySelector('#sc_entry_notes').value          = data.notes || '';
-
-                form.querySelectorAll('input[name="fee_status"]').forEach(function (radio) {
-                    radio.checked = ( radio.value === data.fee_status );
-                });
-                form.querySelectorAll('input[name="pool_length"]').forEach(function (radio) {
-                    radio.checked = ( radio.value === data.pool_length );
-                });
-
-                var disciplines = data.disciplines || [];
-                var results     = data.results || {};
-                form.querySelectorAll('input[name="disciplines[]"]').forEach(function (cb) {
-                    cb.checked = disciplines.indexOf(cb.value) !== -1;
-                });
-                form.querySelectorAll('input[name^="result_time"]').forEach(function (input) {
-                    var slug = input.name.slice('result_time['.length, -1);
-                    var r = results[slug];
-                    input.value = (r && typeof r === 'object') ? (r.time || '') : (r || '');
-                });
-                form.querySelectorAll('select[name^="relay_leg"]').forEach(function (sel) {
-                    var slug = sel.name.slice('relay_leg['.length, -1);
-                    var r = results[slug];
-                    sel.value = (r && typeof r === 'object') ? (r.leg || '') : '';
-                });
-                form.querySelectorAll('select[name^="relay_stroke"]').forEach(function (sel) {
-                    var slug = sel.name.slice('relay_stroke['.length, -1);
-                    var r = results[slug];
-                    sel.value = (r && typeof r === 'object') ? (r.stroke || '') : '';
-                });
-
-                form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-    }());
-    </script>
 
     <?php endif; ?>
     <?php

@@ -159,18 +159,6 @@ $order_result = isset( $_GET['sc_order'] ) ? sanitize_key( $_GET['sc_order'] ) :
         <?php endforeach; ?>
     </div>
 
-    <script>
-    (function () {
-        document.querySelectorAll('.sc-eq-card__order-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var form = document.getElementById(btn.getAttribute('data-sc-toggle'));
-                if (!form) { return; }
-                form.hidden = !form.hidden;
-            });
-        });
-    }());
-    </script>
-
 </div>
 <?php
 }

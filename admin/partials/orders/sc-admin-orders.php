@@ -212,10 +212,6 @@ $total      = $pagination['total'];
             </tbody>
         </table>
 
-        <style>
-        .sc-orders-table td { vertical-align: middle; }
-        </style>
-
         <?php \SwimClub\Pagination::render_links(
             remove_query_arg( 'paged' ), 'paged', $pagination['current_page'], $pagination['total_pages']
         ); ?>

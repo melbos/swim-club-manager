@@ -624,28 +624,6 @@ if ( is_wp_error( $all_age_categories ) ) {
         </table>
         </div>
 
-        <style>
-        .sc-competitions-table { min-width: 1300px; }
-        .sc-competitions-table td { vertical-align: middle; }
-        .sc-competitions-table td.column-primary,
-        .sc-competitions-table td:last-child {
-            word-break: normal;
-            overflow-wrap: break-word;
-        }
-
-        /* Below 1500px, drop the secondary columns (Organizer, Season, Obligation,
-           Categories, Notes) so Date/Name/City/Type keep a readable, unsqueezed width. */
-        @media (max-width: 1500px) {
-            .sc-competitions-table {
-                min-width: 0;
-            }
-            .sc-competitions-table th:nth-child(n+5),
-            .sc-competitions-table td:nth-child(n+5) {
-                display: none;
-            }
-        }
-        </style>
-
         <?php \SwimClub\Pagination::render_links(
             remove_query_arg( 'paged' ), 'paged', $pagination['current_page'], $pagination['total_pages']
         ); ?>

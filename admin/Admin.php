@@ -52,10 +52,19 @@ class Admin {
             'restUrl'  => rest_url( 'sc/v1/' ),
             'nonce'    => wp_create_nonce( 'sc_admin_nonce' ),
             'season'   => get_option( 'sc_active_season', '2025-26' ),
+            'equipmentSizes' => [
+                'adult' => \SwimClub\PostTypes\Equipment::ADULT_SIZES,
+                'kids'  => \SwimClub\PostTypes\Equipment::KIDS_SIZES,
+            ],
             'i18n'     => [
                 'confirmDelete' => __( 'Are you sure you want to delete this?', 'swim-club-manager' ),
                 'saved'         => __( 'Changes saved.',                        'swim-club-manager' ),
                 'error'         => __( 'An error occurred. Please try again.',  'swim-club-manager' ),
+                'weekdayTime'   => __( 'Weekday time',                          'swim-club-manager' ),
+                'time'          => __( 'Time',                                  'swim-club-manager' ),
+                'yearsOld'      => __( 'years old',                             'swim-club-manager' ),
+                'years'         => __( 'years',                                 'swim-club-manager' ),
+                'total'         => __( 'total',                                 'swim-club-manager' ),
             ],
         ] );
     }

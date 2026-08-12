@@ -141,6 +141,7 @@ final class Plugin {
     private function define_public_hooks(): void {
         $public_assets = new Public\PublicAssets();
         add_action( 'wp_enqueue_scripts', [ $public_assets, 'enqueue_styles' ] );
+        add_action( 'wp_enqueue_scripts', [ $public_assets, 'enqueue_scripts' ] );
     }
 
     // ── Post Types ────────────────────────────────────────────────────────────

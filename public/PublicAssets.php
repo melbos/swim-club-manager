@@ -41,4 +41,24 @@ class PublicAssets {
             }
         }
     }
+
+    /**
+     * Only enqueue the shared public script on pages whose content actually
+     * contains one of our shortcodes — most pages on the site won't.
+     */
+    public function enqueue_scripts(): void {
+        wp_register_script( 'sc-public', SWIM_CLUB_MANAGER_PLUGIN_URL . 'public/js/sc-public.js', [], SWIM_CLUB_MANAGER_VERSION, true );
+
+        $post = get_post();
+        if ( ! $post ) {
+            return;
+        }
+
+        foreach ( self::SHORTCODE_TAGS as $tag ) {
+            if ( has_shortcode( $post->post_content, $tag ) ) {
+                wp_enqueue_script( 'sc-public' );
+                return;
+            }
+        }
+    }
 }

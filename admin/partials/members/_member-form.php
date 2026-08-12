@@ -30,7 +30,7 @@
         $is_edit             = ( 'edit' === $action && $member instanceof \WP_Post );
         $can_manage_members  = current_user_can( 'manage_sc_members' );
         $is_contestant = (int) ( $meta['_sc_is_contestant'] ?? 0 );
-        $cur_status    = $meta['_sc_status'] ?: 'active';
+        $cur_status    = ( $meta['_sc_status'] ?? '' ) ?: 'active';
         $cur_group_id  = (int) ( $meta['_sc_group_id'] ?? 0 );
 
         $photo_id  = (int) ( $meta['_sc_photo_id'] ?? 0 );
@@ -44,7 +44,7 @@
             'second_child' => __( '2nd Child',    'swim-club-manager' ),
             'third_child'  => __( '3rd Child',    'swim-club-manager' ),
         ];
-        $cur_fee_tier = $meta['_sc_fee_tier'] ?: 'standard';
+        $cur_fee_tier = ( $meta['_sc_fee_tier'] ?? '' ) ?: 'standard';
 
         // ── Tabs ──────────────────────────────────────────────────────────────
         $tab_labels = [
@@ -392,52 +392,6 @@
 
     </form>
 
-    <script>
-    (function () {
-        // Pristupnica row visibility.
-        var cb  = document.getElementById('sc_is_contestant');
-        var row = document.getElementById('sc-pristupnica-row');
-        if (cb && row) {
-            cb.addEventListener('change', function () {
-                row.style.display = this.checked ? '' : 'none';
-            });
-        }
-
-        // Photo preview on file select.
-        var photoInput = document.getElementById('sc_photo');
-        var preview    = document.getElementById('sc-photo-preview');
-        if (photoInput && preview) {
-            photoInput.addEventListener('change', function () {
-                var file = this.files[0];
-                if (!file) { return; }
-                var reader = new FileReader();
-                reader.onload = function (e) {
-                    preview.innerHTML = '<img src="' + e.target.result
-                        + '" style="width:96px;height:96px;object-fit:cover;border-radius:6px;display:block;">';
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        // Age display next to date-of-birth.
-        var dobInput  = document.getElementById('sc_dob');
-        var ageSpan   = document.getElementById('sc-age-display');
-        function updateAge() {
-            if (!dobInput || !dobInput.value || !ageSpan) { return; }
-            var dob  = new Date(dobInput.value);
-            var now  = new Date();
-            var age  = now.getFullYear() - dob.getFullYear();
-            var diff = now.getMonth() - dob.getMonth();
-            if (diff < 0 || (diff === 0 && now.getDate() < dob.getDate())) { age--; }
-            ageSpan.textContent = age >= 0 ? '(' + age + ' <?php echo esc_js( __( 'years old', 'swim-club-manager' ) ); ?>)' : '';
-        }
-        if (dobInput) {
-            dobInput.addEventListener('change', updateAge);
-            updateAge();
-        }
-    }());
-    </script>
-
     <?php if ( $is_edit ) : ?>
 
     <div data-sc-tab-panel="fees"<?php echo in_array( $active_tab, [ 'fees' ], true ) ? '' : ' style="display:none;"'; ?>>
@@ -465,34 +419,6 @@
     <?php endif; // is_contestant — competitions / results ?>
 
     <?php endif; // is_edit — fees / attendance / equipment / competitions / results ?>
-
-    <script>
-    (function () {
-        var tabs   = document.querySelectorAll('.sc-member-tabs [data-sc-tab]');
-        var panels = document.querySelectorAll('[data-sc-tab-panel]');
-
-        tabs.forEach(function (tab) {
-            tab.addEventListener('click', function (e) {
-                e.preventDefault();
-                var target = this.getAttribute('data-sc-tab');
-
-                tabs.forEach(function (t) {
-                    t.classList.toggle('nav-tab-active', t === tab);
-                });
-                panels.forEach(function (p) {
-                    var slugs = p.getAttribute('data-sc-tab-panel').split(' ');
-                    p.style.display = slugs.indexOf(target) !== -1 ? '' : 'none';
-                });
-
-                if (window.history && window.history.replaceState) {
-                    var url = new URL(window.location.href);
-                    url.searchParams.set('tab', target);
-                    window.history.replaceState(null, '', url);
-                }
-            });
-        });
-    }());
-    </script>
     <?php
     }
     swim_club_manager_render_member_form( $action, $member, $meta, $member_id, $all_groups, $statuses, $list_url, $fee_status_labels, $fee_status_badge, $month_names );

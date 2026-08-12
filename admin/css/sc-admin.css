@@ -47,3 +47,50 @@
     background: #d4edda;
     color: #155724;
 }
+
+/* ── Groups & Schedules form ────────────────────────────────────────────────── */
+
+.sc-day-label { transition: background .1s, border-color .1s; }
+.sc-day-label:has(input:checked),
+.sc-day-label--active { background: #dce9f7 !important; border-color: #135e96 !important; color: #135e96; font-weight: 600; }
+.sc-day-am-label { transition: background .1s, border-color .1s; }
+.sc-day-am-label:has(input:checked),
+.sc-day-am-label--active { background: #f3eeff !important; border-color: #7c3aed !important; color: #6d3fc0; font-weight: 600; }
+
+/* ── Club Equipment list ────────────────────────────────────────────────────── */
+
+.sc-equipment-table td { vertical-align: middle; }
+@media (max-width: 1499px) {
+    .sc-equipment-table .sc-col-size,
+    .sc-equipment-table .sc-col-condition,
+    .sc-equipment-table .sc-col-purchased,
+    .sc-equipment-table .sc-col-notes {
+        display: none;
+    }
+}
+
+/* ── Competitions calendar ──────────────────────────────────────────────────── */
+
+.sc-competitions-table { min-width: 1300px; }
+.sc-competitions-table td { vertical-align: middle; }
+.sc-competitions-table td.column-primary,
+.sc-competitions-table td:last-child {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Below 1500px, drop the secondary columns (Organizer, Season, Obligation,
+   Categories, Notes) so Date/Name/City/Type keep a readable, unsqueezed width. */
+@media (max-width: 1500px) {
+    .sc-competitions-table {
+        min-width: 0;
+    }
+    .sc-competitions-table th:nth-child(n+5),
+    .sc-competitions-table td:nth-child(n+5) {
+        display: none;
+    }
+}
+
+/* ── Orders list ─────────────────────────────────────────────────────────────── */
+
+.sc-orders-table td { vertical-align: middle; }
