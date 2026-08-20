@@ -1,6 +1,6 @@
 <?php
 /**
- * Custom Post Type: sc_member
+ * Custom Post Type: swimclma_member
  *
  * @package SwimClub\PostTypes
  */
@@ -11,27 +11,27 @@ defined( 'ABSPATH' ) || exit;
 
 class Member {
 
-    const POST_TYPE = 'sc_member';
+    const POST_TYPE = 'swimclma_member';
 
     /** Meta fields → sanitization callback */
     const META_FIELDS = [
-        '_sc_photo_id'        => 'absint',
-        '_sc_first_name'      => 'sanitize_text_field',
-        '_sc_last_name'       => 'sanitize_text_field',
-        '_sc_oib'             => 'SwimClub\PostTypes\Member::sanitize_oib', // 11-digit Croatian personal ID number
-        '_sc_date_of_birth'   => 'sanitize_text_field',  // Y-m-d
-        '_sc_email'           => 'sanitize_email',
-        '_sc_street'          => 'sanitize_text_field',
-        '_sc_city'            => 'sanitize_text_field',
-        '_sc_guardian_name'   => 'sanitize_text_field',
-        '_sc_phone'           => 'sanitize_text_field',
-        '_sc_group_id'        => 'absint',               // sc_group post ID
-        '_sc_status'          => 'sanitize_key',         // active | inactive | pending
-        '_sc_is_contestant'   => 'absint',               // 0 | 1
-        '_sc_pristupnica_id'  => 'absint',               // attachment ID — HPS membership PDF
-        '_sc_notes'           => 'wp_kses_post',
-        '_sc_fee_tier'        => 'sanitize_key',         // standard | second_child | third_child
-        '_sc_linked_user_id'  => 'absint',               // WP user ID of the linked Parent account
+        '_swimclma_photo_id'        => 'absint',
+        '_swimclma_first_name'      => 'sanitize_text_field',
+        '_swimclma_last_name'       => 'sanitize_text_field',
+        '_swimclma_oib'             => 'SwimClub\PostTypes\Member::sanitize_oib', // 11-digit Croatian personal ID number
+        '_swimclma_date_of_birth'   => 'sanitize_text_field',  // Y-m-d
+        '_swimclma_email'           => 'sanitize_email',
+        '_swimclma_street'          => 'sanitize_text_field',
+        '_swimclma_city'            => 'sanitize_text_field',
+        '_swimclma_guardian_name'   => 'sanitize_text_field',
+        '_swimclma_phone'           => 'sanitize_text_field',
+        '_swimclma_group_id'        => 'absint',               // swimclma_group post ID
+        '_swimclma_status'          => 'sanitize_key',         // active | inactive | pending
+        '_swimclma_is_contestant'   => 'absint',               // 0 | 1
+        '_swimclma_pristupnica_id'  => 'absint',               // attachment ID — HPS membership PDF
+        '_swimclma_notes'           => 'wp_kses_post',
+        '_swimclma_fee_tier'        => 'sanitize_key',         // standard | second_child | third_child
+        '_swimclma_linked_user_id'  => 'absint',               // WP user ID of the linked Parent account
     ];
 
     // Membership fee tiers — 2nd/3rd child in the same family get a discounted monthly rate.
@@ -41,16 +41,16 @@ class Member {
     // else (group, status, contestant flag, fee tier, pristupnica, notes, the
     // linked-user field itself) is staff-only ("Club Details").
     const PERSONAL_FIELDS = [
-        '_sc_photo_id',
-        '_sc_first_name',
-        '_sc_last_name',
-        '_sc_oib',
-        '_sc_date_of_birth',
-        '_sc_email',
-        '_sc_street',
-        '_sc_city',
-        '_sc_guardian_name',
-        '_sc_phone',
+        '_swimclma_photo_id',
+        '_swimclma_first_name',
+        '_swimclma_last_name',
+        '_swimclma_oib',
+        '_swimclma_date_of_birth',
+        '_swimclma_email',
+        '_swimclma_street',
+        '_swimclma_city',
+        '_swimclma_guardian_name',
+        '_swimclma_phone',
     ];
 
     public function register(): void {
@@ -63,17 +63,17 @@ class Member {
             'supports'     => [ 'title', 'revisions' ],
             'rewrite'      => false,
             'capabilities' => [
-                'edit_posts'             => 'manage_sc_members',
-                'edit_others_posts'      => 'manage_sc_members',
-                'publish_posts'          => 'manage_sc_members',
-                'read_private_posts'     => 'manage_sc_members',
-                'delete_posts'           => 'manage_sc_members',
-                'delete_private_posts'   => 'manage_sc_members',
-                'delete_published_posts' => 'manage_sc_members',
-                'delete_others_posts'    => 'manage_sc_members',
-                'edit_private_posts'     => 'manage_sc_members',
-                'edit_published_posts'   => 'manage_sc_members',
-                'create_posts'           => 'manage_sc_members',
+                'edit_posts'             => 'manage_swimclma_members',
+                'edit_others_posts'      => 'manage_swimclma_members',
+                'publish_posts'          => 'manage_swimclma_members',
+                'read_private_posts'     => 'manage_swimclma_members',
+                'delete_posts'           => 'manage_swimclma_members',
+                'delete_private_posts'   => 'manage_swimclma_members',
+                'delete_published_posts' => 'manage_swimclma_members',
+                'delete_others_posts'    => 'manage_swimclma_members',
+                'edit_private_posts'     => 'manage_swimclma_members',
+                'edit_published_posts'   => 'manage_swimclma_members',
+                'create_posts'           => 'manage_swimclma_members',
             ],
             'map_meta_cap' => true,
         ] );
@@ -88,7 +88,7 @@ class Member {
                 'type'              => 'string',
                 'show_in_rest'      => false, // sensitive — keep out of REST
                 'sanitize_callback' => $cb,
-                'auth_callback'     => fn() => current_user_can( 'manage_sc_members' ),
+                'auth_callback'     => fn() => current_user_can( 'manage_swimclma_members' ),
             ] );
         }
     }
@@ -142,7 +142,7 @@ class Member {
     /**
      * Get all members assigned to a given group.
      *
-     * @param int $group_id sc_group post ID.
+     * @param int $group_id swimclma_group post ID.
      * @return \WP_Post[]
      */
     public static function by_group( int $group_id ): array {
@@ -153,7 +153,7 @@ class Member {
             'orderby'        => 'title',
             'order'          => 'ASC',
             'meta_query'     => [ [
-                'key'   => '_sc_group_id',
+                'key'   => '_swimclma_group_id',
                 'value' => $group_id,
                 'type'  => 'NUMERIC',
             ] ],
@@ -163,9 +163,9 @@ class Member {
     /**
      * Active members assigned to a given group, for public rosters — sorted
      * by last name then first name. Members saved before the status field
-     * existed have no _sc_status row and default to active.
+     * existed have no _swimclma_status row and default to active.
      *
-     * @param int $group_id sc_group post ID.
+     * @param int $group_id swimclma_group post ID.
      * @return \WP_Post[]
      */
     public static function active_by_group( int $group_id ): array {
@@ -176,26 +176,26 @@ class Member {
             'meta_query'     => [
                 'relation' => 'AND',
                 [
-                    'key'   => '_sc_group_id',
+                    'key'   => '_swimclma_group_id',
                     'value' => $group_id,
                     'type'  => 'NUMERIC',
                 ],
                 [
                     'relation' => 'OR',
-                    [ 'key' => '_sc_status', 'compare' => 'NOT EXISTS' ],
-                    [ 'key' => '_sc_status', 'value' => 'active' ],
+                    [ 'key' => '_swimclma_status', 'compare' => 'NOT EXISTS' ],
+                    [ 'key' => '_swimclma_status', 'value' => 'active' ],
                 ],
             ],
         ] );
 
         usort( $members, function ( $a, $b ) {
             $last_cmp = strcasecmp(
-                get_post_meta( $a->ID, '_sc_last_name', true ),
-                get_post_meta( $b->ID, '_sc_last_name', true )
+                get_post_meta( $a->ID, '_swimclma_last_name', true ),
+                get_post_meta( $b->ID, '_swimclma_last_name', true )
             );
             return $last_cmp ?: strcasecmp(
-                get_post_meta( $a->ID, '_sc_first_name', true ),
-                get_post_meta( $b->ID, '_sc_first_name', true )
+                get_post_meta( $a->ID, '_swimclma_first_name', true ),
+                get_post_meta( $b->ID, '_swimclma_first_name', true )
             );
         } );
 
@@ -219,7 +219,7 @@ class Member {
             'post_status'    => 'publish',
             'fields'         => 'ids',
             'meta_query'     => [ [
-                'key'   => '_sc_linked_user_id',
+                'key'   => '_swimclma_linked_user_id',
                 'value' => $user_id,
                 'type'  => 'NUMERIC',
             ] ],
@@ -235,13 +235,13 @@ class Member {
      * "Linked Parent Account" dropdown always wins.
      */
     public static function auto_link_member_by_email( int $member_id, string $email ): void {
-        if ( ! $email || get_post_meta( $member_id, '_sc_linked_user_id', true ) ) {
+        if ( ! $email || get_post_meta( $member_id, '_swimclma_linked_user_id', true ) ) {
             return;
         }
 
         $user = get_user_by( 'email', $email );
         if ( $user && in_array( \SwimClub\Capabilities::ROLE_PARENT, (array) $user->roles, true ) ) {
-            update_post_meta( $member_id, '_sc_linked_user_id', $user->ID );
+            update_post_meta( $member_id, '_swimclma_linked_user_id', $user->ID );
         }
     }
 
@@ -262,17 +262,17 @@ class Member {
             'fields'         => 'ids',
             'meta_query'     => [
                 'relation' => 'AND',
-                [ 'key' => '_sc_email', 'value' => $email ],
+                [ 'key' => '_swimclma_email', 'value' => $email ],
                 [
                     'relation' => 'OR',
-                    [ 'key' => '_sc_linked_user_id', 'compare' => 'NOT EXISTS' ],
-                    [ 'key' => '_sc_linked_user_id', 'value' => 0 ],
+                    [ 'key' => '_swimclma_linked_user_id', 'compare' => 'NOT EXISTS' ],
+                    [ 'key' => '_swimclma_linked_user_id', 'value' => 0 ],
                 ],
             ],
         ] );
 
         foreach ( $member_ids as $member_id ) {
-            update_post_meta( $member_id, '_sc_linked_user_id', $user_id );
+            update_post_meta( $member_id, '_swimclma_linked_user_id', $user_id );
         }
     }
 
@@ -291,7 +291,7 @@ class Member {
     /**
      * Calculate attendance rate for a member over a season.
      *
-     * @param int    $member_id sc_member post ID.
+     * @param int    $member_id swimclma_member post ID.
      * @param string $season    Season slug, e.g. '2025-26'. Defaults to active season.
      * @return float Percentage 0–100.
      */
@@ -299,7 +299,7 @@ class Member {
         global $wpdb;
 
         if ( ! $season ) {
-            $season = get_option( 'sc_active_season', '2025-26' );
+            $season = get_option( 'swimclma_active_season', '2025-26' );
         }
 
         [ $y1 ] = explode( '-', $season );
@@ -313,9 +313,9 @@ class Member {
             return (float) $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached above.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached above.
         $total = (int) $wpdb->get_var( $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
+            "SELECT COUNT(*) FROM {$wpdb->prefix}swimclma_attendance
 			 WHERE member_id = %d AND session_date BETWEEN %s AND %s",
             $member_id, $start, $end
         ) );
@@ -325,9 +325,9 @@ class Member {
             return 0.0;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached above.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached above.
         $present = (int) $wpdb->get_var( $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
+            "SELECT COUNT(*) FROM {$wpdb->prefix}swimclma_attendance
 			 WHERE member_id = %d AND session_date BETWEEN %s AND %s AND status = 'present'",
             $member_id, $start, $end
         ) );
@@ -349,7 +349,7 @@ class Member {
     /**
      * Calculate attendance rate for a member over a single calendar month.
      *
-     * @param int    $member_id sc_member post ID.
+     * @param int    $member_id swimclma_member post ID.
      * @param string $month     Y-m, e.g. '2026-07'. Defaults to last calendar month.
      * @return float Percentage 0–100.
      */
@@ -370,9 +370,9 @@ class Member {
             return (float) $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached above.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached above.
         $total = (int) $wpdb->get_var( $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
+            "SELECT COUNT(*) FROM {$wpdb->prefix}swimclma_attendance
 				 WHERE member_id = %d AND session_date BETWEEN %s AND %s",
             $member_id, $start, $end
         ) );
@@ -382,9 +382,9 @@ class Member {
             return 0.0;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached above.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached above.
         $present = (int) $wpdb->get_var( $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$wpdb->prefix}sc_attendance
+            "SELECT COUNT(*) FROM {$wpdb->prefix}swimclma_attendance
 				 WHERE member_id = %d AND session_date BETWEEN %s AND %s AND status = 'present'",
             $member_id, $start, $end
         ) );
@@ -400,9 +400,9 @@ class Member {
      */
     public static function expected_fee_for_tier( string $tier ): string {
         return match ( $tier ) {
-            'second_child' => get_option( 'sc_membership_fee_2nd_child', '' ),
-            'third_child'  => get_option( 'sc_membership_fee_3rd_child', '' ),
-            default        => get_option( 'sc_membership_fee', '' ),
+            'second_child' => get_option( 'swimclma_membership_fee_2nd_child', '' ),
+            'third_child'  => get_option( 'swimclma_membership_fee_3rd_child', '' ),
+            default        => get_option( 'swimclma_membership_fee', '' ),
         };
     }
 }

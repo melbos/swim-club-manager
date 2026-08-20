@@ -23,14 +23,14 @@
         // Read-only section (filters/pagination only); result intentionally unused —
         // satisfies Plugin Check's NonceVerification.Recommended sniff without
         // gating a real action, since there's nothing state-changing here to protect.
-        wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+        wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
 
         $search        = isset( $_GET['s'] )             ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
         $filter_group  = isset( $_GET['filter_group'] )  ? absint( $_GET['filter_group'] )                 : 0;
         $filter_status = isset( $_GET['filter_status'] ) ? sanitize_key( $_GET['filter_status'] )          : '';
 
         $query_args = [
-            'post_type'      => 'sc_member',
+            'post_type'      => 'swimclma_member',
             'posts_per_page' => -1,
             'post_status'    => 'publish',
             'orderby'        => 'title',
@@ -41,10 +41,10 @@
         }
         $mq = [];
         if ( $filter_group ) {
-            $mq[] = [ 'key' => '_sc_group_id', 'value' => $filter_group, 'type' => 'NUMERIC' ];
+            $mq[] = [ 'key' => '_swimclma_group_id', 'value' => $filter_group, 'type' => 'NUMERIC' ];
         }
         if ( $filter_status ) {
-            $mq[] = [ 'key' => '_sc_status', 'value' => $filter_status ];
+            $mq[] = [ 'key' => '_swimclma_status', 'value' => $filter_status ];
         }
         if ( $mq ) {
             $query_args['meta_query'] = $mq;
@@ -59,8 +59,8 @@
         $is_filtered = $search || $filter_group || $filter_status;
 
         // ── Membership fee check: season + month picker ─────────────────────────
-        $all_seasons = get_terms( [ 'taxonomy' => 'sc_season', 'hide_empty' => false ] );
-        $fee_season  = isset( $_GET['fee_season'] ) ? sanitize_key( $_GET['fee_season'] ) : get_option( 'sc_active_season', '' );
+        $all_seasons = get_terms( [ 'taxonomy' => 'swimclma_season', 'hide_empty' => false ] );
+        $fee_season  = isset( $_GET['fee_season'] ) ? sanitize_key( $_GET['fee_season'] ) : get_option( 'swimclma_active_season', '' );
 
         // Build the 12 (year, month) periods spanning the selected season, e.g. "2025-26" → Sep 2025..Aug 2026.
         $season_periods = [];
@@ -91,7 +91,7 @@
     <?php /* ── Filter bar ─────────────────────────────────────────────────── */ ?>
     <form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>"
           style="margin:12px 0 4px;">
-        <input type="hidden" name="page" value="sc-members">
+        <input type="hidden" name="page" value="swimclma-members">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input type="search" name="s"
                    placeholder="<?php esc_attr_e( 'Search by name…', 'swim-club-manager' ); ?>"
@@ -175,7 +175,7 @@
                     : esc_html__( 'No members yet.', 'swim-club-manager' ); ?>
             </p>
             <?php if ( ! $is_filtered ) : ?>
-                <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members&action=new' ) ); ?>"
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members&action=new' ) ); ?>"
                    class="button button-primary">
                     <?php esc_html_e( 'Add your first member', 'swim-club-manager' ); ?>
                 </a>
@@ -184,7 +184,7 @@
 
     <?php else : ?>
 
-        <table class="wp-list-table widefat fixed striped sc-members-table">
+        <table class="wp-list-table widefat fixed striped swimclma-members-table">
             <thead>
                 <tr>
                     <th style="width:52px;"></th>
@@ -203,19 +203,19 @@
             </thead>
             <tbody>
                 <?php foreach ( $members as $m ) :
-                    $photo_id   = (int) get_post_meta( $m->ID, '_sc_photo_id',      true );
-                    $dob        = get_post_meta( $m->ID, '_sc_date_of_birth',        true );
-                    $group_id   = (int) get_post_meta( $m->ID, '_sc_group_id',      true );
+                    $photo_id   = (int) get_post_meta( $m->ID, '_swimclma_photo_id',      true );
+                    $dob        = get_post_meta( $m->ID, '_swimclma_date_of_birth',        true );
+                    $group_id   = (int) get_post_meta( $m->ID, '_swimclma_group_id',      true );
                     $group      = $group_id ? get_the_title( $group_id ) : '—';
-                    $status     = get_post_meta( $m->ID, '_sc_status',              true ) ?: 'active';
-                    $contestant = (int) get_post_meta( $m->ID, '_sc_is_contestant', true );
+                    $status     = get_post_meta( $m->ID, '_swimclma_status',              true ) ?: 'active';
+                    $contestant = (int) get_post_meta( $m->ID, '_swimclma_is_contestant', true );
                     $photo_url  = $photo_id ? wp_get_attachment_image_url( $photo_id, [ 40, 40 ] ) : '';
                     $fee_row    = $fee_lookup[ $m->ID ] ?? null;
 
-                    $edit_url = admin_url( "admin.php?page=sc-members&action=edit&id={$m->ID}" );
+                    $edit_url = admin_url( "admin.php?page=swimclma-members&action=edit&id={$m->ID}" );
                     $del_url  = wp_nonce_url(
-                        admin_url( "admin-post.php?action=sc_delete_member&id={$m->ID}" ),
-                        'sc_delete_member_' . $m->ID
+                        admin_url( "admin-post.php?action=swimclma_delete_member&id={$m->ID}" ),
+                        'swimclma_delete_member_' . $m->ID
                     );
 
                     $age_str = '';

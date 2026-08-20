@@ -19,14 +19,14 @@ function swim_club_manager_render_settings(): void {
 // Read-only page (just a "saved" notice flag); result intentionally unused —
 // satisfies Plugin Check's NonceVerification.Recommended sniff without gating
 // a real action, since there's nothing state-changing here to protect.
-wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
 
-$orders_email      = get_option( 'sc_club_email', '' );
-$fee_standard      = get_option( 'sc_membership_fee', '' );
-$fee_second_child  = get_option( 'sc_membership_fee_2nd_child', '' );
-$fee_third_child   = get_option( 'sc_membership_fee_3rd_child', '' );
+$orders_email      = get_option( 'swimclma_club_email', '' );
+$fee_standard      = get_option( 'swimclma_membership_fee', '' );
+$fee_second_child  = get_option( 'swimclma_membership_fee_2nd_child', '' );
+$fee_third_child   = get_option( 'swimclma_membership_fee_3rd_child', '' );
 ?>
-<div class="wrap sc-admin">
+<div class="wrap swimclma-admin">
     <h1><?php esc_html_e( 'Settings', 'swim-club-manager' ); ?></h1>
     <hr class="wp-header-end">
 
@@ -37,15 +37,15 @@ $fee_third_child   = get_option( 'sc_membership_fee_3rd_child', '' );
     <?php endif; ?>
 
     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-        <?php wp_nonce_field( 'sc_save_settings', 'sc_settings_nonce' ); ?>
-        <input type="hidden" name="action" value="sc_save_settings">
+        <?php wp_nonce_field( 'swimclma_save_settings', 'swimclma_settings_nonce' ); ?>
+        <input type="hidden" name="action" value="swimclma_save_settings">
 
         <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Membership Fees', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_membership_fee"><?php esc_html_e( 'Monthly Membership Fee', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_membership_fee"><?php esc_html_e( 'Monthly Membership Fee', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_membership_fee" name="sc_membership_fee"
+                    <input type="text" id="swimclma_membership_fee" name="swimclma_membership_fee"
                            value="<?php echo esc_attr( $fee_standard ); ?>"
                            class="regular-text" placeholder="0.00">
                     <p class="description">
@@ -54,9 +54,9 @@ $fee_third_child   = get_option( 'sc_membership_fee_3rd_child', '' );
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_membership_fee_2nd_child"><?php esc_html_e( '2nd Child Monthly Fee', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_membership_fee_2nd_child"><?php esc_html_e( '2nd Child Monthly Fee', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_membership_fee_2nd_child" name="sc_membership_fee_2nd_child"
+                    <input type="text" id="swimclma_membership_fee_2nd_child" name="swimclma_membership_fee_2nd_child"
                            value="<?php echo esc_attr( $fee_second_child ); ?>"
                            class="regular-text" placeholder="0.00">
                     <p class="description">
@@ -65,9 +65,9 @@ $fee_third_child   = get_option( 'sc_membership_fee_3rd_child', '' );
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_membership_fee_3rd_child"><?php esc_html_e( '3rd Child Monthly Fee', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_membership_fee_3rd_child"><?php esc_html_e( '3rd Child Monthly Fee', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_membership_fee_3rd_child" name="sc_membership_fee_3rd_child"
+                    <input type="text" id="swimclma_membership_fee_3rd_child" name="swimclma_membership_fee_3rd_child"
                            value="<?php echo esc_attr( $fee_third_child ); ?>"
                            class="regular-text" placeholder="0.00">
                     <p class="description">
@@ -80,9 +80,9 @@ $fee_third_child   = get_option( 'sc_membership_fee_3rd_child', '' );
         <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Club Equipment Orders', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_club_email"><?php esc_html_e( 'Orders Email Recipient', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_club_email"><?php esc_html_e( 'Orders Email Recipient', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="email" id="sc_club_email" name="sc_club_email"
+                    <input type="email" id="swimclma_club_email" name="swimclma_club_email"
                            value="<?php echo esc_attr( $orders_email ); ?>"
                            class="regular-text" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
                     <p class="description">

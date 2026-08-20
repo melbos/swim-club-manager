@@ -341,7 +341,7 @@
 }
 
 /* Legacy card classes kept for backward compat */
-.sc-dashboard-cards { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
-.sc-dashboard-card  { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 20px 24px; min-width: 160px; text-align: center; }
-.sc-dashboard-card__number { font-size: 36px; font-weight: 700; color: #135e96; }
-.sc-dashboard-card__label  { margin-top: 4px; font-size: 13px; color: #50575e; }
+.swimclma-dashboard-cards { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+.swimclma-dashboard-card  { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 20px 24px; min-width: 160px; text-align: center; }
+.swimclma-dashboard-card__number { font-size: 36px; font-weight: 700; color: #135e96; }
+.swimclma-dashboard-card__label  { margin-top: 4px; font-size: 13px; color: #50575e; }

@@ -13,20 +13,20 @@ class Capabilities {
 
     // ── Role slugs ────────────────────────────────────────────────────────────
 
-    public const ROLE_ADMIN   = 'sc_admin';
-    public const ROLE_TRAINER = 'sc_trainer';
-    public const ROLE_PARENT  = 'sc_parent';
+    public const ROLE_ADMIN   = 'swimclma_admin';
+    public const ROLE_TRAINER = 'swimclma_trainer';
+    public const ROLE_PARENT  = 'swimclma_parent';
 
     // ── Capability slugs ──────────────────────────────────────────────────────
 
-    public const CAP_MANAGE_MEMBERS      = 'manage_sc_members';
-    public const CAP_VIEW_MEMBERS        = 'view_sc_members';
-    public const CAP_MANAGE_ATTENDANCE   = 'manage_sc_attendance';
-    public const CAP_MANAGE_GROUPS       = 'manage_sc_groups';
-    public const CAP_MANAGE_COMPETITIONS = 'manage_sc_competitions';
-    public const CAP_MANAGE_EQUIPMENT    = 'manage_sc_equipment';
-    public const CAP_VIEW_REPORTS        = 'view_sc_reports';
-    public const CAP_MANAGE_SETTINGS     = 'manage_sc_settings';
+    public const CAP_MANAGE_MEMBERS      = 'manage_swimclma_members';
+    public const CAP_VIEW_MEMBERS        = 'view_swimclma_members';
+    public const CAP_MANAGE_ATTENDANCE   = 'manage_swimclma_attendance';
+    public const CAP_MANAGE_GROUPS       = 'manage_swimclma_groups';
+    public const CAP_MANAGE_COMPETITIONS = 'manage_swimclma_competitions';
+    public const CAP_MANAGE_EQUIPMENT    = 'manage_swimclma_equipment';
+    public const CAP_VIEW_REPORTS        = 'view_swimclma_reports';
+    public const CAP_MANAGE_SETTINGS     = 'manage_swimclma_settings';
 
     /**
      * All custom capabilities (used for cleanup).
@@ -84,7 +84,7 @@ class Capabilities {
                     'read'                 => true,
                     self::CAP_VIEW_MEMBERS => true,
                     // Read-only access to their own linked child's member record;
-                    // no manage_sc_* caps, so no other Swim Club menus and no
+                    // no manage_swimclma_* caps, so no other Swim Club menus and no
                     // core wp-admin menus (Posts, Media, Plugins, etc.) show up.
                 ],
             ],

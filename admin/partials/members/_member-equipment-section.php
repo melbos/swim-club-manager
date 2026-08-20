@@ -15,7 +15,7 @@
     // Read-only section (just "saved"/"deleted" notice flags); result intentionally
     // unused — satisfies Plugin Check's NonceVerification.Recommended sniff without
     // gating a real action, since there's nothing state-changing here to protect.
-    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
     ?>
     <?php /* ════════════════════════════════════════════════ EQUIPMENT ORDERS ══ */ ?>
 
@@ -51,10 +51,10 @@
         $equip_page       = \SwimClub\Pagination::current_page( 'equip_page' );
         $equip_pagination = \SwimClub\Pagination::slice( $equipment_orders_all, $equip_page );
         $equipment_orders = $equip_pagination['items'];
-        $equip_base_url   = admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&tab=equipment" );
+        $equip_base_url   = admin_url( "admin.php?page=swimclma-members&action=edit&id={$member_id}&tab=equipment" );
 
         $all_equipment    = get_posts( [
-            'post_type'      => 'sc_equipment',
+            'post_type'      => 'swimclma_equipment',
             'posts_per_page' => -1,
             'post_status'    => 'publish',
             'orderby'        => 'title',
@@ -82,8 +82,8 @@
                     $order_status = in_array( $o['status'] ?? '', array_keys( $order_status_labels ), true ) ? $o['status'] : 'pending';
                     $del_order_url = wp_nonce_url(
 
-          admin_url( "admin-post.php?action=sc_delete_equipment_order&id={$o['id']}&member_id={$member_id}" ),
-                        'sc_delete_equipment_order_' . $o['id']
+          admin_url( "admin-post.php?action=swimclma_delete_equipment_order&id={$o['id']}&member_id={$member_id}" ),
+                        'swimclma_delete_equipment_order_' . $o['id']
                     );
                 ?>
                 <tr>
@@ -131,20 +131,20 @@
 
     <h3 style="margin-top:20px;"><?php esc_html_e( 'Add Club Equipment Order', 'swim-club-manager' ); ?></h3>
     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:600px;">
-        <?php wp_nonce_field( 'sc_save_equipment_order', 'sc_equipment_order_nonce' ); ?>
-        <input type="hidden" name="action"    value="sc_save_equipment_order">
+        <?php wp_nonce_field( 'swimclma_save_equipment_order', 'swimclma_equipment_order_nonce' ); ?>
+        <input type="hidden" name="action"    value="swimclma_save_equipment_order">
         <input type="hidden" name="member_id" value="<?php echo esc_attr( $member_id ); ?>">
 
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
-                    <label for="sc_order_equipment_id">
+                    <label for="swimclma_order_equipment_id">
                         <?php esc_html_e( 'Club Equipment', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
-                    <select id="sc_order_equipment_id" name="equipment_id" required>
+                    <select id="swimclma_order_equipment_id" name="equipment_id" required>
                         <option value=""><?php esc_html_e( '— Select —', 'swim-club-manager' ); ?></option>
                         <?php foreach ( $all_equipment as $e ) : ?>
                             <option value="<?php echo esc_attr( $e->ID ); ?>">
@@ -155,28 +155,28 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_order_qty"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_order_qty"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="number" id="sc_order_qty" name="quantity" min="1" step="1" value="1" class="small-text">
+                    <input type="number" id="swimclma_order_qty" name="quantity" min="1" step="1" value="1" class="small-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_order_date"><?php esc_html_e( 'Purchase Date', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_order_date"><?php esc_html_e( 'Purchase Date', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="date" id="sc_order_date" name="purchase_date"
+                    <input type="date" id="swimclma_order_date" name="purchase_date"
                            value="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_order_price"><?php esc_html_e( 'Price (EUR)', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_order_price"><?php esc_html_e( 'Price (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_order_price" name="price" class="regular-text" placeholder="0.00">
+                    <input type="text" id="swimclma_order_price" name="price" class="regular-text" placeholder="0.00">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_order_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_order_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_order_notes" name="notes" class="regular-text">
+                    <input type="text" id="swimclma_order_notes" name="notes" class="regular-text">
                 </td>
             </tr>
         </table>

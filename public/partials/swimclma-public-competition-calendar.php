@@ -1,6 +1,6 @@
 <?php
 /**
- * Public competition calendar — [sc_competition_calendar] shortcode output.
+ * Public competition calendar — [swimclma_competition_calendar] shortcode output.
  *
  * Expects $competitions (array<WP_Post>) in scope from
  * Shortcodes::competition_calendar().
@@ -51,13 +51,13 @@ $today = current_time( 'Y-m-d' );
         </thead>
         <tbody>
             <?php foreach ( $competitions as $comp ) :
-                $c_start      = get_post_meta( $comp->ID, '_sc_date_start', true );
-                $c_end        = get_post_meta( $comp->ID, '_sc_date_end',   true );
-                $c_city       = get_post_meta( $comp->ID, '_sc_city',       true );
-                $c_type       = get_post_meta( $comp->ID, '_sc_type',       true );
-                $c_obligation = get_post_meta( $comp->ID, '_sc_obligation', true ) ?: 'none';
+                $c_start      = get_post_meta( $comp->ID, '_swimclma_date_start', true );
+                $c_end        = get_post_meta( $comp->ID, '_swimclma_date_end',   true );
+                $c_city       = get_post_meta( $comp->ID, '_swimclma_city',       true );
+                $c_type       = get_post_meta( $comp->ID, '_swimclma_type',       true );
+                $c_obligation = get_post_meta( $comp->ID, '_swimclma_obligation', true ) ?: 'none';
 
-                $age_cat_terms = wp_get_post_terms( $comp->ID, 'sc_age_category' );
+                $age_cat_terms = wp_get_post_terms( $comp->ID, 'swimclma_age_category' );
                 $age_cat_names = ! empty( $age_cat_terms ) && ! is_wp_error( $age_cat_terms )
                     ? wp_list_pluck( $age_cat_terms, 'name' )
                     : [];

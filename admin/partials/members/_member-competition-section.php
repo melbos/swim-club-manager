@@ -17,7 +17,7 @@
     // Read-only section (just "saved"/"deleted" notice flags); result intentionally
     // unused — satisfies Plugin Check's NonceVerification.Recommended sniff without
     // gating a real action, since there's nothing state-changing here to protect.
-    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
     ?>
     <?php /* ════════════════════════════════════════════════ COMPETITION ENTRIES ══ */ ?>
 
@@ -39,11 +39,11 @@
 
     <?php
         $all_competitions = get_posts( [
-            'post_type'      => 'sc_competition',
+            'post_type'      => 'swimclma_competition',
             'posts_per_page' => -1,
             'post_status'    => 'publish',
             'orderby'        => 'meta_value',
-            'meta_key'       => '_sc_date_start',
+            'meta_key'       => '_swimclma_date_start',
             'order'          => 'ASC',
         ] );
 
@@ -53,11 +53,11 @@
         $competition_pool_length_map = [];
         foreach ( $all_competitions as $comp ) {
             $competition_fee_map[ $comp->ID ]         = \SwimClub\PostTypes\Competition::expected_entry_fee( $comp->ID );
-            $competition_pool_length_map[ $comp->ID ] = get_post_meta( $comp->ID, '_sc_pool_length', true );
+            $competition_pool_length_map[ $comp->ID ] = get_post_meta( $comp->ID, '_swimclma_pool_length', true );
         }
 
         wp_add_inline_script(
-            'sc-admin',
+            'swimclma-admin',
             'var scCompetitionData = ' . wp_json_encode( [
                 'fees'        => $competition_fee_map,
                 'poolLengths' => $competition_pool_length_map,
@@ -70,7 +70,7 @@
         $comp_page       = \SwimClub\Pagination::current_page( 'comp_page' );
         $comp_pagination = \SwimClub\Pagination::slice( $competition_entries_all, $comp_page );
         $competition_entries = $comp_pagination['items'];
-        $comp_base_url   = admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&tab=competitions" );
+        $comp_base_url   = admin_url( "admin.php?page=swimclma-members&action=edit&id={$member_id}&tab=competitions" );
     ?>
 
     <?php if ( $competition_entries ) : ?>
@@ -91,8 +91,8 @@
                 <?php foreach ( $competition_entries as $entry ) :
                     $e_fee_status = in_array( $entry['fee_status'], array_keys( $fee_status_labels ), true ) ? $entry['fee_status'] : 'pending';
                     $del_entry_url = wp_nonce_url(
-                        admin_url( "admin-post.php?action=sc_delete_competition_entry&id={$entry['id']}&member_id={$member_id}" ),
-                        'sc_delete_competition_entry_' . $entry['id']
+                        admin_url( "admin-post.php?action=swimclma_delete_competition_entry&id={$entry['id']}&member_id={$member_id}" ),
+                        'swimclma_delete_competition_entry_' . $entry['id']
                     );
                     $entry_json = wp_json_encode( [
                         'competition_id' => $entry['competition_id'],
@@ -216,25 +216,25 @@
 
     <h3 style="margin-top:20px;"><?php esc_html_e( 'Add / Update Competition Entry', 'swim-club-manager' ); ?></h3>
     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:700px;" id="sc-entry-form">
-        <?php wp_nonce_field( 'sc_save_competition_entry', 'sc_competition_entry_nonce' ); ?>
-        <input type="hidden" name="action"    value="sc_save_competition_entry">
+        <?php wp_nonce_field( 'swimclma_save_competition_entry', 'swimclma_competition_entry_nonce' ); ?>
+        <input type="hidden" name="action"    value="swimclma_save_competition_entry">
         <input type="hidden" name="member_id" value="<?php echo esc_attr( $member_id ); ?>">
 
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
-                    <label for="sc_entry_competition">
+                    <label for="swimclma_entry_competition">
                         <?php esc_html_e( 'Competition', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
-                    <select id="sc_entry_competition" name="competition_id" required>
+                    <select id="swimclma_entry_competition" name="competition_id" required>
                         <option value=""><?php esc_html_e( '— Select —', 'swim-club-manager' ); ?></option>
                         <?php foreach ( $all_competitions as $comp ) : ?>
                             <option value="<?php echo esc_attr( $comp->ID ); ?>">
                                 <?php echo esc_html( $comp->post_title ); ?>
-                                <?php $c_date = get_post_meta( $comp->ID, '_sc_date_start', true ); ?>
+                                <?php $c_date = get_post_meta( $comp->ID, '_swimclma_date_start', true ); ?>
                                 <?php if ( $c_date ) : ?>
                                     (<?php echo esc_html( date_i18n( 'd.m.Y', strtotime( $c_date ) ) ); ?>)
                                 <?php endif; ?>
@@ -250,11 +250,11 @@
                 <th scope="row"><?php esc_html_e( 'Pool Length', 'swim-club-manager' ); ?></th>
                 <td>
                     <label style="margin-right:16px;">
-                        <input type="radio" id="sc_entry_pool_25" name="pool_length" value="25">
+                        <input type="radio" id="swimclma_entry_pool_25" name="pool_length" value="25">
                         <?php esc_html_e( '25 m', 'swim-club-manager' ); ?>
                     </label>
                     <label style="margin-right:16px;">
-                        <input type="radio" id="sc_entry_pool_50" name="pool_length" value="50">
+                        <input type="radio" id="swimclma_entry_pool_50" name="pool_length" value="50">
                         <?php esc_html_e( '50 m', 'swim-club-manager' ); ?>
                     </label>
                     <p class="description"><?php esc_html_e( 'Auto-filled from the competition\'s pool length once selected — adjust if needed.', 'swim-club-manager' ); ?></p>
@@ -264,20 +264,20 @@
                 <th scope="row"><?php esc_html_e( 'Consent to Apply', 'swim-club-manager' ); ?></th>
                 <td>
                     <label>
-                        <input type="checkbox" id="sc_entry_consent" name="consent" value="1">
+                        <input type="checkbox" id="swimclma_entry_consent" name="consent" value="1">
                         <?php esc_html_e( 'Member (or guardian) consents to apply for this competition', 'swim-club-manager' ); ?>
                     </label>
                     <p>
-                        <label for="sc_entry_consent_date"><?php esc_html_e( 'Consent date', 'swim-club-manager' ); ?></label>
-                        <input type="date" id="sc_entry_consent_date" name="consent_date"
+                        <label for="swimclma_entry_consent_date"><?php esc_html_e( 'Consent date', 'swim-club-manager' ); ?></label>
+                        <input type="date" id="swimclma_entry_consent_date" name="consent_date"
                                value="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>">
                     </p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_entry_fee"><?php esc_html_e( 'Fee (EUR)', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_entry_fee"><?php esc_html_e( 'Fee (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_entry_fee" name="fee_amount" class="regular-text" placeholder="0.00">
+                    <input type="text" id="swimclma_entry_fee" name="fee_amount" class="regular-text" placeholder="0.00">
                     <p class="description"><?php esc_html_e( 'Auto-filled from the competition\'s entry fee once selected (full, or reduced if the club co-funds it) — adjust if needed.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
@@ -293,9 +293,9 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_entry_payment_date"><?php esc_html_e( 'Payment Date', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_entry_payment_date"><?php esc_html_e( 'Payment Date', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="date" id="sc_entry_payment_date" name="payment_date">
+                    <input type="date" id="swimclma_entry_payment_date" name="payment_date">
                 </td>
             </tr>
             <tr>
@@ -322,10 +322,10 @@
                                 <tr>
                                     <td>
                                         <input type="checkbox" name="disciplines[]" value="<?php echo esc_attr( $slug ); ?>"
-                                               id="sc_disc_<?php echo esc_attr( $slug ); ?>">
+                                               id="swimclma_disc_<?php echo esc_attr( $slug ); ?>">
                                     </td>
                                     <td>
-                                        <label for="sc_disc_<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $label ); ?></label>
+                                        <label for="swimclma_disc_<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $label ); ?></label>
                                     </td>
                                     <td>
                                         <input type="text" name="result_time[<?php echo esc_attr( $slug ); ?>]"
@@ -364,9 +364,9 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_entry_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_entry_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_entry_notes" name="notes" class="regular-text">
+                    <input type="text" id="swimclma_entry_notes" name="notes" class="regular-text">
                 </td>
             </tr>
         </table>

@@ -1,15 +1,15 @@
 // [sc_groups_schedule] — public/partials/sc-public-groups-schedule.php
 @use '../abstracts/variables' as *;
 
-.entry-content:has(.sc-groups-schedule),
-.post-content:has(.sc-groups-schedule),
-.page-content:has(.sc-groups-schedule) {
+.entry-content:has(.swimclma-groups-schedule),
+.post-content:has(.swimclma-groups-schedule),
+.page-content:has(.swimclma-groups-schedule) {
   max-width: none;
   width: 100%;
   min-width: min($content-min-width, 100%);
 }
 
-.sc-groups-schedule {
+.swimclma-groups-schedule {
   .sc-gs-grid {
     display: grid;
     grid-template-columns: 1fr;

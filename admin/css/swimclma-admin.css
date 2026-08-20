@@ -1,7 +1,7 @@
 /* Swim Club Manager — Admin styles: shared base.
  *
  * Loaded on every plugin admin page; component stylesheets
- * (sc-admin-members.css, sc-admin-dashboard.css, sc-admin-attendance.css)
+ * (swimclma-admin-members.css, swimclma-admin-dashboard.css, swimclma-admin-attendance.css)
  * depend on this and are enqueued alongside it.
  */
 
@@ -59,22 +59,22 @@
 
 /* ── Club Equipment list ────────────────────────────────────────────────────── */
 
-.sc-equipment-table td { vertical-align: middle; }
+.swimclma-equipment-table td { vertical-align: middle; }
 @media (max-width: 1499px) {
-    .sc-equipment-table .sc-col-size,
-    .sc-equipment-table .sc-col-condition,
-    .sc-equipment-table .sc-col-purchased,
-    .sc-equipment-table .sc-col-notes {
+    .swimclma-equipment-table .sc-col-size,
+    .swimclma-equipment-table .sc-col-condition,
+    .swimclma-equipment-table .sc-col-purchased,
+    .swimclma-equipment-table .sc-col-notes {
         display: none;
     }
 }
 
 /* ── Competitions calendar ──────────────────────────────────────────────────── */
 
-.sc-competitions-table { min-width: 1300px; }
-.sc-competitions-table td { vertical-align: middle; }
-.sc-competitions-table td.column-primary,
-.sc-competitions-table td:last-child {
+.swimclma-competitions-table { min-width: 1300px; }
+.swimclma-competitions-table td { vertical-align: middle; }
+.swimclma-competitions-table td.column-primary,
+.swimclma-competitions-table td:last-child {
     word-break: normal;
     overflow-wrap: break-word;
 }
@@ -82,15 +82,15 @@
 /* Below 1500px, drop the secondary columns (Organizer, Season, Obligation,
    Categories, Notes) so Date/Name/City/Type keep a readable, unsqueezed width. */
 @media (max-width: 1500px) {
-    .sc-competitions-table {
+    .swimclma-competitions-table {
         min-width: 0;
     }
-    .sc-competitions-table th:nth-child(n+5),
-    .sc-competitions-table td:nth-child(n+5) {
+    .swimclma-competitions-table th:nth-child(n+5),
+    .swimclma-competitions-table td:nth-child(n+5) {
         display: none;
     }
 }
 
 /* ── Orders list ─────────────────────────────────────────────────────────────── */
 
-.sc-orders-table td { vertical-align: middle; }
+.swimclma-orders-table td { vertical-align: middle; }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Database helpers for the sc_attendance table.
+ * Database helpers for the swimclma_attendance table.
  *
  * @package SwimClub\DB
  */
@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 
 class Attendance {
 
-    const CACHE_GROUP = 'sc_attendance';
+    const CACHE_GROUP = 'swimclma_attendance';
 
     private static function table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'sc_attendance';
+        return $wpdb->prefix . 'swimclma_attendance';
     }
 
     /**
@@ -32,7 +32,7 @@ class Attendance {
             return (bool) $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached below.
         $result = (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i LIMIT 1', self::table() ) );
 
         wp_cache_set( $cache_key, $result, self::CACHE_GROUP );
@@ -86,7 +86,7 @@ class Attendance {
             return $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             'SELECT member_id, status, note FROM %i WHERE group_id = %d AND session_date = %s',
             self::table(), $group_id, $date
@@ -147,7 +147,7 @@ class Attendance {
             return $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             "SELECT a.session_date, a.status, a.note, a.group_id, g.post_title AS group_name
              FROM %i a
@@ -180,7 +180,7 @@ class Attendance {
             return $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached below.
         $result = $wpdb->get_col( $wpdb->prepare(
             'SELECT DISTINCT session_date FROM %i WHERE group_id = %d ORDER BY session_date DESC LIMIT %d',
             self::table(), $group_id, $limit
@@ -204,7 +204,7 @@ class Attendance {
             return $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_attendance is a custom table with no WP_Query equivalent; result is cached below.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_attendance is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             'SELECT status, COUNT(*) AS cnt FROM %i WHERE group_id = %d AND session_date = %s GROUP BY status',
             self::table(), $group_id, $date

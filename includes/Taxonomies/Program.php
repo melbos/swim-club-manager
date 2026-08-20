@@ -1,6 +1,6 @@
 <?php
 /**
- * Taxonomy: sc_program — Training programme classification.
+ * Taxonomy: swimclma_program — Training programme classification.
  *
  * @package SwimClub\Taxonomies
  */
@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 
 class Program {
 
-    const TAXONOMY = 'sc_program';
+    const TAXONOMY = 'swimclma_program';
 
     public function register(): void {
-        register_taxonomy( self::TAXONOMY, [ 'sc_group', 'sc_member' ], [
+        register_taxonomy( self::TAXONOMY, [ 'swimclma_group', 'swimclma_member' ], [
             'labels'            => $this->labels(),
             'hierarchical'      => true,
             'public'            => false,
@@ -24,10 +24,10 @@ class Program {
             'show_admin_column' => true,
             'rewrite'           => false,
             'capabilities'      => [
-                'manage_terms' => 'manage_sc_groups',
-                'edit_terms'   => 'manage_sc_groups',
-                'delete_terms' => 'manage_sc_groups',
-                'assign_terms' => 'manage_sc_members',
+                'manage_terms' => 'manage_swimclma_groups',
+                'edit_terms'   => 'manage_swimclma_groups',
+                'delete_terms' => 'manage_swimclma_groups',
+                'assign_terms' => 'manage_swimclma_members',
             ],
         ] );
     }

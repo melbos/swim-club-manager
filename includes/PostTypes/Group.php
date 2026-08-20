@@ -1,6 +1,6 @@
 <?php
 /**
- * Custom Post Type: sc_group — Training group.
+ * Custom Post Type: swimclma_group — Training group.
  *
  * @package SwimClub\PostTypes
  */
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 class Group {
 
-    const POST_TYPE = 'sc_group';
+    const POST_TYPE = 'swimclma_group';
 
     /** Default groups seeded on activation (slug => display name). */
     const DEFAULT_GROUPS = [
@@ -32,21 +32,21 @@ class Group {
     ];
 
     const META_FIELDS = [
-        '_sc_trainer'    => 'sanitize_text_field',
-        '_sc_days'       => 'sanitize_text_field',  // comma-separated: mon,tue,wed
-        '_sc_time_start'     => 'sanitize_text_field',  // HH:MM
-        '_sc_time_end'       => 'sanitize_text_field',  // HH:MM
-        '_sc_time_sat_start' => 'sanitize_text_field',  // HH:MM — Saturday only
-        '_sc_time_sat_end'   => 'sanitize_text_field',  // HH:MM — Saturday only
-        '_sc_has_morning'       => 'absint',                // 0|1 — double training (morning + afternoon)
-        '_sc_days_am'           => 'sanitize_text_field',  // comma-separated days for morning session
-        '_sc_time_am_start'     => 'sanitize_text_field',  // HH:MM — morning session
-        '_sc_time_am_end'       => 'sanitize_text_field',  // HH:MM — morning session
-        '_sc_time_am_pm_start'  => 'sanitize_text_field',  // HH:MM — shorter afternoon on double-training days
-        '_sc_time_am_pm_end'    => 'sanitize_text_field',  // HH:MM — shorter afternoon on double-training days
-        '_sc_location'       => 'sanitize_text_field',
-        '_sc_capacity'   => 'absint',
-        '_sc_notes'      => 'wp_kses_post',
+        '_swimclma_trainer'    => 'sanitize_text_field',
+        '_swimclma_days'       => 'sanitize_text_field',  // comma-separated: mon,tue,wed
+        '_swimclma_time_start'     => 'sanitize_text_field',  // HH:MM
+        '_swimclma_time_end'       => 'sanitize_text_field',  // HH:MM
+        '_swimclma_time_sat_start' => 'sanitize_text_field',  // HH:MM — Saturday only
+        '_swimclma_time_sat_end'   => 'sanitize_text_field',  // HH:MM — Saturday only
+        '_swimclma_has_morning'       => 'absint',                // 0|1 — double training (morning + afternoon)
+        '_swimclma_days_am'           => 'sanitize_text_field',  // comma-separated days for morning session
+        '_swimclma_time_am_start'     => 'sanitize_text_field',  // HH:MM — morning session
+        '_swimclma_time_am_end'       => 'sanitize_text_field',  // HH:MM — morning session
+        '_swimclma_time_am_pm_start'  => 'sanitize_text_field',  // HH:MM — shorter afternoon on double-training days
+        '_swimclma_time_am_pm_end'    => 'sanitize_text_field',  // HH:MM — shorter afternoon on double-training days
+        '_swimclma_location'       => 'sanitize_text_field',
+        '_swimclma_capacity'   => 'absint',
+        '_swimclma_notes'      => 'wp_kses_post',
     ];
 
     public function register(): void {
@@ -59,17 +59,17 @@ class Group {
             'supports'     => [ 'title' ],
             'rewrite'      => false,
             'capabilities' => [
-                'edit_posts'             => 'manage_sc_groups',
-                'edit_others_posts'      => 'manage_sc_groups',
-                'publish_posts'          => 'manage_sc_groups',
-                'read_private_posts'     => 'manage_sc_groups',
-                'delete_posts'           => 'manage_sc_groups',
-                'delete_private_posts'   => 'manage_sc_groups',
-                'delete_published_posts' => 'manage_sc_groups',
-                'delete_others_posts'    => 'manage_sc_groups',
-                'edit_private_posts'     => 'manage_sc_groups',
-                'edit_published_posts'   => 'manage_sc_groups',
-                'create_posts'           => 'manage_sc_groups',
+                'edit_posts'             => 'manage_swimclma_groups',
+                'edit_others_posts'      => 'manage_swimclma_groups',
+                'publish_posts'          => 'manage_swimclma_groups',
+                'read_private_posts'     => 'manage_swimclma_groups',
+                'delete_posts'           => 'manage_swimclma_groups',
+                'delete_private_posts'   => 'manage_swimclma_groups',
+                'delete_published_posts' => 'manage_swimclma_groups',
+                'delete_others_posts'    => 'manage_swimclma_groups',
+                'edit_private_posts'     => 'manage_swimclma_groups',
+                'edit_published_posts'   => 'manage_swimclma_groups',
+                'create_posts'           => 'manage_swimclma_groups',
             ],
             'map_meta_cap' => true,
         ] );
@@ -84,7 +84,7 @@ class Group {
                 'type'              => 'string',
                 'show_in_rest'      => false,
                 'sanitize_callback' => $cb,
-                'auth_callback'     => fn() => current_user_can( 'manage_sc_groups' ),
+                'auth_callback'     => fn() => current_user_can( 'manage_swimclma_groups' ),
             ] );
         }
     }

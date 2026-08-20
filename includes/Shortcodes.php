@@ -3,12 +3,12 @@
  * Shortcode registration and rendering.
  *
  * Available shortcodes:
- *   [sc_groups_schedule group_id="123" season="2025-26"]
- *   [sc_competition_calendar season="2025-26"]
- *   [sc_equipment_catalog in_stock="1"]
- *   [sc_member_list]
- *   [sc_attendance_stats member_id="123"]
- *   [sc_member_results member_id="123"]
+ *   [swimclma_groups_schedule group_id="123" season="2025-26"]
+ *   [swimclma_competition_calendar season="2025-26"]
+ *   [swimclma_equipment_catalog in_stock="1"]
+ *   [swimclma_member_list]
+ *   [swimclma_attendance_stats member_id="123"]
+ *   [swimclma_member_results member_id="123"]
  *
  * @package SwimClub
  */
@@ -20,16 +20,16 @@ defined( 'ABSPATH' ) || exit;
 class Shortcodes {
 
     public function register(): void {
-        add_shortcode( 'sc_groups_schedule',      [ $this, 'groups_schedule' ] );
-        add_shortcode( 'sc_competition_calendar', [ $this, 'competition_calendar' ] );
-        add_shortcode( 'sc_equipment_catalog',    [ $this, 'equipment_catalog' ] );
-        add_shortcode( 'sc_member_list',          [ $this, 'member_list' ] );
-        add_shortcode( 'sc_attendance_stats',     [ $this, 'attendance_stats' ] );
-        add_shortcode( 'sc_member_results',       [ $this, 'member_results' ] );
+        add_shortcode( 'swimclma_groups_schedule',      [ $this, 'groups_schedule' ] );
+        add_shortcode( 'swimclma_competition_calendar', [ $this, 'competition_calendar' ] );
+        add_shortcode( 'swimclma_equipment_catalog',    [ $this, 'equipment_catalog' ] );
+        add_shortcode( 'swimclma_member_list',          [ $this, 'member_list' ] );
+        add_shortcode( 'swimclma_attendance_stats',     [ $this, 'attendance_stats' ] );
+        add_shortcode( 'swimclma_member_results',       [ $this, 'member_results' ] );
 
         // Public-facing "order via email" form submits here — logged-in and logged-out.
-        add_action( 'admin_post_sc_order_equipment',        [ $this, 'handle_order_equipment' ] );
-        add_action( 'admin_post_nopriv_sc_order_equipment', [ $this, 'handle_order_equipment' ] );
+        add_action( 'admin_post_swimclma_order_equipment',        [ $this, 'handle_order_equipment' ] );
+        add_action( 'admin_post_nopriv_swimclma_order_equipment', [ $this, 'handle_order_equipment' ] );
     }
 
     // ── Groups schedule ───────────────────────────────────────────────────────
@@ -37,11 +37,11 @@ class Shortcodes {
     public function groups_schedule( array $atts ): string {
         $atts = shortcode_atts( [
             'group_id' => 0,
-            'season'   => get_option( 'sc_active_season', '2025-26' ),
-        ], $atts, 'sc_groups_schedule' );
+            'season'   => get_option( 'swimclma_active_season', '2025-26' ),
+        ], $atts, 'swimclma_groups_schedule' );
 
         $args = [
-            'post_type'      => 'sc_group',
+            'post_type'      => 'swimclma_group',
             'post_status'    => 'publish',
             'posts_per_page' => -1,
             'orderby'        => 'title',
@@ -56,7 +56,7 @@ class Shortcodes {
 
         if ( $atts['season'] ) {
             $args['tax_query'][] = [
-                'taxonomy' => 'sc_season',
+                'taxonomy' => 'swimclma_season',
                 'field'    => 'slug',
                 'terms'    => sanitize_key( $atts['season'] ),
             ];
@@ -69,7 +69,7 @@ class Shortcodes {
         }
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-groups-schedule.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-groups-schedule.php';
         return ob_get_clean();
     }
 
@@ -77,18 +77,18 @@ class Shortcodes {
 
     public function competition_calendar( array $atts ): string {
         $atts = shortcode_atts( [
-            'season' => get_option( 'sc_active_season', '2025-26' ),
-        ], $atts, 'sc_competition_calendar' );
+            'season' => get_option( 'swimclma_active_season', '2025-26' ),
+        ], $atts, 'swimclma_competition_calendar' );
 
         $competitions = get_posts( [
-            'post_type'      => 'sc_competition',
+            'post_type'      => 'swimclma_competition',
             'post_status'    => 'publish',
             'posts_per_page' => -1,
             'orderby'        => 'meta_value',
-            'meta_key'       => '_sc_date_start',
+            'meta_key'       => '_swimclma_date_start',
             'order'          => 'ASC',
             'tax_query'      => [ [
-                'taxonomy' => 'sc_season',
+                'taxonomy' => 'swimclma_season',
                 'field'    => 'slug',
                 'terms'    => sanitize_key( $atts['season'] ),
             ] ],
@@ -99,7 +99,7 @@ class Shortcodes {
         }
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-competition-calendar.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-competition-calendar.php';
         return ob_get_clean();
     }
 
@@ -109,10 +109,10 @@ class Shortcodes {
         $atts = shortcode_atts( [
             'in_stock' => '',
             'category' => '',
-        ], $atts, 'sc_equipment_catalog' );
+        ], $atts, 'swimclma_equipment_catalog' );
 
         $args = [
-            'post_type'      => 'sc_equipment',
+            'post_type'      => 'swimclma_equipment',
             'post_status'    => 'publish',
             'posts_per_page' => -1,
             'orderby'        => 'title',
@@ -120,17 +120,17 @@ class Shortcodes {
         ];
 
         // Only show active equipment — inactive items are kept for records but hidden from the public catalog.
-        // Items saved before the status field existed have no _sc_status row and default to active.
+        // Items saved before the status field existed have no _swimclma_status row and default to active.
         $mq = [
             [
                 'relation' => 'OR',
-                [ 'key' => '_sc_status', 'compare' => 'NOT EXISTS' ],
-                [ 'key' => '_sc_status', 'value' => 'active' ],
+                [ 'key' => '_swimclma_status', 'compare' => 'NOT EXISTS' ],
+                [ 'key' => '_swimclma_status', 'value' => 'active' ],
             ],
         ];
         if ( '1' === $atts['in_stock'] ) {
             $mq[] = [
-                'key'     => '_sc_available',
+                'key'     => '_swimclma_available',
                 'value'   => 0,
                 'compare' => '>',
                 'type'    => 'NUMERIC',
@@ -138,7 +138,7 @@ class Shortcodes {
         }
         if ( $atts['category'] ) {
             $mq[] = [
-                'key'   => '_sc_category',
+                'key'   => '_swimclma_category',
                 'value' => sanitize_text_field( $atts['category'] ),
             ];
         }
@@ -153,7 +153,7 @@ class Shortcodes {
         }
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-equipment-catalog.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-equipment-catalog.php';
         return ob_get_clean();
     }
 
@@ -162,46 +162,46 @@ class Shortcodes {
     public function handle_order_equipment(): void {
         $back = wp_get_referer() ?: home_url( '/' );
 
-        if ( ! isset( $_POST['sc_order_nonce'] ) ||
-             ! wp_verify_nonce( sanitize_key( $_POST['sc_order_nonce'] ), 'sc_order_equipment' ) ) {
-            wp_safe_redirect( add_query_arg( 'sc_order', 'error', $back ) );
+        if ( ! isset( $_POST['swimclma_order_nonce'] ) ||
+             ! wp_verify_nonce( sanitize_key( $_POST['swimclma_order_nonce'] ), 'swimclma_order_equipment' ) ) {
+            wp_safe_redirect( add_query_arg( 'swimclma_order', 'error', $back ) );
             exit;
         }
 
         // Honeypot — real visitors never fill this hidden field.
-        if ( ! empty( $_POST['sc_website'] ) ) {
-            wp_safe_redirect( add_query_arg( 'sc_order', 'sent', $back ) );
+        if ( ! empty( $_POST['swimclma_website'] ) ) {
+            wp_safe_redirect( add_query_arg( 'swimclma_order', 'sent', $back ) );
             exit;
         }
 
         $equipment_id = absint( $_POST['equipment_id'] ?? 0 );
         $equipment    = get_post( $equipment_id );
 
-        if ( ! $equipment || 'sc_equipment' !== $equipment->post_type || 'publish' !== $equipment->post_status ) {
-            wp_safe_redirect( add_query_arg( 'sc_order', 'error', $back ) );
+        if ( ! $equipment || 'swimclma_equipment' !== $equipment->post_type || 'publish' !== $equipment->post_status ) {
+            wp_safe_redirect( add_query_arg( 'swimclma_order', 'error', $back ) );
             exit;
         }
 
-        $name     = sanitize_text_field( wp_unslash( $_POST['sc_name']  ?? '' ) );
-        $email    = sanitize_email( wp_unslash( $_POST['sc_email'] ?? '' ) );
-        $phone    = sanitize_text_field( wp_unslash( $_POST['sc_phone'] ?? '' ) );
-        $quantity = max( 1, absint( $_POST['sc_quantity'] ?? 1 ) );
-        $notes    = sanitize_textarea_field( wp_unslash( $_POST['sc_notes'] ?? '' ) );
-        $size_key = sanitize_key( wp_unslash( $_POST['sc_size'] ?? '' ) );
+        $name     = sanitize_text_field( wp_unslash( $_POST['swimclma_name']  ?? '' ) );
+        $email    = sanitize_email( wp_unslash( $_POST['swimclma_email'] ?? '' ) );
+        $phone    = sanitize_text_field( wp_unslash( $_POST['swimclma_phone'] ?? '' ) );
+        $quantity = max( 1, absint( $_POST['swimclma_quantity'] ?? 1 ) );
+        $notes    = sanitize_textarea_field( wp_unslash( $_POST['swimclma_notes'] ?? '' ) );
+        $size_key = sanitize_key( wp_unslash( $_POST['swimclma_size'] ?? '' ) );
 
         if ( ! $name || ! is_email( $email ) ) {
-            wp_safe_redirect( add_query_arg( 'sc_order', 'error', $back ) );
+            wp_safe_redirect( add_query_arg( 'swimclma_order', 'error', $back ) );
             exit;
         }
 
         // If the item tracks per-size stock, a valid size must be chosen.
-        $size_type  = get_post_meta( $equipment_id, '_sc_size_type', true );
+        $size_type  = get_post_meta( $equipment_id, '_swimclma_size_type', true );
         $size_label = '';
         if ( $size_type ) {
-            $size_stock = get_post_meta( $equipment_id, '_sc_size_stock', true );
+            $size_stock = get_post_meta( $equipment_id, '_swimclma_size_stock', true );
             $size_stock = is_array( $size_stock ) ? $size_stock : [];
             if ( ! $size_key || ! isset( $size_stock[ $size_key ] ) ) {
-                wp_safe_redirect( add_query_arg( 'sc_order', 'error', $back ) );
+                wp_safe_redirect( add_query_arg( 'swimclma_order', 'error', $back ) );
                 exit;
             }
             $size_label = \SwimClub\PostTypes\Equipment::size_label( $size_type, $size_key );
@@ -210,10 +210,10 @@ class Shortcodes {
         // Match the requester to an existing member by email so their order shows on
         // the member's admin edit page — email is the identifying key, not a login.
         $member_ids = get_posts( [
-            'post_type'      => 'sc_member',
+            'post_type'      => 'swimclma_member',
             'post_status'    => 'publish',
             'posts_per_page' => 1,
-            'meta_key'       => '_sc_email',
+            'meta_key'       => '_swimclma_email',
             'meta_value'     => $email,
             'fields'         => 'ids',
         ] );
@@ -242,13 +242,13 @@ class Shortcodes {
                 'equipment_id'  => $equipment_id,
                 'quantity'      => $quantity,
                 'purchase_date' => current_time( 'Y-m-d' ),
-                'price'         => get_post_meta( $equipment_id, '_sc_price', true ),
+                'price'         => get_post_meta( $equipment_id, '_swimclma_price', true ),
                 'notes'         => implode( ' — ', $order_notes_parts ),
                 'created_by'    => 0,
             ] );
         }
 
-        $to = get_option( 'sc_club_email' ) ?: get_option( 'admin_email' );
+        $to = get_option( 'swimclma_club_email' ) ?: get_option( 'admin_email' );
 
         $subject = sprintf(
             /* translators: %s: equipment item name */
@@ -277,7 +277,7 @@ class Shortcodes {
         // deadline — the order auto-closes if unpaid after PAYMENT_WINDOW_DAYS.
         $order_date = current_time( 'Y-m-d' );
         $due_date   = date_i18n( 'd.m.Y', strtotime( $order_date . ' +' . \SwimClub\DB\EquipmentOrders::PAYMENT_WINDOW_DAYS . ' days' ) );
-        $club_name  = get_option( 'sc_club_name' ) ?: get_bloginfo( 'name' );
+        $club_name  = get_option( 'swimclma_club_name' ) ?: get_bloginfo( 'name' );
 
         $confirmation_subject = sprintf(
             /* translators: %s: equipment item name */
@@ -306,23 +306,23 @@ class Shortcodes {
 
         wp_mail( $email, $confirmation_subject, $confirmation_body, [ 'Reply-To: ' . $to ] );
 
-        wp_safe_redirect( add_query_arg( 'sc_order', $sent ? 'sent' : 'error', $back ) );
+        wp_safe_redirect( add_query_arg( 'swimclma_order', $sent ? 'sent' : 'error', $back ) );
         exit;
     }
 
     // ── Member list ───────────────────────────────────────────────────────────
 
     public function member_list( array $atts ): string {
-        if ( ! current_user_can( 'manage_sc_members' ) ) {
+        if ( ! current_user_can( 'manage_swimclma_members' ) ) {
             return '';
         }
 
         $atts = shortcode_atts( [
-            'season' => get_option( 'sc_active_season', '2025-26' ),
-        ], $atts, 'sc_member_list' );
+            'season' => get_option( 'swimclma_active_season', '2025-26' ),
+        ], $atts, 'swimclma_member_list' );
 
         $args = [
-            'post_type'      => 'sc_member',
+            'post_type'      => 'swimclma_member',
             'post_status'    => 'publish',
             'posts_per_page' => -1,
             'orderby'        => 'title',
@@ -336,14 +336,14 @@ class Shortcodes {
         $members       = $pagination['items'];
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-member-list.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-member-list.php';
         return ob_get_clean();
     }
 
     // ── Attendance stats ──────────────────────────────────────────────────────
 
     public function attendance_stats( array $atts ): string {
-        $atts      = shortcode_atts( [ 'member_id' => 0 ], $atts, 'sc_attendance_stats' );
+        $atts      = shortcode_atts( [ 'member_id' => 0 ], $atts, 'swimclma_attendance_stats' );
         $member_id = absint( $atts['member_id'] );
 
         if ( ! $member_id ) {
@@ -353,17 +353,17 @@ class Shortcodes {
         $rate = PostTypes\Member::attendance_rate( $member_id );
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-attendance-stats.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-attendance-stats.php';
         return ob_get_clean();
     }
 
     // ── Member results ────────────────────────────────────────────────────────
 
     public function member_results( array $atts ): string {
-        $atts      = shortcode_atts( [ 'member_id' => 0 ], $atts, 'sc_member_results' );
+        $atts      = shortcode_atts( [ 'member_id' => 0 ], $atts, 'swimclma_member_results' );
         $member_id = absint( $atts['member_id'] );
 
-        if ( ! $member_id || 'sc_member' !== get_post_type( $member_id ) ) {
+        if ( ! $member_id || 'swimclma_member' !== get_post_type( $member_id ) ) {
             return '';
         }
 
@@ -371,7 +371,7 @@ class Shortcodes {
         $results_base_url = remove_query_arg( 'results_page' );
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/sc-public-member-results.php';
+        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-member-results.php';
         return ob_get_clean();
     }
 }

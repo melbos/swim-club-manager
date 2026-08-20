@@ -1,6 +1,6 @@
 <?php
 /**
- * Custom Post Type: sc_competition — Swimming competition.
+ * Custom Post Type: swimclma_competition — Swimming competition.
  *
  * @package SwimClub\PostTypes
  */
@@ -11,20 +11,20 @@ defined( 'ABSPATH' ) || exit;
 
 class Competition {
 
-    const POST_TYPE = 'sc_competition';
+    const POST_TYPE = 'swimclma_competition';
 
     const META_FIELDS = [
-        '_sc_date_start'  => 'sanitize_text_field',  // Y-m-d
-        '_sc_date_end'    => 'sanitize_text_field',  // Y-m-d
-        '_sc_location'    => 'sanitize_text_field',
-        '_sc_city'        => 'sanitize_text_field',
-        '_sc_type'        => 'sanitize_key',         // local|regional|national|international
-        '_sc_organizer'   => 'sanitize_text_field',
-        '_sc_notes'       => 'wp_kses_post',
-        '_sc_obligation'  => 'sanitize_key',         // none|mandatory|club_funded
-        '_sc_pool_length' => 'sanitize_key',         // 25|50
-        '_sc_fee_full'    => 'sanitize_text_field',  // full entry fee (EUR) a competitor pays when applying
-        '_sc_fee_reduced' => 'sanitize_text_field',  // reduced fee for club-funded (co-financed) meets
+        '_swimclma_date_start'  => 'sanitize_text_field',  // Y-m-d
+        '_swimclma_date_end'    => 'sanitize_text_field',  // Y-m-d
+        '_swimclma_location'    => 'sanitize_text_field',
+        '_swimclma_city'        => 'sanitize_text_field',
+        '_swimclma_type'        => 'sanitize_key',         // local|regional|national|international
+        '_swimclma_organizer'   => 'sanitize_text_field',
+        '_swimclma_notes'       => 'wp_kses_post',
+        '_swimclma_obligation'  => 'sanitize_key',         // none|mandatory|club_funded
+        '_swimclma_pool_length' => 'sanitize_key',         // 25|50
+        '_swimclma_fee_full'    => 'sanitize_text_field',  // full entry fee (EUR) a competitor pays when applying
+        '_swimclma_fee_reduced' => 'sanitize_text_field',  // reduced fee for club-funded (co-financed) meets
     ];
 
     // Obligation status, per PK Pula's calendar legend:
@@ -79,8 +79,8 @@ class Competition {
      * for club-funded (co-financed) meets, otherwise the full entry fee.
      */
     public static function expected_entry_fee( int $competition_id ): string {
-        $obligation = get_post_meta( $competition_id, '_sc_obligation', true );
-        $key        = 'club_funded' === $obligation ? '_sc_fee_reduced' : '_sc_fee_full';
+        $obligation = get_post_meta( $competition_id, '_swimclma_obligation', true );
+        $key        = 'club_funded' === $obligation ? '_swimclma_fee_reduced' : '_swimclma_fee_full';
         return get_post_meta( $competition_id, $key, true );
     }
 
@@ -94,17 +94,17 @@ class Competition {
             'supports'     => [ 'title' ],
             'rewrite'      => false,
             'capabilities' => [
-                'edit_posts'             => 'manage_sc_competitions',
-                'edit_others_posts'      => 'manage_sc_competitions',
-                'publish_posts'          => 'manage_sc_competitions',
-                'read_private_posts'     => 'manage_sc_competitions',
-                'delete_posts'           => 'manage_sc_competitions',
-                'delete_private_posts'   => 'manage_sc_competitions',
-                'delete_published_posts' => 'manage_sc_competitions',
-                'delete_others_posts'    => 'manage_sc_competitions',
-                'edit_private_posts'     => 'manage_sc_competitions',
-                'edit_published_posts'   => 'manage_sc_competitions',
-                'create_posts'           => 'manage_sc_competitions',
+                'edit_posts'             => 'manage_swimclma_competitions',
+                'edit_others_posts'      => 'manage_swimclma_competitions',
+                'publish_posts'          => 'manage_swimclma_competitions',
+                'read_private_posts'     => 'manage_swimclma_competitions',
+                'delete_posts'           => 'manage_swimclma_competitions',
+                'delete_private_posts'   => 'manage_swimclma_competitions',
+                'delete_published_posts' => 'manage_swimclma_competitions',
+                'delete_others_posts'    => 'manage_swimclma_competitions',
+                'edit_private_posts'     => 'manage_swimclma_competitions',
+                'edit_published_posts'   => 'manage_swimclma_competitions',
+                'create_posts'           => 'manage_swimclma_competitions',
             ],
             'map_meta_cap' => true,
         ] );
@@ -119,7 +119,7 @@ class Competition {
                 'type'              => 'string',
                 'show_in_rest'      => false,
                 'sanitize_callback' => $cb,
-                'auth_callback'     => fn() => current_user_can( 'manage_sc_competitions' ),
+                'auth_callback'     => fn() => current_user_can( 'manage_swimclma_competitions' ),
             ] );
         }
     }

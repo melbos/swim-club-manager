@@ -1,15 +1,15 @@
 // [sc_equipment_catalog] — public/partials/sc-public-equipment-catalog.php
 @use '../abstracts/variables' as *;
 
-.entry-content:has(.sc-equipment-catalog),
-.post-content:has(.sc-equipment-catalog),
-.page-content:has(.sc-equipment-catalog) {
+.entry-content:has(.swimclma-equipment-catalog),
+.post-content:has(.swimclma-equipment-catalog),
+.page-content:has(.swimclma-equipment-catalog) {
   max-width: none;
   width: 100%;
   min-width: min($content-min-width, 100%);
 }
 
-.sc-equipment-catalog {
+.swimclma-equipment-catalog {
   .sc-eq-notice {
     padding: 10px 14px;
     border-radius: $radius-md;

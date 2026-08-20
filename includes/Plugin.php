@@ -46,10 +46,10 @@ final class Plugin {
 
         add_action( 'admin_init', static function () {
             $role         = get_role( 'administrator' );
-            $caps_missing = ! $role || ! $role->has_cap( 'manage_sc_members' );
-            if ( $caps_missing || get_option( 'sc_caps_version' ) !== SWIM_CLUB_MANAGER_VERSION ) {
+            $caps_missing = ! $role || ! $role->has_cap( 'manage_swimclma_members' );
+            if ( $caps_missing || get_option( 'swimclma_caps_version' ) !== SWIM_CLUB_MANAGER_VERSION ) {
                 Capabilities::install();
-                update_option( 'sc_caps_version', SWIM_CLUB_MANAGER_VERSION );
+                update_option( 'swimclma_caps_version', SWIM_CLUB_MANAGER_VERSION );
                 if ( $caps_missing ) {
                     // The current user object was loaded before install ran.
                     // Redirect so the next request picks up the new caps.
@@ -59,7 +59,7 @@ final class Plugin {
             }
 
             // Create/upgrade custom tables (dbDelta is idempotent).
-            if ( get_option( 'sc_db_version' ) !== SWIM_CLUB_MANAGER_DB_VERSION ) {
+            if ( get_option( 'swimclma_db_version' ) !== SWIM_CLUB_MANAGER_DB_VERSION ) {
                 Activator::create_tables();
             }
 
@@ -69,15 +69,15 @@ final class Plugin {
 
             // Seed any missing season terms (idempotent).
             foreach ( Activator::seasons() as $slug => $name ) {
-                if ( ! term_exists( $slug, 'sc_season' ) ) {
-                    wp_insert_term( $name, 'sc_season', [ 'slug' => $slug ] );
+                if ( ! term_exists( $slug, 'swimclma_season' ) ) {
+                    wp_insert_term( $name, 'swimclma_season', [ 'slug' => $slug ] );
                 }
             }
 
             // Seed any missing age-category terms (idempotent).
             foreach ( Taxonomies\Age_Category::CATEGORIES as $slug => $data ) {
-                if ( ! term_exists( $slug, 'sc_age_category' ) ) {
-                    wp_insert_term( $data[0], 'sc_age_category', [ 'slug' => $slug ] );
+                if ( ! term_exists( $slug, 'swimclma_age_category' ) ) {
+                    wp_insert_term( $data[0], 'swimclma_age_category', [ 'slug' => $slug ] );
                 }
             }
 
@@ -86,48 +86,48 @@ final class Plugin {
             // (often 0) available count stored — which silently shows an in-stock
             // item as sold out on the public catalog. Bring old records in line
             // with the new invariant (run once, tracked via an option).
-            if ( get_option( 'sc_equipment_stock_synced' ) !== 2 ) {
+            if ( get_option( 'swimclma_equipment_stock_synced' ) !== 2 ) {
                 foreach ( get_posts( [
-                    'post_type'      => 'sc_equipment',
+                    'post_type'      => 'swimclma_equipment',
                     'post_status'    => 'any',
                     'posts_per_page' => -1,
                     'fields'         => 'ids',
                 ] ) as $equipment_id ) {
-                    $stock = get_post_meta( $equipment_id, '_sc_size_stock', true );
+                    $stock = get_post_meta( $equipment_id, '_swimclma_size_stock', true );
                     if ( is_array( $stock ) && $stock ) {
                         $stock  = PostTypes\Equipment::sanitize_size_stock( $stock );
-                        update_post_meta( $equipment_id, '_sc_size_stock', $stock );
+                        update_post_meta( $equipment_id, '_swimclma_size_stock', $stock );
                         $totals = PostTypes\Equipment::stock_totals( $stock );
-                        update_post_meta( $equipment_id, '_sc_quantity', $totals['quantity'] );
+                        update_post_meta( $equipment_id, '_swimclma_quantity', $totals['quantity'] );
                     }
-                    update_post_meta( $equipment_id, '_sc_available', (int) get_post_meta( $equipment_id, '_sc_quantity', true ) );
+                    update_post_meta( $equipment_id, '_swimclma_available', (int) get_post_meta( $equipment_id, '_swimclma_quantity', true ) );
                 }
-                update_option( 'sc_equipment_stock_synced', 2 );
+                update_option( 'swimclma_equipment_stock_synced', 2 );
             }
         } );
         add_action( 'admin_enqueue_scripts',        [ $admin, 'enqueue_styles' ] );
         add_action( 'admin_enqueue_scripts',        [ $admin, 'enqueue_scripts' ] );
         add_action( 'admin_menu',                   [ $admin, 'register_menus' ] );
-        add_action( 'admin_post_sc_save_member',    [ $members, 'save' ] );
-        add_action( 'admin_post_sc_delete_member',  [ $members, 'delete' ] );
-        add_action( 'admin_post_sc_save_group',       [ $groups, 'save' ] );
-        add_action( 'admin_post_sc_delete_group',   [ $groups, 'delete' ] );
-        add_action( 'admin_post_sc_save_attendance',   [ $attendance, 'save' ] );
-        add_action( 'admin_post_sc_save_competition',  [ $competitions, 'save' ] );
-        add_action( 'admin_post_sc_delete_competition',[ $competitions, 'delete' ] );
-        add_action( 'admin_post_sc_save_equipment',    [ $equipment, 'save' ] );
-        add_action( 'admin_post_sc_delete_equipment',  [ $equipment, 'delete' ] );
-        add_action( 'admin_post_sc_save_equipment_order',   [ $equipment_orders, 'save' ] );
-        add_action( 'admin_post_sc_delete_equipment_order', [ $equipment_orders, 'delete' ] );
-        add_action( 'admin_post_sc_update_order_status',    [ $equipment_orders, 'update_status' ] );
-        add_action( 'admin_post_sc_save_membership_fee',    [ $membership_fees, 'save' ] );
-        add_action( 'admin_post_sc_delete_membership_fee',  [ $membership_fees, 'delete' ] );
-        add_action( 'admin_post_sc_save_competition_entry',   [ $competition_entries, 'save' ] );
-        add_action( 'admin_post_sc_delete_competition_entry', [ $competition_entries, 'delete' ] );
-        add_action( 'admin_post_sc_save_settings',          [ $settings, 'save' ] );
+        add_action( 'admin_post_swimclma_save_member',    [ $members, 'save' ] );
+        add_action( 'admin_post_swimclma_delete_member',  [ $members, 'delete' ] );
+        add_action( 'admin_post_swimclma_save_group',       [ $groups, 'save' ] );
+        add_action( 'admin_post_swimclma_delete_group',   [ $groups, 'delete' ] );
+        add_action( 'admin_post_swimclma_save_attendance',   [ $attendance, 'save' ] );
+        add_action( 'admin_post_swimclma_save_competition',  [ $competitions, 'save' ] );
+        add_action( 'admin_post_swimclma_delete_competition',[ $competitions, 'delete' ] );
+        add_action( 'admin_post_swimclma_save_equipment',    [ $equipment, 'save' ] );
+        add_action( 'admin_post_swimclma_delete_equipment',  [ $equipment, 'delete' ] );
+        add_action( 'admin_post_swimclma_save_equipment_order',   [ $equipment_orders, 'save' ] );
+        add_action( 'admin_post_swimclma_delete_equipment_order', [ $equipment_orders, 'delete' ] );
+        add_action( 'admin_post_swimclma_update_order_status',    [ $equipment_orders, 'update_status' ] );
+        add_action( 'admin_post_swimclma_save_membership_fee',    [ $membership_fees, 'save' ] );
+        add_action( 'admin_post_swimclma_delete_membership_fee',  [ $membership_fees, 'delete' ] );
+        add_action( 'admin_post_swimclma_save_competition_entry',   [ $competition_entries, 'save' ] );
+        add_action( 'admin_post_swimclma_delete_competition_entry', [ $competition_entries, 'delete' ] );
+        add_action( 'admin_post_swimclma_save_settings',          [ $settings, 'save' ] );
         add_filter( 'plugin_action_links_' . SWIM_CLUB_MANAGER_PLUGIN_BASE, [ $admin, 'add_action_links' ] );
 
-        add_action( 'sc_close_overdue_orders', [ 'SwimClub\\DB\\EquipmentOrders', 'close_overdue_pending' ] );
+        add_action( 'swimclma_close_overdue_orders', [ 'SwimClub\\DB\\EquipmentOrders', 'close_overdue_pending' ] );
 
         // Auto-link a Parent account to any member with a matching email,
         // whether the account is created after the member's email was

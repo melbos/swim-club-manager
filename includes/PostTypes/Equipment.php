@@ -1,6 +1,6 @@
 <?php
 /**
- * Custom Post Type: sc_equipment — Club equipment inventory.
+ * Custom Post Type: swimclma_equipment — Club equipment inventory.
  *
  * @package SwimClub\PostTypes
  */
@@ -11,20 +11,20 @@ defined( 'ABSPATH' ) || exit;
 
 class Equipment {
 
-    const POST_TYPE = 'sc_equipment';
+    const POST_TYPE = 'swimclma_equipment';
 
     const META_FIELDS = [
-        '_sc_category'   => 'sanitize_text_field',  // fins, goggles, kickboards, etc.
-        '_sc_price'      => 'sanitize_text_field',   // price in EUR, e.g. "7.00"
-        '_sc_quantity'   => 'absint',                // total across all sizes — recomputed automatically when sizing is used
-        '_sc_available'  => 'absint',                // available across all sizes — recomputed automatically when sizing is used
-        '_sc_condition'  => 'sanitize_key',          // good|fair|poor
-        '_sc_status'     => 'sanitize_key',          // active|inactive — inactive items are hidden from the public catalog
-        '_sc_purchase_date' => 'sanitize_text_field',
-        '_sc_notes'      => 'wp_kses_post',
-        '_sc_photo_id'   => 'absint',
-        '_sc_size_type'  => 'sanitize_key',          // ''|adult|kids — '' means no per-size sizing
-        '_sc_size_stock' => 'SwimClub\PostTypes\Equipment::sanitize_size_stock', // slug => ['qty'=>int,'avail'=>int]
+        '_swimclma_category'   => 'sanitize_text_field',  // fins, goggles, kickboards, etc.
+        '_swimclma_price'      => 'sanitize_text_field',   // price in EUR, e.g. "7.00"
+        '_swimclma_quantity'   => 'absint',                // total across all sizes — recomputed automatically when sizing is used
+        '_swimclma_available'  => 'absint',                // available across all sizes — recomputed automatically when sizing is used
+        '_swimclma_condition'  => 'sanitize_key',          // good|fair|poor
+        '_swimclma_status'     => 'sanitize_key',          // active|inactive — inactive items are hidden from the public catalog
+        '_swimclma_purchase_date' => 'sanitize_text_field',
+        '_swimclma_notes'      => 'wp_kses_post',
+        '_swimclma_photo_id'   => 'absint',
+        '_swimclma_size_type'  => 'sanitize_key',          // ''|adult|kids — '' means no per-size sizing
+        '_swimclma_size_stock' => 'SwimClub\PostTypes\Equipment::sanitize_size_stock', // slug => ['qty'=>int,'avail'=>int]
     ];
 
     // Adult sizing.
@@ -46,17 +46,17 @@ class Equipment {
             'supports'     => [ 'title' ],
             'rewrite'      => false,
             'capabilities' => [
-                'edit_posts'             => 'manage_sc_equipment',
-                'edit_others_posts'      => 'manage_sc_equipment',
-                'publish_posts'          => 'manage_sc_equipment',
-                'read_private_posts'     => 'manage_sc_equipment',
-                'delete_posts'           => 'manage_sc_equipment',
-                'delete_private_posts'   => 'manage_sc_equipment',
-                'delete_published_posts' => 'manage_sc_equipment',
-                'delete_others_posts'    => 'manage_sc_equipment',
-                'edit_private_posts'     => 'manage_sc_equipment',
-                'edit_published_posts'   => 'manage_sc_equipment',
-                'create_posts'           => 'manage_sc_equipment',
+                'edit_posts'             => 'manage_swimclma_equipment',
+                'edit_others_posts'      => 'manage_swimclma_equipment',
+                'publish_posts'          => 'manage_swimclma_equipment',
+                'read_private_posts'     => 'manage_swimclma_equipment',
+                'delete_posts'           => 'manage_swimclma_equipment',
+                'delete_private_posts'   => 'manage_swimclma_equipment',
+                'delete_published_posts' => 'manage_swimclma_equipment',
+                'delete_others_posts'    => 'manage_swimclma_equipment',
+                'edit_private_posts'     => 'manage_swimclma_equipment',
+                'edit_published_posts'   => 'manage_swimclma_equipment',
+                'create_posts'           => 'manage_swimclma_equipment',
             ],
             'map_meta_cap' => true,
         ] );
@@ -68,12 +68,12 @@ class Equipment {
         foreach ( self::META_FIELDS as $key => $cb ) {
             $args = [
                 'single'            => true,
-                'type'              => '_sc_size_stock' === $key ? 'array' : 'string',
+                'type'              => '_swimclma_size_stock' === $key ? 'array' : 'string',
                 'show_in_rest'      => false,
                 'sanitize_callback' => $cb,
-                'auth_callback'     => fn() => current_user_can( 'manage_sc_equipment' ),
+                'auth_callback'     => fn() => current_user_can( 'manage_swimclma_equipment' ),
             ];
-            if ( '_sc_status' === $key ) {
+            if ( '_swimclma_status' === $key ) {
                 $args['default'] = 'active';
             }
             register_post_meta( self::POST_TYPE, $key, $args );

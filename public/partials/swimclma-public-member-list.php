@@ -1,8 +1,8 @@
 <?php
 /**
- * Public member list — [sc_member_list] shortcode output.
+ * Public member list — [swimclma_member_list] shortcode output.
  *
- * Staff-only: Shortcodes::member_list() already requires manage_sc_members
+ * Staff-only: Shortcodes::member_list() already requires manage_swimclma_members
  * before this partial is ever included, so no capability check happens here.
  *
  * Expects $members (array<WP_Post>), $pagination and $list_base_url in scope
@@ -59,12 +59,12 @@ $attendance_month_label = date_i18n( 'F Y', strtotime( $attendance_month . '-01'
         </thead>
         <tbody>
             <?php foreach ( $members as $m ) :
-                $dob        = get_post_meta( $m->ID, '_sc_date_of_birth',   true );
-                $city       = get_post_meta( $m->ID, '_sc_city',           true );
-                $group_id   = (int) get_post_meta( $m->ID, '_sc_group_id', true );
+                $dob        = get_post_meta( $m->ID, '_swimclma_date_of_birth',   true );
+                $city       = get_post_meta( $m->ID, '_swimclma_city',           true );
+                $group_id   = (int) get_post_meta( $m->ID, '_swimclma_group_id', true );
                 $group      = $group_id ? get_the_title( $group_id ) : '—';
-                $status     = get_post_meta( $m->ID, '_sc_status',         true ) ?: 'active';
-                $contestant = (int) get_post_meta( $m->ID, '_sc_is_contestant', true );
+                $status     = get_post_meta( $m->ID, '_swimclma_status',         true ) ?: 'active';
+                $contestant = (int) get_post_meta( $m->ID, '_swimclma_is_contestant', true );
                 $attendance_rate = \SwimClub\PostTypes\Member::attendance_rate_for_month( $m->ID, $attendance_month );
 
                 $age_str = '';

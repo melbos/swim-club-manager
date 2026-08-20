@@ -1,6 +1,6 @@
 <?php
 /**
- * Member results — personal-bests matrix, shared by the [sc_member_results]
+ * Member results — personal-bests matrix, shared by the [swimclma_member_results]
  * shortcode and the "Results" tab on the admin member edit page.
  *
  * Expects in scope:
@@ -54,7 +54,7 @@ $distance_label = function ( string $slug ): string {
     return preg_match( '/^(\d+)m_/', $slug, $m ) ? $m[1] : $slug;
 };
 
-$birth_date = get_post_meta( $member_id, '_sc_date_of_birth', true );
+$birth_date = get_post_meta( $member_id, '_swimclma_date_of_birth', true );
 $birth_year = $birth_date ? (int) substr( $birth_date, 0, 4 ) : 0;
 
 $has_any_matrix_data = false;

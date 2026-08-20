@@ -25,8 +25,8 @@ class Activator {
     // ── Cron ──────────────────────────────────────────────────────────────────
 
     public static function schedule_cron_events(): void {
-        if ( ! wp_next_scheduled( 'sc_close_overdue_orders' ) ) {
-            wp_schedule_event( time(), 'daily', 'sc_close_overdue_orders' );
+        if ( ! wp_next_scheduled( 'swimclma_close_overdue_orders' ) ) {
+            wp_schedule_event( time(), 'daily', 'swimclma_close_overdue_orders' );
         }
     }
 
@@ -40,7 +40,7 @@ class Activator {
         $sql = [];
 
         // Attendance log
-        $sql[] = "CREATE TABLE {$wpdb->prefix}sc_attendance (
+        $sql[] = "CREATE TABLE {$wpdb->prefix}swimclma_attendance (
 			id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			member_id    BIGINT UNSIGNED NOT NULL,
 			group_id     BIGINT UNSIGNED NOT NULL,
@@ -56,7 +56,7 @@ class Activator {
 		) $cc;";
 
         // Monthly membership fees
-        $sql[] = "CREATE TABLE {$wpdb->prefix}sc_membership_fees (
+        $sql[] = "CREATE TABLE {$wpdb->prefix}swimclma_membership_fees (
 			id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			member_id  BIGINT UNSIGNED NOT NULL,
 			season     VARCHAR(10) NOT NULL,
@@ -74,7 +74,7 @@ class Activator {
 		) $cc;";
 
         // Equipment orders — which equipment each member has ordered/received, and when.
-        $sql[] = "CREATE TABLE {$wpdb->prefix}sc_equipment_orders (
+        $sql[] = "CREATE TABLE {$wpdb->prefix}swimclma_equipment_orders (
 			id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			member_id      BIGINT UNSIGNED NOT NULL,
 			equipment_id   BIGINT UNSIGNED NOT NULL,
@@ -92,7 +92,7 @@ class Activator {
 		) $cc;";
 
         // Competition entries — a member's consent to compete, entry fee, disciplines entered, and results.
-        $sql[] = "CREATE TABLE {$wpdb->prefix}sc_competition_entries (
+        $sql[] = "CREATE TABLE {$wpdb->prefix}swimclma_competition_entries (
 			id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			member_id      BIGINT UNSIGNED NOT NULL,
 			competition_id BIGINT UNSIGNED NOT NULL,
@@ -118,7 +118,7 @@ class Activator {
             dbDelta( $query );
         }
 
-        update_option( 'sc_db_version', SWIM_CLUB_MANAGER_DB_VERSION );
+        update_option( 'swimclma_db_version', SWIM_CLUB_MANAGER_DB_VERSION );
     }
 
     // ── Seed taxonomy terms ───────────────────────────────────────────────────
@@ -133,20 +133,20 @@ class Activator {
         ];
 
         foreach ( $programs as $slug => $name ) {
-            if ( ! term_exists( $slug, 'sc_program' ) ) {
-                wp_insert_term( $name, 'sc_program', [ 'slug' => $slug ] );
+            if ( ! term_exists( $slug, 'swimclma_program' ) ) {
+                wp_insert_term( $name, 'swimclma_program', [ 'slug' => $slug ] );
             }
         }
 
         foreach ( self::seasons() as $slug => $name ) {
-            if ( ! term_exists( $slug, 'sc_season' ) ) {
-                wp_insert_term( $name, 'sc_season', [ 'slug' => $slug ] );
+            if ( ! term_exists( $slug, 'swimclma_season' ) ) {
+                wp_insert_term( $name, 'swimclma_season', [ 'slug' => $slug ] );
             }
         }
 
         foreach ( Taxonomies\Age_Category::CATEGORIES as $slug => $data ) {
-            if ( ! term_exists( $slug, 'sc_age_category' ) ) {
-                wp_insert_term( $data[0], 'sc_age_category', [ 'slug' => $slug ] );
+            if ( ! term_exists( $slug, 'swimclma_age_category' ) ) {
+                wp_insert_term( $data[0], 'swimclma_age_category', [ 'slug' => $slug ] );
             }
         }
     }
@@ -191,13 +191,13 @@ class Activator {
     // ── Default options ───────────────────────────────────────────────────────
 
     private static function set_default_options(): void {
-        add_option( 'sc_active_season',    '2025-26' );
-        add_option( 'sc_club_name',        '' );
-        add_option( 'sc_club_email',       '' );
-        add_option( 'sc_currency',         'EUR' );
-        add_option( 'sc_version',          SWIM_CLUB_MANAGER_VERSION );
-        add_option( 'sc_membership_fee',            '' );
-        add_option( 'sc_membership_fee_2nd_child',  '' );
-        add_option( 'sc_membership_fee_3rd_child',  '' );
+        add_option( 'swimclma_active_season',    '2025-26' );
+        add_option( 'swimclma_club_name',        '' );
+        add_option( 'swimclma_club_email',       '' );
+        add_option( 'swimclma_currency',         'EUR' );
+        add_option( 'swimclma_version',          SWIM_CLUB_MANAGER_VERSION );
+        add_option( 'swimclma_membership_fee',            '' );
+        add_option( 'swimclma_membership_fee_2nd_child',  '' );
+        add_option( 'swimclma_membership_fee_3rd_child',  '' );
     }
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Public groups & schedules — [sc_groups_schedule] shortcode output.
+ * Public groups & schedules — [swimclma_groups_schedule] shortcode output.
  *
  * Expects $groups (array<WP_Post>) in scope from
  * Shortcodes::groups_schedule().
@@ -31,23 +31,23 @@ $days_map = [
     'sun' => __( 'Sun', 'swim-club-manager' ),
 ];
 ?>
-<div class="sc-groups-schedule">
+<div class="swimclma-groups-schedule">
 
     <div class="sc-gs-grid">
         <?php foreach ( $groups as $group ) :
-            $days_raw    = get_post_meta( $group->ID, '_sc_days',           true );
-            $t_start     = get_post_meta( $group->ID, '_sc_time_start',     true );
-            $t_end       = get_post_meta( $group->ID, '_sc_time_end',       true );
-            $t_sat_start = get_post_meta( $group->ID, '_sc_time_sat_start', true );
-            $t_sat_end   = get_post_meta( $group->ID, '_sc_time_sat_end',   true );
-            $has_morning = (bool) get_post_meta( $group->ID, '_sc_has_morning',    true );
-            $days_am_raw = get_post_meta( $group->ID, '_sc_days_am',              true );
-            $t_am_start  = get_post_meta( $group->ID, '_sc_time_am_start',        true );
-            $t_am_end    = get_post_meta( $group->ID, '_sc_time_am_end',          true );
-            $t_am_pm_start = get_post_meta( $group->ID, '_sc_time_am_pm_start',   true );
-            $t_am_pm_end   = get_post_meta( $group->ID, '_sc_time_am_pm_end',     true );
-            $location    = get_post_meta( $group->ID, '_sc_location', true );
-            $trainer     = get_post_meta( $group->ID, '_sc_trainer',  true );
+            $days_raw    = get_post_meta( $group->ID, '_swimclma_days',           true );
+            $t_start     = get_post_meta( $group->ID, '_swimclma_time_start',     true );
+            $t_end       = get_post_meta( $group->ID, '_swimclma_time_end',       true );
+            $t_sat_start = get_post_meta( $group->ID, '_swimclma_time_sat_start', true );
+            $t_sat_end   = get_post_meta( $group->ID, '_swimclma_time_sat_end',   true );
+            $has_morning = (bool) get_post_meta( $group->ID, '_swimclma_has_morning',    true );
+            $days_am_raw = get_post_meta( $group->ID, '_swimclma_days_am',              true );
+            $t_am_start  = get_post_meta( $group->ID, '_swimclma_time_am_start',        true );
+            $t_am_end    = get_post_meta( $group->ID, '_swimclma_time_am_end',          true );
+            $t_am_pm_start = get_post_meta( $group->ID, '_swimclma_time_am_pm_start',   true );
+            $t_am_pm_end   = get_post_meta( $group->ID, '_swimclma_time_am_pm_end',     true );
+            $location    = get_post_meta( $group->ID, '_swimclma_location', true );
+            $trainer     = get_post_meta( $group->ID, '_swimclma_trainer',  true );
 
             $active_days    = array_filter( explode( ',', $days_raw ) );
             $active_days_am = array_filter( explode( ',', $days_am_raw ) );
@@ -80,7 +80,7 @@ $days_map = [
             }
             $has_any_session = (bool) array_filter( $day_sessions );
 
-            $programs = wp_get_post_terms( $group->ID, 'sc_program' );
+            $programs = wp_get_post_terms( $group->ID, 'swimclma_program' );
             $program  = ! empty( $programs ) && ! is_wp_error( $programs ) ? $programs[0]->name : '';
 
             $members = \SwimClub\PostTypes\Member::active_by_group( $group->ID );
@@ -147,9 +147,9 @@ $days_map = [
                 <?php if ( $members ) : ?>
                     <ul class="sc-gs-member-list">
                         <?php foreach ( $members as $m ) :
-                            $first = get_post_meta( $m->ID, '_sc_first_name', true );
-                            $last  = get_post_meta( $m->ID, '_sc_last_name',  true );
-                            $dob   = get_post_meta( $m->ID, '_sc_date_of_birth', true );
+                            $first = get_post_meta( $m->ID, '_swimclma_first_name', true );
+                            $last  = get_post_meta( $m->ID, '_swimclma_last_name',  true );
+                            $dob   = get_post_meta( $m->ID, '_swimclma_date_of_birth', true );
                             $yob   = $dob ? substr( $dob, 0, 4 ) : '';
                             $full_name = trim( $first . ' ' . $last ) ?: $m->post_title;
                         ?>

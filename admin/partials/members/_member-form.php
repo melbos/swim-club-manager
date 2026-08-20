@@ -25,18 +25,18 @@
         // Read-only page (tab switching only); result intentionally unused —
         // satisfies Plugin Check's NonceVerification.Recommended sniff without
         // gating a real action, since there's nothing state-changing here to protect.
-        wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+        wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
 
         $is_edit             = ( 'edit' === $action && $member instanceof \WP_Post );
-        $can_manage_members  = current_user_can( 'manage_sc_members' );
-        $is_contestant = (int) ( $meta['_sc_is_contestant'] ?? 0 );
-        $cur_status    = ( $meta['_sc_status'] ?? '' ) ?: 'active';
-        $cur_group_id  = (int) ( $meta['_sc_group_id'] ?? 0 );
+        $can_manage_members  = current_user_can( 'manage_swimclma_members' );
+        $is_contestant = (int) ( $meta['_swimclma_is_contestant'] ?? 0 );
+        $cur_status    = ( $meta['_swimclma_status'] ?? '' ) ?: 'active';
+        $cur_group_id  = (int) ( $meta['_swimclma_group_id'] ?? 0 );
 
-        $photo_id  = (int) ( $meta['_sc_photo_id'] ?? 0 );
+        $photo_id  = (int) ( $meta['_swimclma_photo_id'] ?? 0 );
         $photo_url = $photo_id ? wp_get_attachment_image_url( $photo_id, [ 96, 96 ] ) : '';
 
-        $pdf_id       = (int) ( $meta['_sc_pristupnica_id'] ?? 0 );
+        $pdf_id       = (int) ( $meta['_swimclma_pristupnica_id'] ?? 0 );
         $pdf_filename = $pdf_id ? basename( get_attached_file( $pdf_id ) ) : '';
 
         $fee_tier_labels = [
@@ -44,7 +44,7 @@
             'second_child' => __( '2nd Child',    'swim-club-manager' ),
             'third_child'  => __( '3rd Child',    'swim-club-manager' ),
         ];
-        $cur_fee_tier = ( $meta['_sc_fee_tier'] ?? '' ) ?: 'standard';
+        $cur_fee_tier = ( $meta['_swimclma_fee_tier'] ?? '' ) ?: 'standard';
 
         // ── Tabs ──────────────────────────────────────────────────────────────
         $tab_labels = [
@@ -103,8 +103,8 @@
           action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
           class="sc-member-form">
 
-        <?php wp_nonce_field( 'sc_save_member', 'sc_member_nonce' ); ?>
-        <input type="hidden" name="action"    value="sc_save_member">
+        <?php wp_nonce_field( 'swimclma_save_member', 'swimclma_member_nonce' ); ?>
+        <input type="hidden" name="action"    value="swimclma_save_member">
         <input type="hidden" name="member_id" value="<?php echo esc_attr( $member_id ); ?>">
 
         <div data-sc-tab-panel="personal"<?php echo in_array( $active_tab, [ 'personal' ], true ) ? '' : ' style="display:none;"'; ?>>
@@ -122,10 +122,10 @@
                           id="sc-photo-placeholder"></span>
                 <?php endif; ?>
             </div>
-            <label class="button" for="sc_photo" style="cursor:pointer;">
+            <label class="button" for="swimclma_photo" style="cursor:pointer;">
                 <?php esc_html_e( 'Choose photo', 'swim-club-manager' ); ?>
             </label>
-            <input type="file" id="sc_photo" name="sc_photo" accept="image/*" style="display:none;">
+            <input type="file" id="swimclma_photo" name="swimclma_photo" accept="image/*" style="display:none;">
             <p class="description"><?php esc_html_e( 'JPEG or PNG, max 5 MB.', 'swim-club-manager' ); ?></p>
         </div>
 
@@ -134,73 +134,73 @@
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
-                    <label for="sc_first_name">
+                    <label for="swimclma_first_name">
                         <?php esc_html_e( 'First Name', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
-                    <input type="text" id="sc_first_name" name="_sc_first_name"
-                           value="<?php echo esc_attr( $meta['_sc_first_name'] ?? '' ); ?>"
+                    <input type="text" id="swimclma_first_name" name="_swimclma_first_name"
+                           value="<?php echo esc_attr( $meta['_swimclma_first_name'] ?? '' ); ?>"
                            class="regular-text" required>
                 </td>
             </tr>
             <tr>
                 <th scope="row">
-                    <label for="sc_last_name">
+                    <label for="swimclma_last_name">
                         <?php esc_html_e( 'Last Name', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
-                    <input type="text" id="sc_last_name" name="_sc_last_name"
-                           value="<?php echo esc_attr( $meta['_sc_last_name'] ?? '' ); ?>"
+                    <input type="text" id="swimclma_last_name" name="_swimclma_last_name"
+                           value="<?php echo esc_attr( $meta['_swimclma_last_name'] ?? '' ); ?>"
                            class="regular-text" required>
                 </td>
             </tr>
             <tr>
                 <th scope="row">
-                    <label for="sc_oib">
+                    <label for="swimclma_oib">
                         <?php esc_html_e( 'OIB', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
-                    <input type="text" id="sc_oib" name="_sc_oib"
-                           value="<?php echo esc_attr( $meta['_sc_oib'] ?? '' ); ?>"
+                    <input type="text" id="swimclma_oib" name="_swimclma_oib"
+                           value="<?php echo esc_attr( $meta['_swimclma_oib'] ?? '' ); ?>"
                            class="regular-text" inputmode="numeric" pattern="\d{11}" maxlength="11" required>
                     <p class="description"><?php esc_html_e( 'Personal identification number, 11 digits.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_dob"><?php esc_html_e( 'Date of Birth', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_dob"><?php esc_html_e( 'Date of Birth', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="date" id="sc_dob" name="_sc_date_of_birth"
-                           value="<?php echo esc_attr( $meta['_sc_date_of_birth'] ?? '' ); ?>">
+                    <input type="date" id="swimclma_dob" name="_swimclma_date_of_birth"
+                           value="<?php echo esc_attr( $meta['_swimclma_date_of_birth'] ?? '' ); ?>">
                     <span id="sc-age-display" style="margin-left:8px;color:#50575e;font-size:13px;"></span>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_email"><?php esc_html_e( 'Email', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_email"><?php esc_html_e( 'Email', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="email" id="sc_email" name="_sc_email"
-                           value="<?php echo esc_attr( $meta['_sc_email'] ?? '' ); ?>"
+                    <input type="email" id="swimclma_email" name="_swimclma_email"
+                           value="<?php echo esc_attr( $meta['_swimclma_email'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_street"><?php esc_html_e( 'Street', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_street"><?php esc_html_e( 'Street', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_street" name="_sc_street"
-                           value="<?php echo esc_attr( $meta['_sc_street'] ?? '' ); ?>"
+                    <input type="text" id="swimclma_street" name="_swimclma_street"
+                           value="<?php echo esc_attr( $meta['_swimclma_street'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_city"><?php esc_html_e( 'City', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_city"><?php esc_html_e( 'City', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_city" name="_sc_city"
-                           value="<?php echo esc_attr( $meta['_sc_city'] ?? '' ); ?>"
+                    <input type="text" id="swimclma_city" name="_swimclma_city"
+                           value="<?php echo esc_attr( $meta['_swimclma_city'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
@@ -210,18 +210,18 @@
         <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Contact', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_guardian_name"><?php esc_html_e( 'Parent / Guardian', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_guardian_name"><?php esc_html_e( 'Parent / Guardian', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_guardian_name" name="_sc_guardian_name"
-                           value="<?php echo esc_attr( $meta['_sc_guardian_name'] ?? '' ); ?>"
+                    <input type="text" id="swimclma_guardian_name" name="_swimclma_guardian_name"
+                           value="<?php echo esc_attr( $meta['_swimclma_guardian_name'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_phone"><?php esc_html_e( 'Phone Number', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_phone"><?php esc_html_e( 'Phone Number', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="tel" id="sc_phone" name="_sc_phone"
-                           value="<?php echo esc_attr( $meta['_sc_phone'] ?? '' ); ?>"
+                    <input type="tel" id="swimclma_phone" name="_swimclma_phone"
+                           value="<?php echo esc_attr( $meta['_swimclma_phone'] ?? '' ); ?>"
                            class="regular-text">
                 </td>
             </tr>
@@ -238,9 +238,9 @@
 
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_group_id"><?php esc_html_e( 'Group', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_group_id"><?php esc_html_e( 'Group', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <select id="sc_group_id" name="_sc_group_id">
+                    <select id="swimclma_group_id" name="_swimclma_group_id">
                         <option value="0"><?php esc_html_e( '— No group —', 'swim-club-manager' ); ?></option>
                         <?php foreach ( $all_groups as $g ) : ?>
                             <option value="<?php echo esc_attr( $g->ID ); ?>"
@@ -256,7 +256,7 @@
                 <td>
                     <?php foreach ( $statuses as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
-                            <input type="radio" name="_sc_status" value="<?php echo esc_attr( $slug ); ?>"
+                            <input type="radio" name="_swimclma_status" value="<?php echo esc_attr( $slug ); ?>"
                                    <?php checked( $cur_status, $slug ); ?>>
                             <?php echo esc_html( $label ); ?>
                         </label>
@@ -267,7 +267,7 @@
                 <th scope="row"><?php esc_html_e( 'Contestant', 'swim-club-manager' ); ?></th>
                 <td>
                     <label>
-                        <input type="checkbox" id="sc_is_contestant" name="_sc_is_contestant" value="1"
+                        <input type="checkbox" id="swimclma_is_contestant" name="_swimclma_is_contestant" value="1"
                                <?php checked( $is_contestant, 1 ); ?>>
                         <?php esc_html_e( 'This member competes in competitions', 'swim-club-manager' ); ?>
                     </label>
@@ -278,7 +278,7 @@
                 <td>
                     <?php foreach ( $fee_tier_labels as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
-                            <input type="radio" name="_sc_fee_tier" value="<?php echo esc_attr( $slug ); ?>"
+                            <input type="radio" name="_swimclma_fee_tier" value="<?php echo esc_attr( $slug ); ?>"
                                    <?php checked( $cur_fee_tier, $slug ); ?>>
                             <?php echo esc_html( $label ); ?>
                         </label>
@@ -290,7 +290,7 @@
             </tr>
             <tr id="sc-pristupnica-row"<?php echo $is_contestant ? '' : ' style="display:none"'; ?>>
                 <th scope="row">
-                    <label for="sc_pristupnica"><?php esc_html_e( 'Pristupnica (PDF)', 'swim-club-manager' ); ?></label>
+                    <label for="swimclma_pristupnica"><?php esc_html_e( 'Pristupnica (PDF)', 'swim-club-manager' ); ?></label>
                 </th>
                 <td>
                     <?php if ( $pdf_filename ) : ?>
@@ -299,26 +299,26 @@
                             <strong><?php echo esc_html( $pdf_filename ); ?></strong>
                         </p>
                     <?php endif; ?>
-                    <input type="file" id="sc_pristupnica" name="sc_pristupnica" accept=".pdf,application/pdf">
+                    <input type="file" id="swimclma_pristupnica" name="swimclma_pristupnica" accept=".pdf,application/pdf">
                     <p class="description"><?php esc_html_e( 'HPS membership form (PDF).', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <textarea id="sc_notes" name="_sc_notes" rows="3"
-                              class="large-text"><?php echo esc_textarea( $meta['_sc_notes'] ?? '' ); ?></textarea>
+                    <textarea id="swimclma_notes" name="_swimclma_notes" rows="3"
+                              class="large-text"><?php echo esc_textarea( $meta['_swimclma_notes'] ?? '' ); ?></textarea>
                 </td>
             </tr>
             <?php
-                $cur_linked_user_id = (int) ( $meta['_sc_linked_user_id'] ?? 0 );
+                $cur_linked_user_id = (int) ( $meta['_swimclma_linked_user_id'] ?? 0 );
                 $parent_accounts    = get_users( [ 'role' => \SwimClub\Capabilities::ROLE_PARENT, 'orderby' => 'display_name' ] );
             ?>
             <tr>
-                <th scope="row"><label for="sc_linked_user_id"><?php esc_html_e( 'Linked Parent Account', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_linked_user_id"><?php esc_html_e( 'Linked Parent Account', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <?php if ( $parent_accounts ) : ?>
-                        <select id="sc_linked_user_id" name="_sc_linked_user_id">
+                        <select id="swimclma_linked_user_id" name="_swimclma_linked_user_id">
                             <option value="0"><?php esc_html_e( '— None —', 'swim-club-manager' ); ?></option>
                             <?php foreach ( $parent_accounts as $u ) : ?>
                                 <option value="<?php echo esc_attr( $u->ID ); ?>"
@@ -368,7 +368,7 @@
             </tr>
             <tr>
                 <th scope="row"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></th>
-                <td><?php echo $meta['_sc_notes'] ? nl2br( esc_html( $meta['_sc_notes'] ) ) : '—'; ?></td>
+                <td><?php echo $meta['_swimclma_notes'] ? nl2br( esc_html( $meta['_swimclma_notes'] ) ) : '—'; ?></td>
             </tr>
         </table>
         <p class="description">

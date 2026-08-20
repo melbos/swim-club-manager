@@ -11,20 +11,6 @@ defined( 'ABSPATH' ) || exit;
 
 abstract class Controller {
 
-    /**
-     * wp_die()s with a generic security message unless $nonce_valid is true.
-     *
-     * Callers must pass the result of an inline wp_verify_nonce()/check_admin_referer()
-     * call (not a wrapper) — Plugin Check's nonce-verification scan only credits a
-     * function as "verified" when the recognized call is textually present in the
-     * same method as the $_POST/$_REQUEST access it's guarding.
-     */
-    protected function die_unless_verified( bool $nonce_valid ): void {
-        if ( ! $nonce_valid ) {
-            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
-        }
-    }
-
     protected function require_cap_or_die( string $cap ): void {
         if ( ! current_user_can( $cap ) ) {
             wp_die( esc_html__( 'Insufficient permissions.', 'swim-club-manager' ) );
@@ -57,10 +43,10 @@ abstract class Controller {
      * Save a post type's META_FIELDS map from $_POST, covering the checkbox/skip/
      * override quirks every controller's save() otherwise repeats by hand.
      *
-     * Re-verifies the nonce (redundant with the caller's own check in save(), since
-     * nonces can be checked more than once within their time window) so the
-     * verification call is textually present in this method too — see
-     * die_unless_verified().
+     * Re-verifies the nonce inline (redundant with the caller's own check in save(),
+     * since nonces can be checked more than once within their time window) — the
+     * check and the wp_die() it guards must both live in this method, not behind a
+     * wrapper, or Plugin Check's nonce-verification scan won't credit it.
      *
      * @param string        $nonce_field           $_POST key holding the nonce.
      * @param string        $nonce_action           Nonce action string.
@@ -81,7 +67,9 @@ abstract class Controller {
         array $overrides = [],
         bool $default_when_missing = false
     ): void {
-        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST[ $nonce_field ] ?? '' ), $nonce_action ) );
+        if ( ! wp_verify_nonce( sanitize_key( $_POST[ $nonce_field ] ?? '' ), $nonce_action ) ) {
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
+        }
 
         foreach ( $meta_fields as $key => $sanitizer ) {
             if ( $skip && $skip( $key ) ) {
@@ -116,7 +104,9 @@ abstract class Controller {
         if ( ! $id ) {
             wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
-        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ?? '' ), $nonce_action_prefix . $id ) );
+        if ( ! wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ?? '' ), $nonce_action_prefix . $id ) ) {
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
+        }
         $this->require_cap_or_die( $capability );
 
         wp_delete_post( $id, true );

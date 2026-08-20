@@ -19,7 +19,7 @@ function swim_club_manager_render_attendance_log(): void {
 // Read-only page (filters/pagination/tabs only); result intentionally unused —
 // satisfies Plugin Check's NonceVerification.Recommended sniff without gating
 // a real action, since there's nothing state-changing here to protect.
-wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
 
 $group_id = isset( $_GET['group_id'] ) ? absint( $_GET['group_id'] )          : 0;
 $date     = isset( $_GET['date'] )     ? sanitize_text_field( wp_unslash( $_GET['date'] ) ) : wp_date( 'Y-m-d' );
@@ -29,7 +29,7 @@ if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
 }
 
 $all_groups = get_posts( [
-    'post_type'      => 'sc_group',
+    'post_type'      => 'swimclma_group',
     'posts_per_page' => -1,
     'post_status'    => 'publish',
     'orderby'        => 'title',
@@ -41,13 +41,13 @@ $attendance = [];
 $summary    = [];
 if ( $group_id ) {
     $members = get_posts( [
-        'post_type'      => 'sc_member',
+        'post_type'      => 'swimclma_member',
         'posts_per_page' => -1,
         'post_status'    => 'publish',
         'orderby'        => 'title',
         'order'          => 'ASC',
         'meta_query'     => [ [
-            'key'   => '_sc_group_id',
+            'key'   => '_swimclma_group_id',
             'value' => $group_id,
             'type'  => 'NUMERIC',
         ] ],
@@ -63,7 +63,7 @@ $status_labels = [
     'excused' => __( 'E', 'swim-club-manager' ),
 ];
 ?>
-<div class="wrap sc-admin">
+<div class="wrap swimclma-admin">
 
     <h1><?php esc_html_e( 'Attendance', 'swim-club-manager' ); ?></h1>
 
@@ -75,10 +75,10 @@ $status_labels = [
 
     <?php /* ── FILTER ────────────────────────────────────────────────── */ ?>
     <form method="get" action="" class="sc-att-filter">
-        <input type="hidden" name="page" value="sc-attendance">
+        <input type="hidden" name="page" value="swimclma-attendance">
         <div class="sc-att-filter__row">
-            <label for="sc_group_sel"><?php esc_html_e( 'Group', 'swim-club-manager' ); ?></label>
-            <select id="sc_group_sel" name="group_id">
+            <label for="swimclma_group_sel"><?php esc_html_e( 'Group', 'swim-club-manager' ); ?></label>
+            <select id="swimclma_group_sel" name="group_id">
                 <option value="0"><?php esc_html_e( '— Select group —', 'swim-club-manager' ); ?></option>
                 <?php foreach ( $all_groups as $g ) : ?>
                     <option value="<?php echo esc_attr( $g->ID ); ?>" <?php selected( $group_id, $g->ID ); ?>>
@@ -87,8 +87,8 @@ $status_labels = [
                 <?php endforeach; ?>
             </select>
 
-            <label for="sc_date_sel"><?php esc_html_e( 'Date', 'swim-club-manager' ); ?></label>
-            <input type="date" id="sc_date_sel" name="date" value="<?php echo esc_attr( $date ); ?>">
+            <label for="swimclma_date_sel"><?php esc_html_e( 'Date', 'swim-club-manager' ); ?></label>
+            <input type="date" id="swimclma_date_sel" name="date" value="<?php echo esc_attr( $date ); ?>">
 
             <button type="submit" class="button button-primary">
                 <?php esc_html_e( 'Load Session', 'swim-club-manager' ); ?>
@@ -125,8 +125,8 @@ $status_labels = [
 
         <?php /* ── ATTENDANCE FORM ──────────────────────────────────── */ ?>
         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="sc-att-form">
-            <?php wp_nonce_field( 'sc_save_attendance', 'sc_attendance_nonce' ); ?>
-            <input type="hidden" name="action"       value="sc_save_attendance">
+            <?php wp_nonce_field( 'swimclma_save_attendance', 'swimclma_attendance_nonce' ); ?>
+            <input type="hidden" name="action"       value="swimclma_save_attendance">
             <input type="hidden" name="group_id"     value="<?php echo esc_attr( $group_id ); ?>">
             <input type="hidden" name="session_date" value="<?php echo esc_attr( $date ); ?>">
 
@@ -149,8 +149,8 @@ $status_labels = [
                 </thead>
                 <tbody>
                     <?php foreach ( $members as $m ) :
-                        $first   = get_post_meta( $m->ID, '_sc_first_name', true );
-                        $last    = get_post_meta( $m->ID, '_sc_last_name',  true );
+                        $first   = get_post_meta( $m->ID, '_swimclma_first_name', true );
+                        $last    = get_post_meta( $m->ID, '_swimclma_last_name',  true );
                         $name    = trim( "$first $last" ) ?: $m->post_title;
                         $rec     = $attendance[ $m->ID ] ?? [ 'status' => 'present', 'note' => '' ];
                         $current = $rec['status'];
@@ -205,7 +205,7 @@ $status_labels = [
             <ul class="sc-att-recent">
                 <?php foreach ( $recent as $d ) :
                     $s   = \SwimClub\DB\Attendance::session_summary( $group_id, $d );
-                    $url = add_query_arg( [ 'page' => 'sc-attendance', 'group_id' => $group_id, 'date' => $d ], admin_url( 'admin.php' ) );
+                    $url = add_query_arg( [ 'page' => 'swimclma-attendance', 'group_id' => $group_id, 'date' => $d ], admin_url( 'admin.php' ) );
                 ?>
                     <li>
                         <a href="<?php echo esc_url( $url ); ?>">

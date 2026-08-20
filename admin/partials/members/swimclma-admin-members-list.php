@@ -23,10 +23,10 @@ function swim_club_manager_render_members_list_page(): void {
 // Read-only page (filters/pagination/tabs only); result intentionally unused —
 // satisfies Plugin Check's NonceVerification.Recommended sniff without gating
 // a real action, since there's nothing state-changing here to protect.
-wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
 
 // ── Routing ───────────────────────────────────────────────────────────────────
-$can_manage_members = current_user_can( 'manage_sc_members' );
+$can_manage_members = current_user_can( 'manage_swimclma_members' );
 $linked_member_ids  = [];
 
 if ( $can_manage_members ) {
@@ -49,7 +49,7 @@ if ( $can_manage_members ) {
     $action = $member_id ? 'edit' : 'list';
 }
 
-$list_url = admin_url( 'admin.php?page=sc-members' );
+$list_url = admin_url( 'admin.php?page=swimclma-members' );
 $is_form  = in_array( $action, [ 'new', 'edit' ], true );
 
 // ── Load member data for edit ─────────────────────────────────────────────────
@@ -57,7 +57,7 @@ $member = null;
 $meta   = [];
 if ( 'edit' === $action && $member_id ) {
     $member = get_post( $member_id );
-    if ( ! $member || 'sc_member' !== $member->post_type ) {
+    if ( ! $member || 'swimclma_member' !== $member->post_type ) {
         $action  = 'list';
         $is_form = false;
     } else {
@@ -75,7 +75,7 @@ $statuses = [
 ];
 
 $all_groups = get_posts( [
-    'post_type'      => 'sc_group',
+    'post_type'      => 'swimclma_group',
     'posts_per_page' => -1,
     'post_status'    => 'publish',
     'orderby'        => 'title',
@@ -100,12 +100,12 @@ $fee_status_badge = [
     'waived'  => 'sc-badge--delivered',
 ];
 ?>
-<div class="wrap sc-admin">
+<div class="wrap swimclma-admin">
 
     <h1 class="wp-heading-inline"><?php esc_html_e( 'Members', 'swim-club-manager' ); ?></h1>
 
     <?php if ( ! $is_form && $can_manage_members ) : ?>
-        <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members&action=new' ) ); ?>"
+        <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members&action=new' ) ); ?>"
            class="page-title-action">
             <?php esc_html_e( 'Add New Member', 'swim-club-manager' ); ?>
         </a>
@@ -145,7 +145,7 @@ $fee_status_badge = [
                 }
             ?>
                 <li>
-                    <a href="<?php echo esc_url( admin_url( "admin.php?page=sc-members&id={$lid}" ) ); ?>">
+                    <a href="<?php echo esc_url( admin_url( "admin.php?page=swimclma-members&id={$lid}" ) ); ?>">
                         <?php echo esc_html( $lm->post_title ); ?>
                     </a>
                 </li>

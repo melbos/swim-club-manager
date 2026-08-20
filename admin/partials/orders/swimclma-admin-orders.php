@@ -19,7 +19,7 @@ function swim_club_manager_render_orders(): void {
 // Read-only page (filters/pagination only); result intentionally unused —
 // satisfies Plugin Check's NonceVerification.Recommended sniff without gating
 // a real action, since there's nothing state-changing here to protect.
-wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
 
 $status_labels = [
     'pending'   => __( 'Pending',   'swim-club-manager' ),
@@ -35,7 +35,7 @@ $status_badge = [
     'completed' => 'sc-badge--completed',
 ];
 
-$list_url      = admin_url( 'admin.php?page=sc-orders' );
+$list_url      = admin_url( 'admin.php?page=swimclma-orders' );
 $filter_status = isset( $_GET['filter_status'] ) ? sanitize_key( $_GET['filter_status'] ) : '';
 
 $orders_all = \SwimClub\DB\EquipmentOrders::get_all( $filter_status );
@@ -45,7 +45,7 @@ $pagination = \SwimClub\Pagination::slice( $orders_all, $list_page, 20 );
 $orders     = $pagination['items'];
 $total      = $pagination['total'];
 ?>
-<div class="wrap sc-admin">
+<div class="wrap swimclma-admin">
 
     <h1 class="wp-heading-inline"><?php esc_html_e( 'Club Equipment Orders', 'swim-club-manager' ); ?></h1>
     <hr class="wp-header-end">
@@ -65,7 +65,7 @@ $total      = $pagination['total'];
     <?php /* ── Filter bar ─────────────────────────────────────────────────── */ ?>
     <form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>"
           style="margin:12px 0 4px;">
-        <input type="hidden" name="page" value="sc-orders">
+        <input type="hidden" name="page" value="swimclma-orders">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <select name="filter_status">
                 <option value=""><?php esc_html_e( 'All statuses', 'swim-club-manager' ); ?></option>
@@ -115,7 +115,7 @@ $total      = $pagination['total'];
 
     <?php else : ?>
 
-        <table class="wp-list-table widefat fixed striped sc-orders-table">
+        <table class="wp-list-table widefat fixed striped swimclma-orders-table">
             <thead>
                 <tr>
                     <th><?php esc_html_e( 'Member',   'swim-club-manager' ); ?></th>
@@ -131,11 +131,11 @@ $total      = $pagination['total'];
             <tbody>
                 <?php foreach ( $orders as $o ) :
                     $status           = in_array( $o['status'], array_keys( $status_labels ), true ) ? $o['status'] : 'pending';
-                    $member_edit_url  = $o['member_id']    ? admin_url( "admin.php?page=sc-members&action=edit&id={$o['member_id']}" )    : '';
-                    $equipment_edit_url = $o['equipment_id'] ? admin_url( "admin.php?page=sc-equipment&action=edit&id={$o['equipment_id']}" ) : '';
+                    $member_edit_url  = $o['member_id']    ? admin_url( "admin.php?page=swimclma-members&action=edit&id={$o['member_id']}" )    : '';
+                    $equipment_edit_url = $o['equipment_id'] ? admin_url( "admin.php?page=swimclma-equipment&action=edit&id={$o['equipment_id']}" ) : '';
                     $del_url          = wp_nonce_url(
-                        admin_url( "admin-post.php?action=sc_delete_equipment_order&id={$o['id']}&member_id={$o['member_id']}&back=orders" ),
-                        'sc_delete_equipment_order_' . $o['id']
+                        admin_url( "admin-post.php?action=swimclma_delete_equipment_order&id={$o['id']}&member_id={$o['member_id']}&back=orders" ),
+                        'swimclma_delete_equipment_order_' . $o['id']
                     );
                 ?>
                 <tr>
@@ -184,8 +184,8 @@ $total      = $pagination['total'];
                             </span>
                             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
                                   style="display:flex;gap:4px;align-items:center;">
-                                <?php wp_nonce_field( 'sc_update_order_status_' . $o['id'], 'sc_order_status_nonce' ); ?>
-                                <input type="hidden" name="action"   value="sc_update_order_status">
+                                <?php wp_nonce_field( 'swimclma_update_order_status_' . $o['id'], 'swimclma_order_status_nonce' ); ?>
+                                <input type="hidden" name="action"   value="swimclma_update_order_status">
                                 <input type="hidden" name="order_id" value="<?php echo esc_attr( $o['id'] ); ?>">
                                 <select name="status">
                                     <?php foreach ( $status_labels as $slug => $label ) : ?>

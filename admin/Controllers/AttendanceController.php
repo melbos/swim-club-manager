@@ -1,6 +1,6 @@
 <?php
 /**
- * Attendance CRUD (admin_post_sc_save_attendance).
+ * Attendance CRUD (admin_post_swimclma_save_attendance).
  *
  * @package SwimClub\Admin\Controllers
  */
@@ -12,8 +12,10 @@ defined( 'ABSPATH' ) || exit;
 class AttendanceController extends Controller {
 
     public function save(): void {
-        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_attendance_nonce'] ?? '' ), 'sc_save_attendance' ) );
-        $this->require_cap_or_die( 'manage_sc_attendance' );
+        if ( ! wp_verify_nonce( sanitize_key( $_POST['swimclma_attendance_nonce'] ?? '' ), 'swimclma_save_attendance' ) ) {
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
+        }
+        $this->require_cap_or_die( 'manage_swimclma_attendance' );
 
         $group_id = absint( $_POST['group_id'] ?? 0 );
         $date     = sanitize_text_field( wp_unslash( $_POST['session_date'] ?? '' ) );
@@ -34,7 +36,7 @@ class AttendanceController extends Controller {
         \SwimClub\DB\Attendance::save( $group_id, $date, $entries, get_current_user_id() );
 
         wp_safe_redirect( add_query_arg(
-            [ 'page' => 'sc-attendance', 'group_id' => $group_id, 'date' => $date, 'saved' => '1' ],
+            [ 'page' => 'swimclma-attendance', 'group_id' => $group_id, 'date' => $date, 'saved' => '1' ],
             admin_url( 'admin.php' )
         ) );
         exit;

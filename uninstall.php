@@ -24,25 +24,25 @@ function swim_club_manager_uninstall(): void {
     // Drop custom tables, flushing each one's cache-version token so no
     // stale cached reads could resurface if the plugin were ever reinstalled
     // against a persistent object cache.
-    $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sc_attendance" );
-    wp_cache_delete( 'global', 'sc_attendance' );
+    $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}swimclma_attendance" );
+    wp_cache_delete( 'global', 'swimclma_attendance' );
 
-    $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sc_membership_fees" );
-    wp_cache_delete( 'v', 'sc_membership_fees' );
+    $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}swimclma_membership_fees" );
+    wp_cache_delete( 'v', 'swimclma_membership_fees' );
 
-    $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sc_equipment_orders" );
-    wp_cache_delete( 'v', 'sc_equipment_orders' );
+    $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}swimclma_equipment_orders" );
+    wp_cache_delete( 'v', 'swimclma_equipment_orders' );
 
-    $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}sc_competition_entries" );
-    wp_cache_delete( 'v', 'sc_competition_entries' );
+    $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}swimclma_competition_entries" );
+    wp_cache_delete( 'v', 'swimclma_competition_entries' );
 
     // Remove options
-    foreach ( [ 'sc_active_season','sc_club_name','sc_club_email','sc_currency','sc_version','sc_db_version','sc_membership_fee','sc_membership_fee_2nd_child','sc_membership_fee_3rd_child' ] as $opt ) {
+    foreach ( [ 'swimclma_active_season','swimclma_club_name','swimclma_club_email','swimclma_currency','swimclma_version','swimclma_db_version','swimclma_membership_fee','swimclma_membership_fee_2nd_child','swimclma_membership_fee_3rd_child' ] as $opt ) {
         delete_option( $opt );
     }
 
     // Delete all custom post type posts + meta
-    foreach ( [ 'sc_member', 'sc_group', 'sc_competition', 'sc_equipment' ] as $cpt ) {
+    foreach ( [ 'swimclma_member', 'swimclma_group', 'swimclma_competition', 'swimclma_equipment' ] as $cpt ) {
         $ids = get_posts( [ 'post_type' => $cpt, 'posts_per_page' => -1, 'post_status' => 'any', 'fields' => 'ids' ] );
         foreach ( $ids as $id ) {
             wp_delete_post( $id, true );
@@ -50,9 +50,9 @@ function swim_club_manager_uninstall(): void {
     }
 
     // Remove custom roles
-    remove_role( 'sc_admin' );
-    remove_role( 'sc_trainer' );
-    remove_role( 'sc_parent' );
+    remove_role( 'swimclma_admin' );
+    remove_role( 'swimclma_trainer' );
+    remove_role( 'swimclma_parent' );
 }
 swim_club_manager_uninstall();
 

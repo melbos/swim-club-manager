@@ -20,7 +20,7 @@
     // Read-only section (just "saved"/"deleted" notice flags); result intentionally
     // unused — satisfies Plugin Check's NonceVerification.Recommended sniff without
     // gating a real action, since there's nothing state-changing here to protect.
-    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
     ?>
     <?php /* ════════════════════════════════════════════════ MEMBERSHIP FEES ══ */ ?>
 
@@ -44,7 +44,7 @@
         $fee_page       = \SwimClub\Pagination::current_page( 'fee_page' );
         $fee_pagination = \SwimClub\Pagination::slice( $membership_fees_all, $fee_page );
         $membership_fees = $fee_pagination['items'];
-        $fee_base_url    = admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&tab=fees" );
+        $fee_base_url    = admin_url( "admin.php?page=swimclma-members&action=edit&id={$member_id}&tab=fees" );
     ?>
 
     <p style="color:#50575e;font-size:13px;">
@@ -78,8 +78,8 @@
                 <?php foreach ( $membership_fees as $f ) :
                     $f_status = in_array( $f['status'], array_keys( $fee_status_labels ), true ) ? $f['status'] : 'pending';
                     $del_fee_url = wp_nonce_url(
-                        admin_url( "admin-post.php?action=sc_delete_membership_fee&id={$f['id']}&member_id={$member_id}" ),
-                        'sc_delete_membership_fee_' . $f['id']
+                        admin_url( "admin-post.php?action=swimclma_delete_membership_fee&id={$f['id']}&member_id={$member_id}" ),
+                        'swimclma_delete_membership_fee_' . $f['id']
                     );
                 ?>
                 <tr>
@@ -121,38 +121,38 @@
 
     <h3 style="margin-top:20px;"><?php esc_html_e( 'Log a Monthly Payment', 'swim-club-manager' ); ?></h3>
     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:600px;">
-        <?php wp_nonce_field( 'sc_save_membership_fee', 'sc_membership_fee_nonce' ); ?>
-        <input type="hidden" name="action"    value="sc_save_membership_fee">
+        <?php wp_nonce_field( 'swimclma_save_membership_fee', 'swimclma_membership_fee_nonce' ); ?>
+        <input type="hidden" name="action"    value="swimclma_save_membership_fee">
         <input type="hidden" name="member_id" value="<?php echo esc_attr( $member_id ); ?>">
 
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="sc_fee_month"><?php esc_html_e( 'Month', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_fee_month"><?php esc_html_e( 'Month', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <select id="sc_fee_month" name="month">
+                    <select id="swimclma_fee_month" name="month">
                         <?php foreach ( $month_names as $num => $label ) : ?>
                             <option value="<?php echo esc_attr( $num ); ?>" <?php selected( (int) current_time( 'n' ), $num ); ?>>
                                 <?php echo esc_html( $label ); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <input type="number" id="sc_fee_year" name="year" min="2000" max="2100"
+                    <input type="number" id="swimclma_fee_year" name="year" min="2000" max="2100"
                            value="<?php echo esc_attr( current_time( 'Y' ) ); ?>" class="small-text">
                 </td>
             </tr>
             <?php
                 $fee_amount_options = [
-                    'standard'     => get_option( 'sc_membership_fee', '' ),
-                    'second_child' => get_option( 'sc_membership_fee_2nd_child', '' ),
-                    'third_child'  => get_option( 'sc_membership_fee_3rd_child', '' ),
+                    'standard'     => get_option( 'swimclma_membership_fee', '' ),
+                    'second_child' => get_option( 'swimclma_membership_fee_2nd_child', '' ),
+                    'third_child'  => get_option( 'swimclma_membership_fee_3rd_child', '' ),
                 ];
                 $fee_amount_options = array_filter( $fee_amount_options, fn( $amount ) => '' !== $amount );
             ?>
             <tr>
-                <th scope="row"><label for="sc_fee_amount"><?php esc_html_e( 'Amount (EUR)', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_fee_amount"><?php esc_html_e( 'Amount (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <?php if ( $fee_amount_options ) : ?>
-                        <select id="sc_fee_amount" name="amount">
+                        <select id="swimclma_fee_amount" name="amount">
                             <?php foreach ( $fee_amount_options as $tier_slug => $tier_amount ) : ?>
                                 <option value="<?php echo esc_attr( $tier_amount ); ?>"
                                         <?php selected( $cur_fee_tier, $tier_slug ); ?>>
@@ -175,9 +175,9 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_fee_paid_date"><?php esc_html_e( 'Paid Date', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_fee_paid_date"><?php esc_html_e( 'Paid Date', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="date" id="sc_fee_paid_date" name="paid_date">
+                    <input type="date" id="swimclma_fee_paid_date" name="paid_date">
                 </td>
             </tr>
             <tr>
@@ -192,9 +192,9 @@
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_fee_reference"><?php esc_html_e( 'Reference / Note', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_fee_reference"><?php esc_html_e( 'Reference / Note', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_fee_reference" name="reference" class="regular-text"
+                    <input type="text" id="swimclma_fee_reference" name="reference" class="regular-text"
                            placeholder="<?php esc_attr_e( 'e.g. bank transaction note', 'swim-club-manager' ); ?>">
                 </td>
             </tr>

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 class Admin {
 
-    private const MENU_SLUG = 'sc-dashboard';
+    private const MENU_SLUG = 'swimclma-dashboard';
 
     // ── Enqueue ───────────────────────────────────────────────────────────────
 
@@ -20,16 +20,16 @@ class Admin {
             return;
         }
         wp_enqueue_style(
-            'sc-admin',
-            SWIM_CLUB_MANAGER_PLUGIN_URL . 'admin/css/sc-admin.css',
+            'swimclma-admin',
+            SWIM_CLUB_MANAGER_PLUGIN_URL . 'admin/css/swimclma-admin.css',
             [],
             SWIM_CLUB_MANAGER_VERSION
         );
         foreach ( [ 'members', 'dashboard', 'attendance' ] as $component ) {
             wp_enqueue_style(
-                "sc-admin-{$component}",
-                SWIM_CLUB_MANAGER_PLUGIN_URL . "admin/css/sc-admin-{$component}.css",
-                [ 'sc-admin' ],
+                "swimclma-admin-{$component}",
+                SWIM_CLUB_MANAGER_PLUGIN_URL . "admin/css/swimclma-admin-{$component}.css",
+                [ 'swimclma-admin' ],
                 SWIM_CLUB_MANAGER_VERSION
             );
         }
@@ -40,18 +40,18 @@ class Admin {
             return;
         }
         wp_enqueue_script(
-            'sc-admin',
-            SWIM_CLUB_MANAGER_PLUGIN_URL . 'admin/js/sc-admin.js',
+            'swimclma-admin',
+            SWIM_CLUB_MANAGER_PLUGIN_URL . 'admin/js/swimclma-admin.js',
             [ 'jquery', 'wp-i18n' ],
             SWIM_CLUB_MANAGER_VERSION,
             true
         );
-        wp_set_script_translations( 'sc-admin', 'swim-club-manager' );
-        wp_localize_script( 'sc-admin', 'scData', [
+        wp_set_script_translations( 'swimclma-admin', 'swim-club-manager' );
+        wp_localize_script( 'swimclma-admin', 'swimclmaData', [
             'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
-            'restUrl'  => rest_url( 'sc/v1/' ),
-            'nonce'    => wp_create_nonce( 'sc_admin_nonce' ),
-            'season'   => get_option( 'sc_active_season', '2025-26' ),
+            'restUrl'  => rest_url( 'swimclma/v1/' ),
+            'nonce'    => wp_create_nonce( 'swimclma_admin_nonce' ),
+            'season'   => get_option( 'swimclma_active_season', '2025-26' ),
             'equipmentSizes' => [
                 'adult' => \SwimClub\PostTypes\Equipment::ADULT_SIZES,
                 'kids'  => \SwimClub\PostTypes\Equipment::KIDS_SIZES,
@@ -85,13 +85,13 @@ class Admin {
         // View-only (Parent) users can't reach the Dashboard (club-wide stats), so
         // point the top-level menu straight at Members for them instead — clicking
         // the top-level "Swim Club" link opens whatever page carries its slug.
-        $can_manage = current_user_can( 'manage_sc_members' );
-        $top_slug   = $can_manage ? self::MENU_SLUG : 'sc-members';
+        $can_manage = current_user_can( 'manage_swimclma_members' );
+        $top_slug   = $can_manage ? self::MENU_SLUG : 'swimclma-members';
 
         add_menu_page(
             __( 'Swim Club', 'swim-club-manager' ),
             __( 'Swim Club', 'swim-club-manager' ),
-            'view_sc_members',
+            'view_swimclma_members',
             $top_slug,
             [ $this, $can_manage ? 'render_dashboard' : 'render_members' ],
             $icon,
@@ -99,14 +99,14 @@ class Admin {
         );
 
         $submenus = [
-            [ self::MENU_SLUG,   __( 'Swim Club',           'swim-club-manager' ), 'manage_sc_members',      'render_dashboard' ],
-            [ 'sc-members',      __( 'Members',             'swim-club-manager' ), 'view_sc_members',        'render_members' ],
-            [ 'sc-attendance',   __( 'Attendance',          'swim-club-manager' ), 'manage_sc_attendance',   'render_attendance' ],
-            [ 'sc-groups',       __( 'Groups & Schedules',  'swim-club-manager' ), 'manage_sc_groups',       'render_groups' ],
-            [ 'sc-competitions', __( 'Competitions',        'swim-club-manager' ), 'manage_sc_competitions', 'render_competitions' ],
-            [ 'sc-equipment',    __( 'Club Equipment',      'swim-club-manager' ), 'manage_sc_equipment',    'render_equipment' ],
-            [ 'sc-orders',       __( 'Orders',              'swim-club-manager' ), 'manage_sc_equipment',    'render_orders' ],
-            [ 'sc-settings',     __( 'Settings',            'swim-club-manager' ), 'manage_options',         'render_settings' ],
+            [ self::MENU_SLUG,   __( 'Swim Club',           'swim-club-manager' ), 'manage_swimclma_members',      'render_dashboard' ],
+            [ 'swimclma-members',      __( 'Members',             'swim-club-manager' ), 'view_swimclma_members',        'render_members' ],
+            [ 'swimclma-attendance',   __( 'Attendance',          'swim-club-manager' ), 'manage_swimclma_attendance',   'render_attendance' ],
+            [ 'swimclma-groups',       __( 'Groups & Schedules',  'swim-club-manager' ), 'manage_swimclma_groups',       'render_groups' ],
+            [ 'swimclma-competitions', __( 'Competitions',        'swim-club-manager' ), 'manage_swimclma_competitions', 'render_competitions' ],
+            [ 'swimclma-equipment',    __( 'Club Equipment',      'swim-club-manager' ), 'manage_swimclma_equipment',    'render_equipment' ],
+            [ 'swimclma-orders',       __( 'Orders',              'swim-club-manager' ), 'manage_swimclma_equipment',    'render_orders' ],
+            [ 'swimclma-settings',     __( 'Settings',            'swim-club-manager' ), 'manage_options',         'render_settings' ],
         ];
 
         foreach ( $submenus as [ $slug, $label, $cap, $cb ] ) {
@@ -123,42 +123,42 @@ class Admin {
 
     // ── Page renderers ────────────────────────────────────────────────────────
 
-    public function render_dashboard():    void { $this->render_partial( 'dashboard/sc-admin-dashboard' ); }
-    public function render_members():      void { $this->render_partial( 'members/sc-admin-members-list' ); }
-    public function render_attendance():   void { $this->render_partial( 'attendance/sc-admin-attendance-log' ); }
-    public function render_groups():       void { $this->render_partial( 'groups/sc-admin-groups-schedule' ); }
-    public function render_competitions(): void { $this->render_partial( 'competitions/sc-admin-competitions-calendar' ); }
-    public function render_equipment():    void { $this->render_partial( 'equipment/sc-admin-equipment' ); }
-    public function render_orders():       void { $this->render_partial( 'orders/sc-admin-orders' ); }
-    public function render_settings():     void { $this->render_partial( 'settings/sc-admin-settings' ); }
+    public function render_dashboard():    void { $this->render_partial( 'dashboard/swimclma-admin-dashboard' ); }
+    public function render_members():      void { $this->render_partial( 'members/swimclma-admin-members-list' ); }
+    public function render_attendance():   void { $this->render_partial( 'attendance/swimclma-admin-attendance-log' ); }
+    public function render_groups():       void { $this->render_partial( 'groups/swimclma-admin-groups-schedule' ); }
+    public function render_competitions(): void { $this->render_partial( 'competitions/swimclma-admin-competitions-calendar' ); }
+    public function render_equipment():    void { $this->render_partial( 'equipment/swimclma-admin-equipment' ); }
+    public function render_orders():       void { $this->render_partial( 'orders/swimclma-admin-orders' ); }
+    public function render_settings():     void { $this->render_partial( 'settings/swimclma-admin-settings' ); }
 
     // ── Meta boxes ────────────────────────────────────────────────────────────
 
     public function register_meta_boxes(): void {
         $boxes = [
             [
-                'sc_member_details',
+                'swimclma_member_details',
                 __( 'Member Details',      'swim-club-manager' ),
                 'Meta_Boxes\\Member',
-                'sc_member',
+                'swimclma_member',
             ],
             [
-                'sc_group_details',
+                'swimclma_group_details',
                 __( 'Group Details',       'swim-club-manager' ),
                 'Meta_Boxes\\Group',
-                'sc_group',
+                'swimclma_group',
             ],
             [
-                'sc_competition_details',
+                'swimclma_competition_details',
                 __( 'Competition Details', 'swim-club-manager' ),
                 'Meta_Boxes\\Competition',
-                'sc_competition',
+                'swimclma_competition',
             ],
             [
-                'sc_equipment_details',
+                'swimclma_equipment_details',
                 __( 'Club Equipment Details', 'swim-club-manager' ),
                 'Meta_Boxes\\Equipment',
-                'sc_equipment',
+                'swimclma_equipment',
             ],
         ];
 
@@ -171,17 +171,17 @@ class Admin {
     public function save_meta_boxes( int $post_id, \WP_Post $post ): void {
         if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )   return;
         if ( wp_is_post_revision( $post_id ) )                  return;
-        if ( ! isset( $_POST['sc_meta_nonce'] ) )               return;
+        if ( ! isset( $_POST['swimclma_meta_nonce'] ) )               return;
         if ( ! wp_verify_nonce(
-            sanitize_key( $_POST['sc_meta_nonce'] ),
-            'sc_save_meta_' . $post_id
+            sanitize_key( $_POST['swimclma_meta_nonce'] ),
+            'swimclma_save_meta_' . $post_id
         ) ) return;
 
         $map = [
-            'sc_member'      => 'SwimClub\\Admin\\Meta_Boxes\\Member',
-            'sc_group'       => 'SwimClub\\Admin\\Meta_Boxes\\Group',
-            'sc_competition' => 'SwimClub\\Admin\\Meta_Boxes\\Competition',
-            'sc_equipment'   => 'SwimClub\\Admin\\Meta_Boxes\\Equipment',
+            'swimclma_member'      => 'SwimClub\\Admin\\Meta_Boxes\\Member',
+            'swimclma_group'       => 'SwimClub\\Admin\\Meta_Boxes\\Group',
+            'swimclma_competition' => 'SwimClub\\Admin\\Meta_Boxes\\Competition',
+            'swimclma_equipment'   => 'SwimClub\\Admin\\Meta_Boxes\\Equipment',
         ];
 
         if ( isset( $map[ $post->post_type ] ) ) {
@@ -196,7 +196,7 @@ class Admin {
             [
                 '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::MENU_SLUG ) ) . '">'
                 . esc_html__( 'Dashboard', 'swim-club-manager' ) . '</a>',
-                '<a href="' . esc_url( admin_url( 'admin.php?page=sc-settings' ) ) . '">'
+                '<a href="' . esc_url( admin_url( 'admin.php?page=swimclma-settings' ) ) . '">'
                 . esc_html__( 'Settings', 'swim-club-manager' ) . '</a>',
             ],
             $links
@@ -213,6 +213,6 @@ class Admin {
     }
 
     private function is_plugin_page( string $hook ): bool {
-        return str_contains( $hook, 'sc-' ) || str_contains( $hook, 'sc_' );
+        return str_contains( $hook, 'swimclma-' );
     }
 }

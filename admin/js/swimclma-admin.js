@@ -46,7 +46,7 @@
 
         // Generic photo preview on file select — used by both the Member and
         // Club Equipment forms (never both present on the same page).
-        var scPhotoInput = document.getElementById( 'sc_photo' );
+        var scPhotoInput = document.getElementById( 'swimclma_photo' );
         var scPhotoPreview = document.getElementById( 'sc-photo-preview' );
         if ( scPhotoInput && scPhotoPreview ) {
             scPhotoInput.addEventListener( 'change', function () {
@@ -83,8 +83,8 @@
             labelEl.textContent = h ? h + 'h ' + ( m ? m + 'min' : '' ) : m + 'min';
         }
 
-        var wdStart = document.getElementById( 'sc_time_start' );
-        var wdEnd   = document.getElementById( 'sc_time_end' );
+        var wdStart = document.getElementById( 'swimclma_time_start' );
+        var wdEnd   = document.getElementById( 'swimclma_time_end' );
         var wdDur   = document.getElementById( 'sc-duration' );
         if ( wdStart && wdEnd ) {
             wdStart.addEventListener( 'change', function () { calcDuration( wdStart, wdEnd, wdDur ); } );
@@ -92,8 +92,8 @@
             calcDuration( wdStart, wdEnd, wdDur );
         }
 
-        var satStart = document.getElementById( 'sc_time_sat_start' );
-        var satEnd   = document.getElementById( 'sc_time_sat_end' );
+        var satStart = document.getElementById( 'swimclma_time_sat_start' );
+        var satEnd   = document.getElementById( 'swimclma_time_sat_end' );
         var satDur   = document.getElementById( 'sc-sat-duration' );
         if ( satStart && satEnd ) {
             satStart.addEventListener( 'change', function () { calcDuration( satStart, satEnd, satDur ); } );
@@ -101,13 +101,13 @@
             calcDuration( satStart, satEnd, satDur );
         }
 
-        var amCheckbox = document.getElementById( 'sc_has_morning' );
+        var amCheckbox = document.getElementById( 'swimclma_has_morning' );
         var amRows     = document.querySelectorAll( '.sc-am-section' );
-        var amStart    = document.getElementById( 'sc_time_am_start' );
-        var amEnd      = document.getElementById( 'sc_time_am_end' );
+        var amStart    = document.getElementById( 'swimclma_time_am_start' );
+        var amEnd      = document.getElementById( 'swimclma_time_am_end' );
         var amDur      = document.getElementById( 'sc-am-duration' );
-        var amPmStart  = document.getElementById( 'sc_time_am_pm_start' );
-        var amPmEnd    = document.getElementById( 'sc_time_am_pm_end' );
+        var amPmStart  = document.getElementById( 'swimclma_time_am_pm_start' );
+        var amPmEnd    = document.getElementById( 'swimclma_time_am_pm_end' );
         var amPmDur    = document.getElementById( 'sc-am-pm-duration' );
 
         if ( amStart && amEnd ) {
@@ -127,18 +127,18 @@
                 if ( ! show ) {
                     [ amStart, amEnd, amPmStart, amPmEnd ].forEach( function ( el ) { if ( el ) { el.value = ''; } } );
                     [ amDur, amPmDur ].forEach( function ( el ) { if ( el ) { el.textContent = ''; } } );
-                    document.querySelectorAll( 'input[name="_sc_days_am[]"]' ).forEach( function ( cb ) { cb.checked = false; } );
+                    document.querySelectorAll( 'input[name="_swimclma_days_am[]"]' ).forEach( function ( cb ) { cb.checked = false; } );
                 }
             } );
         }
 
-        document.querySelectorAll( 'input[name="_sc_days_am[]"]' ).forEach( function ( cb ) {
+        document.querySelectorAll( 'input[name="_swimclma_days_am[]"]' ).forEach( function ( cb ) {
             cb.addEventListener( 'change', function () {
                 cb.closest( 'label' ).classList.toggle( 'sc-day-am-label--active', cb.checked );
             } );
         } );
 
-        var satCheckbox = document.querySelector( 'input[name="_sc_days[]"][value="sat"]' );
+        var satCheckbox = document.querySelector( 'input[name="_swimclma_days[]"][value="sat"]' );
         var satRow      = document.getElementById( 'sc-sat-time-row' );
         var wdLabel     = document.getElementById( 'sc-time-label' );
 
@@ -146,8 +146,8 @@
             if ( ! satRow || ! satCheckbox ) { return; }
             var checked = satCheckbox.checked;
             satRow.style.display = checked ? '' : 'none';
-            if ( wdLabel && window.scData ) {
-                wdLabel.textContent = checked ? scData.i18n.weekdayTime : scData.i18n.time;
+            if ( wdLabel && window.swimclmaData ) {
+                wdLabel.textContent = checked ? swimclmaData.i18n.weekdayTime : swimclmaData.i18n.time;
             }
             if ( ! checked && satStart && satEnd ) {
                 satStart.value = '';
@@ -163,7 +163,7 @@
 
     // ── Member form ───────────────────────────────────────────────────────────
     function initMemberForm() {
-        var cb  = document.getElementById( 'sc_is_contestant' );
+        var cb  = document.getElementById( 'swimclma_is_contestant' );
         var row = document.getElementById( 'sc-pristupnica-row' );
         if ( cb && row ) {
             cb.addEventListener( 'change', function () {
@@ -171,16 +171,16 @@
             } );
         }
 
-        var dobInput = document.getElementById( 'sc_dob' );
+        var dobInput = document.getElementById( 'swimclma_dob' );
         var ageSpan  = document.getElementById( 'sc-age-display' );
         function updateAge() {
-            if ( ! dobInput || ! dobInput.value || ! ageSpan || ! window.scData ) { return; }
+            if ( ! dobInput || ! dobInput.value || ! ageSpan || ! window.swimclmaData ) { return; }
             var dob  = new Date( dobInput.value );
             var now  = new Date();
             var age  = now.getFullYear() - dob.getFullYear();
             var diff = now.getMonth() - dob.getMonth();
             if ( diff < 0 || ( diff === 0 && now.getDate() < dob.getDate() ) ) { age--; }
-            ageSpan.textContent = age >= 0 ? '(' + age + ' ' + scData.i18n.yearsOld + ')' : '';
+            ageSpan.textContent = age >= 0 ? '(' + age + ' ' + swimclmaData.i18n.yearsOld + ')' : '';
         }
         if ( dobInput ) {
             dobInput.addEventListener( 'change', updateAge );
@@ -217,8 +217,8 @@
 
         var fees        = scCompetitionData.fees || {};
         var poolLengths = scCompetitionData.poolLengths || {};
-        var sel         = document.getElementById( 'sc_entry_competition' );
-        var feeIn       = document.getElementById( 'sc_entry_fee' );
+        var sel         = document.getElementById( 'swimclma_entry_competition' );
+        var feeIn       = document.getElementById( 'swimclma_entry_fee' );
         if ( sel && feeIn ) {
             sel.addEventListener( 'change', function () {
                 var fee = fees[ this.value ];
@@ -238,12 +238,12 @@
                 e.preventDefault();
                 var data = JSON.parse( this.getAttribute( 'data-entry' ) );
 
-                form.querySelector( '#sc_entry_competition' ).value  = data.competition_id;
-                form.querySelector( '#sc_entry_consent' ).checked    = !! data.consent;
-                form.querySelector( '#sc_entry_consent_date' ).value = data.consent_date || '';
-                form.querySelector( '#sc_entry_fee' ).value          = data.fee_amount || '';
-                form.querySelector( '#sc_entry_payment_date' ).value = data.payment_date || '';
-                form.querySelector( '#sc_entry_notes' ).value        = data.notes || '';
+                form.querySelector( '#swimclma_entry_competition' ).value  = data.competition_id;
+                form.querySelector( '#swimclma_entry_consent' ).checked    = !! data.consent;
+                form.querySelector( '#swimclma_entry_consent_date' ).value = data.consent_date || '';
+                form.querySelector( '#swimclma_entry_fee' ).value          = data.fee_amount || '';
+                form.querySelector( '#swimclma_entry_payment_date' ).value = data.payment_date || '';
+                form.querySelector( '#swimclma_entry_notes' ).value        = data.notes || '';
 
                 form.querySelectorAll( 'input[name="fee_status"]' ).forEach( function ( radio ) {
                     radio.checked = ( radio.value === data.fee_status );
@@ -281,16 +281,16 @@
     // ── Club Equipment form ──────────────────────────────────────────────────
     function initEquipmentForm() {
         var sizeListsEl = document.getElementById( 'sc-stock-by-size' );
-        if ( ! sizeListsEl || ! window.scData || ! scData.equipmentSizes ) { return; }
+        if ( ! sizeListsEl || ! window.swimclmaData || ! swimclmaData.equipmentSizes ) { return; }
 
-        var sizeLists     = scData.equipmentSizes;
+        var sizeLists     = swimclmaData.equipmentSizes;
         var stockWrap     = document.getElementById( 'sc-stock-by-size' );
         var stockRows     = document.getElementById( 'sc-stock-rows' );
         var totalsDisplay = document.getElementById( 'sc-stock-totals-display' );
         var singleRows    = document.querySelectorAll( '.sc-stock-single-row' );
         var totalsRow     = document.querySelector( '.sc-stock-totals-row' );
         var typeRadios    = document.querySelectorAll( '.sc-size-type-radio' );
-        var yearsSuffix   = ' ' + scData.i18n.years;
+        var yearsSuffix   = ' ' + swimclmaData.i18n.years;
 
         function recomputeTotals() {
             if ( ! totalsDisplay ) { return; }
@@ -299,7 +299,7 @@
                 var q = tr.querySelector( 'input[name$="[qty]"]' );
                 qty += q ? ( parseInt( q.value, 10 ) || 0 ) : 0;
             } );
-            totalsDisplay.textContent = qty + ' ' + scData.i18n.total;
+            totalsDisplay.textContent = qty + ' ' + swimclmaData.i18n.total;
         }
 
         function buildStockRows( type ) {
@@ -309,7 +309,7 @@
                 var label = list[ slug ] + ( type === 'kids' ? yearsSuffix : '' );
                 var tr = document.createElement( 'tr' );
                 tr.innerHTML = '<td>' + label + '</td>'
-                    + '<td><input type="number" min="0" step="1" class="small-text" name="_sc_size_stock[' + slug + '][qty]" value="0"></td>';
+                    + '<td><input type="number" min="0" step="1" class="small-text" name="_swimclma_size_stock[' + slug + '][qty]" value="0"></td>';
                 stockRows.appendChild( tr );
             } );
             stockRows.addEventListener( 'input', recomputeTotals );

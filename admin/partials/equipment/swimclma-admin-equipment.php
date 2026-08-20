@@ -19,12 +19,12 @@ function swim_club_manager_render_equipment(): void {
 // Read-only page (filters/pagination/tabs only); result intentionally unused —
 // satisfies Plugin Check's NonceVerification.Recommended sniff without gating
 // a real action, since there's nothing state-changing here to protect.
-wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
 
 // ── Routing ───────────────────────────────────────────────────────────────────
 $action       = isset( $_GET['action'] ) ? sanitize_key( $_GET['action'] ) : 'list';
 $equipment_id = isset( $_GET['id'] )     ? absint( $_GET['id'] )           : 0;
-$list_url     = admin_url( 'admin.php?page=sc-equipment' );
+$list_url     = admin_url( 'admin.php?page=swimclma-equipment' );
 $is_form      = in_array( $action, [ 'new', 'edit' ], true );
 
 // ── Load equipment data for edit ──────────────────────────────────────────────
@@ -32,7 +32,7 @@ $equipment = null;
 $meta      = [];
 if ( 'edit' === $action && $equipment_id ) {
     $equipment = get_post( $equipment_id );
-    if ( ! $equipment || 'sc_equipment' !== $equipment->post_type ) {
+    if ( ! $equipment || 'swimclma_equipment' !== $equipment->post_type ) {
         $action  = 'list';
         $is_form = false;
     } else {
@@ -71,12 +71,12 @@ $size_type_labels = [
     'kids'  => __( 'Kids',      'swim-club-manager' ),
 ];
 ?>
-<div class="wrap sc-admin">
+<div class="wrap swimclma-admin">
 
     <h1 class="wp-heading-inline"><?php esc_html_e( 'Club Equipment', 'swim-club-manager' ); ?></h1>
 
     <?php if ( ! $is_form ) : ?>
-        <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-equipment&action=new' ) ); ?>"
+        <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-equipment&action=new' ) ); ?>"
            class="page-title-action">
             <?php esc_html_e( 'Add Club Equipment', 'swim-club-manager' ); ?>
         </a>
@@ -101,10 +101,10 @@ $size_type_labels = [
 
     <?php
         $is_edit    = ( 'edit' === $action && $equipment instanceof \WP_Post );
-        $cur_cond   = ( $meta['_sc_condition'] ?? '' ) ?: 'good';
-        $cur_status = ( $meta['_sc_status'] ?? '' ) ?: 'active';
+        $cur_cond   = ( $meta['_swimclma_condition'] ?? '' ) ?: 'good';
+        $cur_status = ( $meta['_swimclma_status'] ?? '' ) ?: 'active';
 
-        $photo_id  = (int) ( $meta['_sc_photo_id'] ?? 0 );
+        $photo_id  = (int) ( $meta['_swimclma_photo_id'] ?? 0 );
         $photo_url = $photo_id ? wp_get_attachment_image_url( $photo_id, [ 96, 96 ] ) : '';
     ?>
 
@@ -117,8 +117,8 @@ $size_type_labels = [
           action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
           class="sc-member-form">
 
-        <?php wp_nonce_field( 'sc_save_equipment', 'sc_equipment_nonce' ); ?>
-        <input type="hidden" name="action"       value="sc_save_equipment">
+        <?php wp_nonce_field( 'swimclma_save_equipment', 'swimclma_equipment_nonce' ); ?>
+        <input type="hidden" name="action"       value="swimclma_save_equipment">
         <input type="hidden" name="equipment_id" value="<?php echo esc_attr( $equipment_id ); ?>">
 
         <?php /* ── Photo ─────────────────────────────────────────────────── */ ?>
@@ -134,10 +134,10 @@ $size_type_labels = [
                           id="sc-photo-placeholder"></span>
                 <?php endif; ?>
             </div>
-            <label class="button" for="sc_photo" style="cursor:pointer;">
+            <label class="button" for="swimclma_photo" style="cursor:pointer;">
                 <?php esc_html_e( 'Choose photo', 'swim-club-manager' ); ?>
             </label>
-            <input type="file" id="sc_photo" name="sc_photo" accept="image/*" style="display:none;">
+            <input type="file" id="swimclma_photo" name="swimclma_photo" accept="image/*" style="display:none;">
             <p class="description"><?php esc_html_e( 'JPEG or PNG, max 5 MB.', 'swim-club-manager' ); ?></p>
         </div>
 
@@ -146,22 +146,22 @@ $size_type_labels = [
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">
-                    <label for="sc_name">
+                    <label for="swimclma_name">
                         <?php esc_html_e( 'Name', 'swim-club-manager' ); ?>
                         <span aria-hidden="true" style="color:#b32d2e;">*</span>
                     </label>
                 </th>
                 <td>
-                    <input type="text" id="sc_name" name="sc_name"
+                    <input type="text" id="swimclma_name" name="swimclma_name"
                            value="<?php echo esc_attr( $equipment ? $equipment->post_title : '' ); ?>"
                            class="large-text" required>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_category"><?php esc_html_e( 'Category', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_category"><?php esc_html_e( 'Category', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_category" name="_sc_category"
-                           value="<?php echo esc_attr( $meta['_sc_category'] ?? '' ); ?>"
+                    <input type="text" id="swimclma_category" name="_swimclma_category"
+                           value="<?php echo esc_attr( $meta['_swimclma_category'] ?? '' ); ?>"
                            class="regular-text" list="sc-category-suggestions"
                            placeholder="<?php esc_attr_e( 'e.g. Fins, Goggles, Kickboards', 'swim-club-manager' ); ?>">
                     <datalist id="sc-category-suggestions">
@@ -178,8 +178,8 @@ $size_type_labels = [
                 <th scope="row"><?php esc_html_e( 'Sizing', 'swim-club-manager' ); ?></th>
                 <td>
                     <?php
-                        $cur_size_type = $meta['_sc_size_type'] ?? '';
-                        $size_stock    = $meta['_sc_size_stock'] ?? [];
+                        $cur_size_type = $meta['_swimclma_size_type'] ?? '';
+                        $size_stock    = $meta['_swimclma_size_stock'] ?? [];
                         $size_stock    = is_array( $size_stock ) ? $size_stock : [];
                         $size_lists    = [
                             'adult' => \SwimClub\PostTypes\Equipment::ADULT_SIZES,
@@ -188,7 +188,7 @@ $size_type_labels = [
                     ?>
                     <?php foreach ( $size_type_labels as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
-                            <input type="radio" name="_sc_size_type" value="<?php echo esc_attr( $slug ); ?>"
+                            <input type="radio" name="_swimclma_size_type" value="<?php echo esc_attr( $slug ); ?>"
                                    class="sc-size-type-radio" <?php checked( $cur_size_type, $slug ); ?>>
                             <?php echo esc_html( $label ); ?>
                         </label>
@@ -201,7 +201,7 @@ $size_type_labels = [
                 <td>
                     <?php foreach ( $condition_labels as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
-                            <input type="radio" name="_sc_condition" value="<?php echo esc_attr( $slug ); ?>"
+                            <input type="radio" name="_swimclma_condition" value="<?php echo esc_attr( $slug ); ?>"
                                    <?php checked( $cur_cond, $slug ); ?>>
                             <?php echo esc_html( $label ); ?>
                         </label>
@@ -213,7 +213,7 @@ $size_type_labels = [
                 <td>
                     <?php foreach ( $status_labels as $slug => $label ) : ?>
                         <label style="margin-right:16px;">
-                            <input type="radio" name="_sc_status" value="<?php echo esc_attr( $slug ); ?>"
+                            <input type="radio" name="_swimclma_status" value="<?php echo esc_attr( $slug ); ?>"
                                    <?php checked( $cur_status, $slug ); ?>>
                             <?php echo esc_html( $label ); ?>
                         </label>
@@ -243,7 +243,7 @@ $size_type_labels = [
                             <td><?php echo esc_html( \SwimClub\PostTypes\Equipment::size_label( $cur_size_type, $slug ) ); ?></td>
                             <td>
                                 <input type="number" min="0" step="1" class="small-text"
-                                       name="_sc_size_stock[<?php echo esc_attr( $slug ); ?>][qty]"
+                                       name="_swimclma_size_stock[<?php echo esc_attr( $slug ); ?>][qty]"
                                        value="<?php echo esc_attr( $row['qty'] ?? 0 ); ?>">
                             </td>
                         </tr>
@@ -256,10 +256,10 @@ $size_type_labels = [
 
         <table class="form-table" role="presentation">
             <tr class="sc-stock-single-row" style="<?php echo $cur_size_type ? 'display:none;' : ''; ?>">
-                <th scope="row"><label for="sc_quantity"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_quantity"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="number" id="sc_quantity" name="_sc_quantity" min="0" step="1"
-                           value="<?php echo esc_attr( $meta['_sc_quantity'] ?? '' ); ?>"
+                    <input type="number" id="swimclma_quantity" name="_swimclma_quantity" min="0" step="1"
+                           value="<?php echo esc_attr( $meta['_swimclma_quantity'] ?? '' ); ?>"
                            class="small-text">
                 </td>
             </tr>
@@ -279,25 +279,25 @@ $size_type_labels = [
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_price"><?php esc_html_e( 'Price (EUR)', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_price"><?php esc_html_e( 'Price (EUR)', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="text" id="sc_price" name="_sc_price"
-                           value="<?php echo esc_attr( $meta['_sc_price'] ?? '' ); ?>"
+                    <input type="text" id="swimclma_price" name="_swimclma_price"
+                           value="<?php echo esc_attr( $meta['_swimclma_price'] ?? '' ); ?>"
                            class="regular-text" placeholder="0.00">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_purchase_date"><?php esc_html_e( 'Purchase Date', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_purchase_date"><?php esc_html_e( 'Purchase Date', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <input type="date" id="sc_purchase_date" name="_sc_purchase_date"
-                           value="<?php echo esc_attr( $meta['_sc_purchase_date'] ?? '' ); ?>">
+                    <input type="date" id="swimclma_purchase_date" name="_swimclma_purchase_date"
+                           value="<?php echo esc_attr( $meta['_swimclma_purchase_date'] ?? '' ); ?>">
                 </td>
             </tr>
             <tr>
-                <th scope="row"><label for="sc_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_notes"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></label></th>
                 <td>
-                    <textarea id="sc_notes" name="_sc_notes" rows="4"
-                              class="large-text"><?php echo esc_textarea( $meta['_sc_notes'] ?? '' ); ?></textarea>
+                    <textarea id="swimclma_notes" name="_swimclma_notes" rows="4"
+                              class="large-text"><?php echo esc_textarea( $meta['_swimclma_notes'] ?? '' ); ?></textarea>
                 </td>
             </tr>
         </table>
@@ -325,7 +325,7 @@ $size_type_labels = [
         $filter_status    = isset( $_GET['filter_status'] )    ? sanitize_key( $_GET['filter_status'] )        : '';
 
         $query_args = [
-            'post_type'      => 'sc_equipment',
+            'post_type'      => 'swimclma_equipment',
             'posts_per_page' => -1,
             'post_status'    => 'publish',
             'orderby'        => 'title',
@@ -336,19 +336,19 @@ $size_type_labels = [
         }
         $mq = [];
         if ( $filter_category ) {
-            $mq[] = [ 'key' => '_sc_category', 'value' => $filter_category ];
+            $mq[] = [ 'key' => '_swimclma_category', 'value' => $filter_category ];
         }
         if ( $filter_condition ) {
-            $mq[] = [ 'key' => '_sc_condition', 'value' => $filter_condition ];
+            $mq[] = [ 'key' => '_swimclma_condition', 'value' => $filter_condition ];
         }
         if ( $filter_status ) {
-            // Items saved before the status field existed have no _sc_status row and default to active.
+            // Items saved before the status field existed have no _swimclma_status row and default to active.
             $mq[] = 'active' === $filter_status
                 ? [ 'relation' => 'OR',
-                    [ 'key' => '_sc_status', 'compare' => 'NOT EXISTS' ],
-                    [ 'key' => '_sc_status', 'value' => 'active' ],
+                    [ 'key' => '_swimclma_status', 'compare' => 'NOT EXISTS' ],
+                    [ 'key' => '_swimclma_status', 'value' => 'active' ],
                   ]
-                : [ 'key' => '_sc_status', 'value' => 'inactive' ];
+                : [ 'key' => '_swimclma_status', 'value' => 'inactive' ];
         }
         if ( $mq ) {
             $query_args['meta_query'] = $mq;
@@ -365,12 +365,12 @@ $size_type_labels = [
         // Distinct categories currently in use, for the filter dropdown.
         $all_categories = [];
         foreach ( get_posts( [
-            'post_type'      => 'sc_equipment',
+            'post_type'      => 'swimclma_equipment',
             'posts_per_page' => -1,
             'post_status'    => 'publish',
             'fields'         => 'ids',
         ] ) as $pid ) {
-            $cat = get_post_meta( $pid, '_sc_category', true );
+            $cat = get_post_meta( $pid, '_swimclma_category', true );
             if ( $cat && ! in_array( $cat, $all_categories, true ) ) {
                 $all_categories[] = $cat;
             }
@@ -381,7 +381,7 @@ $size_type_labels = [
     <?php /* ── Filter bar ─────────────────────────────────────────────────── */ ?>
     <form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>"
           style="margin:12px 0 4px;">
-        <input type="hidden" name="page" value="sc-equipment">
+        <input type="hidden" name="page" value="swimclma-equipment">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input type="search" name="s"
                    placeholder="<?php esc_attr_e( 'Search by name…', 'swim-club-manager' ); ?>"
@@ -455,7 +455,7 @@ $size_type_labels = [
                     : esc_html__( 'No club equipment yet.', 'swim-club-manager' ); ?>
             </p>
             <?php if ( ! $is_filtered ) : ?>
-                <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-equipment&action=new' ) ); ?>"
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-equipment&action=new' ) ); ?>"
                    class="button button-primary">
                     <?php esc_html_e( 'Add your first club equipment item', 'swim-club-manager' ); ?>
                 </a>
@@ -464,7 +464,7 @@ $size_type_labels = [
 
     <?php else : ?>
 
-        <table class="wp-list-table widefat fixed striped sc-equipment-table">
+        <table class="wp-list-table widefat fixed striped swimclma-equipment-table">
             <thead>
                 <tr>
                     <th style="width:52px;"></th>
@@ -481,17 +481,17 @@ $size_type_labels = [
             </thead>
             <tbody>
                 <?php foreach ( $items as $item ) :
-                    $category      = get_post_meta( $item->ID, '_sc_category',      true );
-                    $price         = get_post_meta( $item->ID, '_sc_price',         true );
-                    $quantity      = get_post_meta( $item->ID, '_sc_quantity',      true );
-                    $condition     = get_post_meta( $item->ID, '_sc_condition',     true ) ?: 'good';
-                    $status        = get_post_meta( $item->ID, '_sc_status',        true ) ?: 'active';
-                    $purchase_date = get_post_meta( $item->ID, '_sc_purchase_date', true );
-                    $notes         = get_post_meta( $item->ID, '_sc_notes',         true );
-                    $photo_id      = (int) get_post_meta( $item->ID, '_sc_photo_id', true );
+                    $category      = get_post_meta( $item->ID, '_swimclma_category',      true );
+                    $price         = get_post_meta( $item->ID, '_swimclma_price',         true );
+                    $quantity      = get_post_meta( $item->ID, '_swimclma_quantity',      true );
+                    $condition     = get_post_meta( $item->ID, '_swimclma_condition',     true ) ?: 'good';
+                    $status        = get_post_meta( $item->ID, '_swimclma_status',        true ) ?: 'active';
+                    $purchase_date = get_post_meta( $item->ID, '_swimclma_purchase_date', true );
+                    $notes         = get_post_meta( $item->ID, '_swimclma_notes',         true );
+                    $photo_id      = (int) get_post_meta( $item->ID, '_swimclma_photo_id', true );
                     $photo_url     = $photo_id ? wp_get_attachment_image_url( $photo_id, [ 40, 40 ] ) : '';
-                    $size_type     = get_post_meta( $item->ID, '_sc_size_type',  true );
-                    $size_stock    = get_post_meta( $item->ID, '_sc_size_stock', true );
+                    $size_type     = get_post_meta( $item->ID, '_swimclma_size_type',  true );
+                    $size_stock    = get_post_meta( $item->ID, '_swimclma_size_stock', true );
                     $size_stock    = is_array( $size_stock ) ? $size_stock : [];
                     $size_display  = \SwimClub\PostTypes\Equipment::size_type_label( $size_type );
                     $size_tooltip  = '';
@@ -504,10 +504,10 @@ $size_type_labels = [
                         $size_tooltip = implode( '  ', $parts );
                     }
 
-                    $edit_url = admin_url( "admin.php?page=sc-equipment&action=edit&id={$item->ID}" );
+                    $edit_url = admin_url( "admin.php?page=swimclma-equipment&action=edit&id={$item->ID}" );
                     $del_url  = wp_nonce_url(
-                        admin_url( "admin-post.php?action=sc_delete_equipment&id={$item->ID}" ),
-                        'sc_delete_equipment_' . $item->ID
+                        admin_url( "admin-post.php?action=swimclma_delete_equipment&id={$item->ID}" ),
+                        'swimclma_delete_equipment_' . $item->ID
                     );
                 ?>
                 <tr>

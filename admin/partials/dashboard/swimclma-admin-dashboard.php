@@ -18,30 +18,30 @@ function swim_club_manager_render_dashboard(): void {
 
 // ── Stats ─────────────────────────────────────────────────────────────────────
 
-$total_members  = (int) wp_count_posts( 'sc_member' )->publish;
-$total_groups   = (int) wp_count_posts( 'sc_group' )->publish;
-$active_season  = get_option( 'sc_active_season', '2025-26' );
-$club_name      = get_option( 'sc_club_name', '' );
+$total_members  = (int) wp_count_posts( 'swimclma_member' )->publish;
+$total_groups   = (int) wp_count_posts( 'swimclma_group' )->publish;
+$active_season  = get_option( 'swimclma_active_season', '2025-26' );
+$club_name      = get_option( 'swimclma_club_name', '' );
 
 $active_members = count( get_posts( [
-    'post_type'      => 'sc_member',
+    'post_type'      => 'swimclma_member',
     'posts_per_page' => -1,
     'post_status'    => 'publish',
-    'meta_query'     => [ [ 'key' => '_sc_status', 'value' => 'active' ] ],
+    'meta_query'     => [ [ 'key' => '_swimclma_status', 'value' => 'active' ] ],
     'fields'         => 'ids',
 ] ) );
 
-// Today's groups — match day abbreviation against _sc_days meta.
+// Today's groups — match day abbreviation against _swimclma_days meta.
 $today_slug   = strtolower( wp_date( 'D' ) ); // mon, tue, …
 $today_groups = get_posts( [
-    'post_type'      => 'sc_group',
+    'post_type'      => 'swimclma_group',
     'posts_per_page' => -1,
     'post_status'    => 'publish',
     'orderby'        => 'meta_value',
-    'meta_key'       => '_sc_time_start',
+    'meta_key'       => '_swimclma_time_start',
     'order'          => 'ASC',
     'meta_query'     => [ [
-        'key'     => '_sc_days',
+        'key'     => '_swimclma_days',
         'value'   => $today_slug,
         'compare' => 'LIKE',
     ] ],
@@ -56,7 +56,7 @@ if ( $has_groups && $has_members ) {
 }
 ?>
 
-<div class="wrap sc-admin sc-dash">
+<div class="wrap swimclma-admin sc-dash">
 
     <?php /* ── HERO ──────────────────────────────────────────────────────── */ ?>
     <div class="sc-dash__hero">
@@ -88,19 +88,19 @@ if ( $has_groups && $has_members ) {
 
     <?php /* ── STAT CARDS ──────────────────────────────────────────────── */ ?>
     <div class="sc-dash__stats">
-        <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members' ) ); ?>" class="sc-dash__stat">
+        <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members' ) ); ?>" class="sc-dash__stat">
             <span class="sc-dash__stat-number"><?php echo esc_html( $total_members ); ?></span>
             <span class="sc-dash__stat-label"><?php esc_html_e( 'Total Members', 'swim-club-manager' ); ?></span>
         </a>
-        <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members' ) ); ?>" class="sc-dash__stat">
+        <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members' ) ); ?>" class="sc-dash__stat">
             <span class="sc-dash__stat-number sc-dash__stat-number--green"><?php echo esc_html( $active_members ); ?></span>
             <span class="sc-dash__stat-label"><?php esc_html_e( 'Active Members', 'swim-club-manager' ); ?></span>
         </a>
-        <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups' ) ); ?>" class="sc-dash__stat">
+        <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-groups' ) ); ?>" class="sc-dash__stat">
             <span class="sc-dash__stat-number"><?php echo esc_html( $total_groups ); ?></span>
             <span class="sc-dash__stat-label"><?php esc_html_e( 'Training Groups', 'swim-club-manager' ); ?></span>
         </a>
-        <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-attendance' ) ); ?>" class="sc-dash__stat">
+        <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-attendance' ) ); ?>" class="sc-dash__stat">
             <span class="sc-dash__stat-number"><?php echo esc_html( count( $today_groups ) ); ?></span>
             <span class="sc-dash__stat-label"><?php esc_html_e( "Today's Sessions", 'swim-club-manager' ); ?></span>
         </a>
@@ -123,19 +123,19 @@ if ( $has_groups && $has_members ) {
                 <?php else : ?>
                     <ul class="sc-dash__sessions">
                         <?php foreach ( $today_groups as $g ) :
-                            $t_start      = get_post_meta( $g->ID, '_sc_time_start', true );
-                            $t_end        = get_post_meta( $g->ID, '_sc_time_end',   true );
-                            $trainer      = get_post_meta( $g->ID, '_sc_trainer',    true );
-                            $location     = get_post_meta( $g->ID, '_sc_location',   true );
+                            $t_start      = get_post_meta( $g->ID, '_swimclma_time_start', true );
+                            $t_end        = get_post_meta( $g->ID, '_swimclma_time_end',   true );
+                            $trainer      = get_post_meta( $g->ID, '_swimclma_trainer',    true );
+                            $location     = get_post_meta( $g->ID, '_swimclma_location',   true );
                             $member_count = count( get_posts( [
-                                'post_type'      => 'sc_member',
+                                'post_type'      => 'swimclma_member',
                                 'posts_per_page' => -1,
                                 'post_status'    => 'publish',
-                                'meta_query'     => [ [ 'key' => '_sc_group_id', 'value' => $g->ID, 'type' => 'NUMERIC' ] ],
+                                'meta_query'     => [ [ 'key' => '_swimclma_group_id', 'value' => $g->ID, 'type' => 'NUMERIC' ] ],
                                 'fields'         => 'ids',
                             ] ) );
                             $att_url = add_query_arg(
-                                [ 'page' => 'sc-attendance', 'group_id' => $g->ID, 'date' => wp_date( 'Y-m-d' ) ],
+                                [ 'page' => 'swimclma-attendance', 'group_id' => $g->ID, 'date' => wp_date( 'Y-m-d' ) ],
                                 admin_url( 'admin.php' )
                             );
                         ?>
@@ -180,27 +180,27 @@ if ( $has_groups && $has_members ) {
             <div class="sc-dash__box">
                 <h2 class="sc-dash__box-title"><?php esc_html_e( 'Quick Actions', 'swim-club-manager' ); ?></h2>
                 <div class="sc-dash__actions">
-                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members&action=new' ) ); ?>" class="sc-dash__action">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members&action=new' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-plus-alt2"></span>
                         <?php esc_html_e( 'Add Member', 'swim-club-manager' ); ?>
                     </a>
-                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-attendance' ) ); ?>" class="sc-dash__action">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-attendance' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-yes-alt"></span>
                         <?php esc_html_e( 'Record Attendance', 'swim-club-manager' ); ?>
                     </a>
-                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups&action=new' ) ); ?>" class="sc-dash__action">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-groups&action=new' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-groups"></span>
                         <?php esc_html_e( 'Add Group', 'swim-club-manager' ); ?>
                     </a>
-                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members' ) ); ?>" class="sc-dash__action">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-list-view"></span>
                         <?php esc_html_e( 'All Members', 'swim-club-manager' ); ?>
                     </a>
-                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups' ) ); ?>" class="sc-dash__action">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-groups' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-calendar-alt"></span>
                         <?php esc_html_e( 'All Groups', 'swim-club-manager' ); ?>
                     </a>
-                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-settings' ) ); ?>" class="sc-dash__action">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-settings' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-admin-settings"></span>
                         <?php esc_html_e( 'Settings', 'swim-club-manager' ); ?>
                     </a>
@@ -229,7 +229,7 @@ if ( $has_groups && $has_members ) {
                                 echo esc_html( sprintf( __( '%d groups created', 'swim-club-manager' ), $total_groups ) );
                                 ?>
                             <?php else : ?>
-                                <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-groups&action=new' ) ); ?>">
+                                <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-groups&action=new' ) ); ?>">
                                     <?php esc_html_e( 'Create your first training group', 'swim-club-manager' ); ?>
                                 </a>
                             <?php endif; ?>
@@ -244,7 +244,7 @@ if ( $has_groups && $has_members ) {
                                 echo esc_html( sprintf( __( '%d members added', 'swim-club-manager' ), $total_members ) );
                                 ?>
                             <?php else : ?>
-                                <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-members&action=new' ) ); ?>">
+                                <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members&action=new' ) ); ?>">
                                     <?php esc_html_e( 'Add your first member', 'swim-club-manager' ); ?>
                                 </a>
                             <?php endif; ?>
@@ -256,7 +256,7 @@ if ( $has_groups && $has_members ) {
                             <?php if ( $has_attended ) : ?>
                                 <?php esc_html_e( 'Attendance recorded', 'swim-club-manager' ); ?>
                             <?php else : ?>
-                                <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-attendance' ) ); ?>">
+                                <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-attendance' ) ); ?>">
                                     <?php esc_html_e( 'Record first attendance', 'swim-club-manager' ); ?>
                                 </a>
                             <?php endif; ?>
@@ -287,7 +287,7 @@ if ( $has_groups && $has_members ) {
                     </li>
                 </ul>
                 <p style="margin-top:12px;">
-                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=sc-settings' ) ); ?>" class="button button-secondary button-small">
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-settings' ) ); ?>" class="button button-secondary button-small">
                         <?php esc_html_e( 'Club Settings', 'swim-club-manager' ); ?>
                     </a>
                 </p>
@@ -303,27 +303,27 @@ if ( $has_groups && $has_members ) {
                     <?php
                     $shortcodes = [
                         [
-                            'code' => '[sc_groups_schedule group_id="123" season="2025-26"]',
+                            'code' => '[swimclma_groups_schedule group_id="123" season="2025-26"]',
                             'desc' => __( 'Training groups & weekly schedule (both attributes optional).', 'swim-club-manager' ),
                         ],
                         [
-                            'code' => '[sc_competition_calendar season="2025-26"]',
+                            'code' => '[swimclma_competition_calendar season="2025-26"]',
                             'desc' => __( 'Upcoming competitions for a season.', 'swim-club-manager' ),
                         ],
                         [
-                            'code' => '[sc_equipment_catalog in_stock="1"]',
+                            'code' => '[swimclma_equipment_catalog in_stock="1"]',
                             'desc' => __( 'Club equipment catalog with an "order via email" form.', 'swim-club-manager' ),
                         ],
                         [
-                            'code' => '[sc_member_list]',
+                            'code' => '[swimclma_member_list]',
                             'desc' => __( 'Member list — visible to logged-in staff only.', 'swim-club-manager' ),
                         ],
                         [
-                            'code' => '[sc_attendance_stats member_id="123"]',
+                            'code' => '[swimclma_attendance_stats member_id="123"]',
                             'desc' => __( 'One member\'s attendance rate.', 'swim-club-manager' ),
                         ],
                         [
-                            'code' => '[sc_member_results member_id="123"]',
+                            'code' => '[swimclma_member_results member_id="123"]',
                             'desc' => __( 'One member\'s personal-best times, grouped by pool length, year and discipline.', 'swim-club-manager' ),
                         ],
                     ];

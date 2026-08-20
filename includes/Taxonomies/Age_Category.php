@@ -1,6 +1,6 @@
 <?php
 /**
- * Taxonomy: sc_age_category — HPS age categories a competition is open to.
+ * Taxonomy: swimclma_age_category — HPS age categories a competition is open to.
  *
  * @package SwimClub\Taxonomies
  */
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 class Age_Category {
 
-    const TAXONOMY = 'sc_age_category';
+    const TAXONOMY = 'swimclma_age_category';
 
     // Official HPS age categories (same age bands for both plivačice/plivači).
     // slug => [ name, min_age, max_age (null = no upper bound) ]
@@ -27,7 +27,7 @@ class Age_Category {
     ];
 
     public function register(): void {
-        register_taxonomy( self::TAXONOMY, [ 'sc_competition' ], [
+        register_taxonomy( self::TAXONOMY, [ 'swimclma_competition' ], [
             'labels'            => $this->labels(),
             'hierarchical'      => false,
             'public'            => false,
@@ -37,10 +37,10 @@ class Age_Category {
             'show_admin_column' => true,
             'rewrite'           => false,
             'capabilities'      => [
-                'manage_terms' => 'manage_sc_settings',
-                'edit_terms'   => 'manage_sc_settings',
-                'delete_terms' => 'manage_sc_settings',
-                'assign_terms' => 'manage_sc_competitions',
+                'manage_terms' => 'manage_swimclma_settings',
+                'edit_terms'   => 'manage_swimclma_settings',
+                'delete_terms' => 'manage_swimclma_settings',
+                'assign_terms' => 'manage_swimclma_competitions',
             ],
         ] );
     }

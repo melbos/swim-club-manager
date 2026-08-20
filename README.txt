@@ -2,7 +2,7 @@
 Contributors:       mebo
 Tags:               sports, swimming, club, members, attendance
 Requires at least:  6.4
-Tested up to:       7.0
+Tested up to:       7.1
 Requires PHP:       8.1
 Stable tag:         1.2.0
 License:            GPL-2.0-or-later
@@ -25,12 +25,12 @@ All data is managed through the WordPress admin. Shortcodes are available for fr
 
 == Shortcodes ==
 
-* `[sc_groups_schedule program="competitive" season="2025-26"]` — training groups & weekly schedule (both attributes optional)
-* `[sc_competition_calendar season="2025-26"]` — upcoming competitions for a season
-* `[sc_equipment_catalog in_stock="1"]` — club equipment catalog with an "order via email" form
-* `[sc_member_list program="competitive"]` — member list (visible to logged-in staff only)
-* `[sc_attendance_stats member_id="123"]` — one member's attendance rate
-* `[sc_member_results member_id="123"]` — one member's personal-best times, grouped by pool length, year and discipline
+* `[swimclma_groups_schedule program="competitive" season="2025-26"]` — training groups & weekly schedule (both attributes optional)
+* `[swimclma_competition_calendar season="2025-26"]` — upcoming competitions for a season
+* `[swimclma_equipment_catalog in_stock="1"]` — club equipment catalog with an "order via email" form
+* `[swimclma_member_list program="competitive"]` — member list (visible to logged-in staff only)
+* `[swimclma_attendance_stats member_id="123"]` — one member's attendance rate
+* `[swimclma_member_results member_id="123"]` — one member's personal-best times, grouped by pool length, year and discipline
 
 == Installation ==
 
@@ -57,11 +57,11 @@ Sub-namespaces map to subdirectories one-to-one, and the filename must match the
 * `SwimClub\DB\EquipmentOrders`      → `includes/DB/EquipmentOrders.php`
 * `SwimClub\Admin\Admin`             → `admin/Admin.php`
 
-`includes/Plugin.php` (`SwimClub\Plugin`, the bootstrap singleton returned by `sc_plugin()`) wires up admin/public hooks, post types, taxonomies, shortcodes, and REST routes — each referenced class is autoloaded lazily when first instantiated, not eagerly required.
+`includes/Plugin.php` (`SwimClub\Plugin`, the bootstrap singleton returned by `swim_club_manager()`) wires up admin/public hooks, post types, taxonomies, shortcodes, and REST routes — each referenced class is autoloaded lazily when first instantiated, not eagerly required.
 
 **Admin controllers**
 
-`admin/Admin.php` only handles enqueueing, menu registration, page-partial rendering, and meta boxes. Form/CRUD handling (the `admin_post_sc_*` actions) lives one-per-domain under `admin/Controllers/` (`SwimClub\Admin\Controllers\`) — `MemberController`, `GroupController`, `AttendanceController`, `CompetitionController`, `EquipmentController`, `EquipmentOrderController`, `MembershipFeeController`, `CompetitionEntryController`, `SettingsController`. Each exposes `save()` / `delete()` (and `update_status()` where relevant) and is wired directly to its `admin_post_*` hook in `Plugin::define_admin_hooks()`. They all extend the abstract `Controller` base class, which provides the shared nonce/capability guard helpers (`verify_nonce_or_die()`, `verify_request_nonce_or_die()`, `require_cap_or_die()`).
+`admin/Admin.php` only handles enqueueing, menu registration, page-partial rendering, and meta boxes. Form/CRUD handling (the `admin_post_swimclma_*` actions) lives one-per-domain under `admin/Controllers/` (`SwimClub\Admin\Controllers\`) — `MemberController`, `GroupController`, `AttendanceController`, `CompetitionController`, `EquipmentController`, `EquipmentOrderController`, `MembershipFeeController`, `CompetitionEntryController`, `SettingsController`. Each exposes `save()` / `delete()` (and `update_status()` where relevant) and is wired directly to its `admin_post_*` hook in `Plugin::define_admin_hooks()`. They all extend the abstract `Controller` base class, which provides the shared nonce/capability guard helpers (`verify_nonce_or_die()`, `verify_request_nonce_or_die()`, `require_cap_or_die()`).
 
 **Working with the code**
 
@@ -82,7 +82,7 @@ Sub-namespaces map to subdirectories one-to-one, and the filename must match the
 * Members admin page reorganized into tabs: Personal Information, Club Details, Membership Fee Payments, Club Equipment Orders, Competition Entries, and Results
 * Competition entries: added an Edit action on the entries table, a wider result-time field, and a per-entry pool length (25m/50m, auto-filled from the competition)
 * Competition disciplines: added 4x50m and 4x100m Freestyle Relay; the existing 4x50m/4x100m (medley) Relay disciplines now record which leg (1st–4th) and stroke a member swam
-* New: personal-bests results matrix per member — best time per pool length / year / discipline, with an all-time-best row and a relay results table. Available as the "Results" tab in admin and via the new `[sc_member_results]` shortcode on the frontend
+* New: personal-bests results matrix per member — best time per pool length / year / discipline, with an all-time-best row and a relay results table. Available as the "Results" tab in admin and via the new `[swimclma_member_results]` shortcode on the frontend
 * New: Shortcodes list on the Dashboard page for quick copy-paste reference
 * Admin CSS and the Members admin template refactored into smaller per-component files for maintainability
 

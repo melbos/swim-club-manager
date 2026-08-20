@@ -15,7 +15,7 @@
     // Read-only section (year filter only); result intentionally unused — satisfies
     // Plugin Check's NonceVerification.Recommended sniff without gating a real
     // action, since there's nothing state-changing here to protect.
-    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'sc_admin_view' );
+    wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
     ?>
     <?php /* ══════════════════════════════════════════════════════ ATTENDANCE ══ */ ?>
 
@@ -41,7 +41,7 @@
         $att_page       = \SwimClub\Pagination::current_page( 'att_page' );
         $att_pagination = \SwimClub\Pagination::slice( $attendance_all, $att_page );
         $attendance     = $att_pagination['items'];
-        $att_base_url   = admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&tab=attendance" );
+        $att_base_url   = admin_url( "admin.php?page=swimclma-members&action=edit&id={$member_id}&tab=attendance" );
 
         // Roll the full (unpaginated) history up into a present/total count per calendar month.
         $monthly_attendance = [];
@@ -98,7 +98,7 @@
                     $session_ts  = strtotime( $a['session_date'] );
                     $month_index = (int) date_i18n( 'n', $session_ts );
                     $year        = date_i18n( 'Y', $session_ts );
-                    $group_url   = $a['group_id'] ? admin_url( "admin.php?page=sc-groups&action=edit&id={$a['group_id']}" ) : '';
+                    $group_url   = $a['group_id'] ? admin_url( "admin.php?page=swimclma-groups&action=edit&id={$a['group_id']}" ) : '';
                 ?>
                 <tr>
                     <td style="vertical-align:middle;">

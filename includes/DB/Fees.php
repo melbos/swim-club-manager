@@ -1,6 +1,6 @@
 <?php
 /**
- * Database helpers for the sc_membership_fees table.
+ * Database helpers for the swimclma_membership_fees table.
  *
  * @package SwimClub\DB
  */
@@ -12,11 +12,11 @@ defined( 'ABSPATH' ) || exit;
 class Fees {
 
     const STATUSES    = [ 'pending', 'paid', 'waived' ];
-    const CACHE_GROUP  = 'sc_membership_fees';
+    const CACHE_GROUP  = 'swimclma_membership_fees';
 
     private static function table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'sc_membership_fees';
+        return $wpdb->prefix . 'swimclma_membership_fees';
     }
 
     /**
@@ -53,7 +53,7 @@ class Fees {
             return $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_membership_fees is a custom table with no WP_Query equivalent; result is cached above.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_membership_fees is a custom table with no WP_Query equivalent; result is cached above.
         $rows = $wpdb->get_results( $wpdb->prepare(
             'SELECT * FROM %i WHERE member_id = %d ORDER BY year DESC, month DESC',
             self::table(), $member_id
@@ -86,7 +86,7 @@ class Fees {
 
         $row = [
             'member_id' => $member_id,
-            'season'    => get_option( 'sc_active_season', '' ),
+            'season'    => get_option( 'swimclma_active_season', '' ),
             'month'     => $month,
             'year'      => $year,
             'amount'    => '' !== $data['amount'] ? $data['amount'] : '0.00',
@@ -98,7 +98,7 @@ class Fees {
         $existing_id_cache_key = "existing_id_{$member_id}_{$year}_{$month}_v" . self::cache_version();
         $existing_id           = wp_cache_get( $existing_id_cache_key, self::CACHE_GROUP );
         if ( false === $existing_id ) {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_membership_fees is a custom table with no WP_Query equivalent; result is cached below.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_membership_fees is a custom table with no WP_Query equivalent; result is cached below.
             $existing_id = $wpdb->get_var( $wpdb->prepare(
                 'SELECT id FROM %i WHERE member_id = %d AND year = %d AND month = %d',
                 self::table(), $member_id, $year, $month
@@ -148,7 +148,7 @@ class Fees {
             return $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_membership_fees is a custom table with no WP_Query equivalent; result is cached below.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_membership_fees is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             'SELECT * FROM %i WHERE year = %d AND month = %d',
             self::table(), $year, $month

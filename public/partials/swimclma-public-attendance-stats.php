@@ -1,6 +1,6 @@
 <?php
 /**
- * Public attendance stats — [sc_attendance_stats] shortcode output.
+ * Public attendance stats — [swimclma_attendance_stats] shortcode output.
  *
  * Expects $rate (float, 0-100) in scope from Shortcodes::attendance_stats().
  *
@@ -21,10 +21,10 @@ defined( 'ABSPATH' ) || exit;
 function swim_club_manager_render_attendance_stats( float $rate ): void {
 
 $rate    = max( 0.0, min( 100.0, $rate ) );
-$season  = get_option( 'sc_active_season', '' );
+$season  = get_option( 'swimclma_active_season', '' );
 $bar_color = $rate >= 80 ? '#28a745' : ( $rate >= 50 ? '#ffc107' : '#dc3545' );
 ?>
-<div class="sc-attendance-stats">
+<div class="swimclma-attendance-stats">
     <div class="sc-as-header">
         <span class="sc-as-label"><?php esc_html_e( 'Attendance Rate', 'swim-club-manager' ); ?></span>
         <?php if ( $season ) : ?>

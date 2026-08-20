@@ -1,6 +1,6 @@
 <?php
 /**
- * Taxonomy: sc_season — Season classification.
+ * Taxonomy: swimclma_season — Season classification.
  *
  * @package SwimClub\Taxonomies
  */
@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 
 class Season {
 
-    const TAXONOMY = 'sc_season';
+    const TAXONOMY = 'swimclma_season';
 
     public function register(): void {
-        register_taxonomy( self::TAXONOMY, [ 'sc_group', 'sc_competition' ], [
+        register_taxonomy( self::TAXONOMY, [ 'swimclma_group', 'swimclma_competition' ], [
             'labels'            => $this->labels(),
             'hierarchical'      => false,
             'public'            => false,
@@ -24,10 +24,10 @@ class Season {
             'show_admin_column' => true,
             'rewrite'           => false,
             'capabilities'      => [
-                'manage_terms' => 'manage_sc_settings',
-                'edit_terms'   => 'manage_sc_settings',
-                'delete_terms' => 'manage_sc_settings',
-                'assign_terms' => 'manage_sc_groups',
+                'manage_terms' => 'manage_swimclma_settings',
+                'edit_terms'   => 'manage_swimclma_settings',
+                'delete_terms' => 'manage_swimclma_settings',
+                'assign_terms' => 'manage_swimclma_groups',
             ],
         ] );
     }

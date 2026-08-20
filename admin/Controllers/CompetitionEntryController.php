@@ -1,7 +1,7 @@
 <?php
 /**
- * Competition entry CRUD (admin_post_sc_save_competition_entry /
- * admin_post_sc_delete_competition_entry).
+ * Competition entry CRUD (admin_post_swimclma_save_competition_entry /
+ * admin_post_swimclma_delete_competition_entry).
  *
  * @package SwimClub\Admin\Controllers
  */
@@ -13,8 +13,10 @@ defined( 'ABSPATH' ) || exit;
 class CompetitionEntryController extends Controller {
 
     public function save(): void {
-        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_POST['sc_competition_entry_nonce'] ?? '' ), 'sc_save_competition_entry' ) );
-        $this->require_cap_or_die( 'manage_sc_members' );
+        if ( ! wp_verify_nonce( sanitize_key( $_POST['swimclma_competition_entry_nonce'] ?? '' ), 'swimclma_save_competition_entry' ) ) {
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
+        }
+        $this->require_cap_or_die( 'manage_swimclma_members' );
 
         $member_id      = absint( $_POST['member_id'] ?? 0 );
         $competition_id = absint( $_POST['competition_id'] ?? 0 );
@@ -22,7 +24,7 @@ class CompetitionEntryController extends Controller {
         if ( ! $member_id || ! get_post( $member_id ) ) {
             wp_die( esc_html__( 'Invalid member.', 'swim-club-manager' ) );
         }
-        if ( ! $competition_id || 'sc_competition' !== get_post_type( $competition_id ) ) {
+        if ( ! $competition_id || 'swimclma_competition' !== get_post_type( $competition_id ) ) {
             wp_die( esc_html__( 'Please choose a competition.', 'swim-club-manager' ) );
         }
 
@@ -67,7 +69,7 @@ class CompetitionEntryController extends Controller {
             'created_by'     => get_current_user_id(),
         ] );
 
-        wp_safe_redirect( admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&entry_saved=1" ) );
+        wp_safe_redirect( admin_url( "admin.php?page=swimclma-members&action=edit&id={$member_id}&entry_saved=1" ) );
         exit;
     }
 
@@ -78,12 +80,14 @@ class CompetitionEntryController extends Controller {
         if ( ! $entry_id ) {
             wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
         }
-        $this->die_unless_verified( wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ?? '' ), 'sc_delete_competition_entry_' . $entry_id ) );
-        $this->require_cap_or_die( 'manage_sc_members' );
+        if ( ! wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ?? '' ), 'swimclma_delete_competition_entry_' . $entry_id ) ) {
+            wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ) );
+        }
+        $this->require_cap_or_die( 'manage_swimclma_members' );
 
         \SwimClub\DB\CompetitionEntries::delete( $entry_id );
 
-        wp_safe_redirect( admin_url( "admin.php?page=sc-members&action=edit&id={$member_id}&entry_deleted=1" ) );
+        wp_safe_redirect( admin_url( "admin.php?page=swimclma-members&action=edit&id={$member_id}&entry_deleted=1" ) );
         exit;
     }
 }

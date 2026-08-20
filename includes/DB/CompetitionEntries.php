@@ -1,6 +1,6 @@
 <?php
 /**
- * Database helpers for the sc_competition_entries table — a member's consent to
+ * Database helpers for the swimclma_competition_entries table — a member's consent to
  * compete, entry fee, disciplines entered, and results.
  *
  * @package SwimClub\DB
@@ -14,11 +14,11 @@ class CompetitionEntries {
 
     const FEE_STATUSES  = [ 'pending', 'paid', 'waived' ];
     const POOL_LENGTHS  = [ '25', '50' ];
-    const CACHE_GROUP   = 'sc_competition_entries';
+    const CACHE_GROUP   = 'swimclma_competition_entries';
 
     private static function table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'sc_competition_entries';
+        return $wpdb->prefix . 'swimclma_competition_entries';
     }
 
     /**
@@ -56,12 +56,12 @@ class CompetitionEntries {
             return $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_competition_entries is a custom table with no WP_Query equivalent; result is cached below.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_competition_entries is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             "SELECT e.*, p.post_title AS competition_title, pm.meta_value AS competition_date
              FROM %i e
              LEFT JOIN {$wpdb->posts} p ON p.ID = e.competition_id
-             LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = e.competition_id AND pm.meta_key = '_sc_date_start'
+             LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = e.competition_id AND pm.meta_key = '_swimclma_date_start'
              WHERE e.member_id = %d
              ORDER BY pm.meta_value DESC, e.id DESC",
             self::table(), $member_id
@@ -237,7 +237,7 @@ class CompetitionEntries {
         $existing_id_cache_key = "existing_id_{$member_id}_{$competition_id}_v" . self::cache_version();
         $existing_id           = wp_cache_get( $existing_id_cache_key, self::CACHE_GROUP );
         if ( false === $existing_id ) {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_competition_entries is a custom table with no WP_Query equivalent; result is cached below.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_competition_entries is a custom table with no WP_Query equivalent; result is cached below.
             $existing_id = $wpdb->get_var( $wpdb->prepare(
                 'SELECT id FROM %i WHERE member_id = %d AND competition_id = %d',
                 self::table(), $member_id, $competition_id

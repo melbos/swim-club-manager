@@ -1,6 +1,6 @@
 <?php
 /**
- * Database helpers for the sc_equipment_orders table.
+ * Database helpers for the swimclma_equipment_orders table.
  *
  * @package SwimClub\DB
  */
@@ -16,11 +16,11 @@ class EquipmentOrders {
     // Members have this many days from the order date to pay before it auto-closes.
     const PAYMENT_WINDOW_DAYS = 7;
 
-    const CACHE_GROUP = 'sc_equipment_orders';
+    const CACHE_GROUP = 'swimclma_equipment_orders';
 
     private static function table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'sc_equipment_orders';
+        return $wpdb->prefix . 'swimclma_equipment_orders';
     }
 
     /**
@@ -58,7 +58,7 @@ class EquipmentOrders {
             return $cached;
         }
 
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_equipment_orders is a custom table with no WP_Query equivalent; result is cached below.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_equipment_orders is a custom table with no WP_Query equivalent; result is cached below.
         $rows = $wpdb->get_results( $wpdb->prepare(
             "SELECT o.id, o.equipment_id, p.post_title AS equipment_title,
                     o.quantity, o.purchase_date, o.price, o.notes, o.status
@@ -98,7 +98,7 @@ class EquipmentOrders {
         }
 
         if ( $status_filter ) {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_equipment_orders is a custom table with no WP_Query equivalent; result is cached below.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_equipment_orders is a custom table with no WP_Query equivalent; result is cached below.
             $rows = $wpdb->get_results( $wpdb->prepare(
                 "SELECT o.id, o.member_id, m.post_title AS member_name,
                         o.equipment_id, e.post_title AS equipment_title,
@@ -111,7 +111,7 @@ class EquipmentOrders {
                 self::table(), $status_filter
             ), ARRAY_A );
         } else {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- sc_equipment_orders is a custom table with no WP_Query equivalent; result is cached below.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_equipment_orders is a custom table with no WP_Query equivalent; result is cached below.
             $rows = $wpdb->get_results( $wpdb->prepare(
                 "SELECT o.id, o.member_id, m.post_title AS member_name,
                         o.equipment_id, e.post_title AS equipment_title,
@@ -181,7 +181,7 @@ class EquipmentOrders {
 
     /**
      * Auto-close any order still 'pending' more than PAYMENT_WINDOW_DAYS after it was placed —
-     * run daily via the sc_close_overdue_orders cron event.
+     * run daily via the swimclma_close_overdue_orders cron event.
      *
      * @return int Number of orders closed.
      */
