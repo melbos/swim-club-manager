@@ -2,7 +2,7 @@
 
 **Member management, training attendance, groups & schedules, competition calendar, and club equipment catalog — all in one place.**
 
-[![Version](https://img.shields.io/badge/version-1.3.1-2e7d32?style=flat-square)](README.txt)
+[![Version](https://img.shields.io/badge/version-1.3.2-2e7d32?style=flat-square)](README.txt)
 [![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-75D368?style=flat-square)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-018EFB?style=flat-square)](https://php.net)
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-135e96?style=flat-square)](LICENSE)

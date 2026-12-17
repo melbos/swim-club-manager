@@ -54,25 +54,26 @@ $days_map = [
 
             // Build a per-weekday list of sessions — double-training days get an
             // AM slot plus their own (usually shorter) PM slot; other training days
-            // get a single slot (Saturday uses its own time fields).
+            // get a single slot (Saturday uses its own time fields). Times are 24-hour,
+            // so 06:00 and 19:30 need no morning or afternoon mark.
             $day_sessions = [];
             foreach ( $days_map as $slug => $label ) {
                 $sessions = [];
 
                 if ( $has_morning && in_array( $slug, $active_days_am, true ) ) {
                     if ( $t_am_start && $t_am_end ) {
-                        $sessions[] = [ 'tag' => __( 'AM', 'swim-club-manager' ), 'time' => $t_am_start . '–' . $t_am_end ];
+                        $sessions[] = $t_am_start . '–' . $t_am_end;
                     }
                     if ( $t_am_pm_start && $t_am_pm_end ) {
-                        $sessions[] = [ 'tag' => __( 'PM', 'swim-club-manager' ), 'time' => $t_am_pm_start . '–' . $t_am_pm_end ];
+                        $sessions[] = $t_am_pm_start . '–' . $t_am_pm_end;
                     }
                 } elseif ( in_array( $slug, $active_days, true ) ) {
                     if ( 'sat' === $slug ) {
                         if ( $t_sat_start && $t_sat_end ) {
-                            $sessions[] = [ 'tag' => '', 'time' => $t_sat_start . '–' . $t_sat_end ];
+                            $sessions[] = $t_sat_start . '–' . $t_sat_end;
                         }
                     } elseif ( $t_start && $t_end ) {
-                        $sessions[] = [ 'tag' => '', 'time' => $t_start . '–' . $t_end ];
+                        $sessions[] = $t_start . '–' . $t_end;
                     }
                 }
 
@@ -110,12 +111,7 @@ $days_map = [
                                     <td>
                                         <?php if ( $sessions ) : ?>
                                             <?php foreach ( $sessions as $session ) : ?>
-                                                <div class="sc-gs-week__slot">
-                                                    <?php if ( $session['tag'] ) : ?>
-                                                        <span class="sc-gs-tag"><?php echo esc_html( $session['tag'] ); ?></span>
-                                                    <?php endif; ?>
-                                                    <?php echo esc_html( $session['time'] ); ?>
-                                                </div>
+                                                <div class="sc-gs-week__slot"><?php echo esc_html( $session ); ?></div>
                                             <?php endforeach; ?>
                                         <?php else : ?>
                                             <span class="sc-gs-muted">—</span>

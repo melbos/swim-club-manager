@@ -4,7 +4,7 @@ Tags:               sports, swimming, club, members, attendance
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.3.1
+Stable tag:         1.3.2
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,10 @@ Sub-namespaces map to subdirectories one-to-one, and the filename must match the
 * `includes/Activator.php` and `includes/Deactivator.php` are autoloaded like everything else; they don't need to be required manually before `plugins_loaded` since `register_activation_hook()`/`register_deactivation_hook()` only invoke their callback once WordPress actually fires the (de)activation event, by which point the autoloader is already registered.
 
 == Changelog ==
+
+= 1.3.2 =
+* Fixed: training times overlapped in the weekly schedule of groups with two trainings a day; times are 24-hour, so the AM and PM marks are gone
+* The weekly schedule scrolls sideways on narrow screens
 
 = 1.3.1 =
 * New: Croatian translation
