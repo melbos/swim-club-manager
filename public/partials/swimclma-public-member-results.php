@@ -32,12 +32,12 @@ $pool_length_labels = [
     '25' => __( '25m Pool', 'swim-club-manager' ),
 ];
 
-$stroke_labels = \SwimClub\PostTypes\Competition::RELAY_STROKES; // free/back/breast/fly => label
+$stroke_labels = \SwimClub\Disciplines::strokes(); // free/back/breast/fly => label
 
 // Build discipline columns grouped by stroke, e.g. 'free' => ['25m_free','50m_free',...],
 // preserving Competition::DISCIPLINES' own ordering within each group.
 $stroke_groups = array_fill_keys( array_keys( $stroke_labels ), [] );
-foreach ( \SwimClub\PostTypes\Competition::DISCIPLINES as $slug => $label ) {
+foreach ( \SwimClub\Disciplines::all() as $slug => $label ) {
     if ( str_contains( $slug, '_relay' ) || str_starts_with( $slug, '25m_' ) ) {
         continue;
     }
@@ -209,7 +209,7 @@ $relays_pagination = \SwimClub\Pagination::slice(
                             <td><?php echo esc_html( $relay['competition'] ?: __( '(deleted competition)', 'swim-club-manager' ) ); ?></td>
                             <td><?php echo $relay['date'] ? esc_html( date_i18n( 'd.m.Y', strtotime( $relay['date'] ) ) ) : '—'; ?></td>
                             <td><?php echo esc_html( $pool_length_labels[ $relay['pool_length'] ] ?? '—' ); ?></td>
-                            <td><?php echo esc_html( \SwimClub\PostTypes\Competition::DISCIPLINES[ $relay['discipline'] ] ?? $relay['discipline'] ); ?></td>
+                            <td><?php echo esc_html( \SwimClub\Disciplines::all()[ $relay['discipline'] ] ?? $relay['discipline'] ); ?></td>
                             <td><?php echo $relay['leg'] ? esc_html( $relay['leg'] ) : '—'; ?></td>
                             <td><?php echo esc_html( $stroke_labels[ $relay['stroke'] ] ?? ( $relay['stroke'] ?: '—' ) ); ?></td>
                             <td><?php echo esc_html( $relay['time'] ); ?></td>
