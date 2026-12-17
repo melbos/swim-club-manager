@@ -18,6 +18,7 @@ package-lock.json
 public/scss
 
 README.md
+README.hr.md
 docs
 
 phpcs.xml

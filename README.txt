@@ -4,36 +4,41 @@ Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.4.0
+Stable tag:         1.3.2
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
-Run your swimming club from your website: members, attendance, fees, schedules, competitions, results and club equipment in one place.
+Run your swimming club from your website: members, attendance, fees and payment slips, schedules, results, equipment and parent accounts.
 
 == Description ==
 
 Lists in one spreadsheet, fees in another, attendance on paper and questions from parents on your phone. Swim Club Manager brings the everyday paperwork of a swimming club together on the website you already have.
 
-It is made for small and medium clubs where the same few people coach, collect the fees and answer the parents. It is free, and your club's data stays on your own website.
+It is made for small and medium clubs where the same few people coach, collect the fees and answer the parents. It is free, with no limit on the number of members, and your club's data stays on your own website.
 
-= What it does for your club =
+= What saves you the most time =
 
-* **Members in one place.** Contact details, parent or guardian, group, photo, fees, attendance, orders and results of each swimmer, on one screen with tabs.
-* **Attendance in a minute.** The dashboard lists today's trainings. Open one, mark who is present, absent or excused, and save. Attendance rates are worked out for you.
-* **Know who has paid.** See at a glance whose fee for the month is paid, pending or waived, with lower fees for a second and third child.
-* **Payment slips by email.** If you switch it on, every active member gets a Croatian payment slip (HUB 3A) at the start of the month. Parents scan the barcode with their banking app and pay. The club gets a short report, with the names of anyone who was missed.
-* **Schedules that are always current.** Groups with days, times, pool, coach and number of places. Change it once, and the website shows it straight away.
-* **Competitions and personal bests.** Keep the season's calendar, entries, parents' consents and entry fees. Type in the times, and each swimmer gets a table of personal bests by year and by pool length.
+* **Payment slips that send themselves.** At the start of the month every active member gets a Croatian payment slip (HUB 3A) by email. Parents scan the barcode with their banking app and pay. The club gets a short report, with the names of anyone who was missed.
+* **Official results in one click.** Fetch a swimmer's results from the database of the Croatian Swimming Federation. Personal bests by year and by pool length are put together for you.
+* **Parents find the answers themselves.** With their own account they see their child's fees, attendance, competition entries and results.
+* **Attendance in a minute.** The dashboard lists today's trainings. Open one, mark who is present, absent or excused, and save.
+
+= Everything in one place =
+
+* **Members.** Contact details, parent or guardian, group, photo, fees, attendance, orders and results of each swimmer, on one screen with tabs. Staff notes stay with the staff.
+* **Fees.** See at a glance whose fee for the month is paid, pending or waived, with lower fees for a second and third child.
+* **Groups and schedules.** Days, times, pool, coach and number of places. Change it once, and the website shows it straight away.
+* **Competitions.** The season's calendar, entries, parents' consents and entry fees. You can also type in the times yourself, relays included.
 * **Club equipment.** Show T-shirts, caps and goggles with prices and sizes. Parents order for their own child, and you follow every order until it is delivered.
 * **Online registration.** Parents fill in a form on your website. You review it before the child becomes a member.
-* **A new season without starting over.** Groups, fees, attendance and competitions are kept by season, and the new season starts by itself on 1 September.
+* **Seasons.** Groups, fees, attendance and competitions are kept by season, and the new season starts by itself on 1 September.
 
 = Everyone sees what they need =
 
 * **The website's administrator** can do everything, and is the only one who can change the settings.
 * **Club admins** look after members, groups, attendance, competitions, club equipment and orders.
 * **Coaches** look after members, groups and attendance. On a member's record they can also enter fees, competition entries and equipment orders.
-* **Parents** log in and see only their own children: fees and payment slips, attendance, orders, competition entries and results. They can correct contact details and the photo, and nothing else.
+* **Parents** log in and see only their own children: fees and payment slips, attendance, orders, competition entries and results. They can correct contact details and the photo, and nothing else. They do not see staff notes.
 
 Members and their data are not public. The training schedule can show the first name, last name and year of birth of the swimmers in each group, so that parents can find theirs. If a family does not want that, tick one box and the child is not shown on the website.
 
@@ -100,6 +105,10 @@ Enter the club's name, address and IBAN in **Swim Club → Settings**, choose th
 
 The slip is made on your own website. Emails go out the way your website sends all its email, so first check that those arrive. WordPress does scheduled work when someone visits the site, so on a quiet website the slips can go out a little later.
 
+= Where do the official results come from? =
+
+From [croswimspace.org](https://croswimspace.org/), the public results database of the Croatian Swimming Federation. The plugin is not made or endorsed by the Federation. Results are fetched only when staff press the button, one swimmer at a time.
+
 = What happens when a new season starts? =
 
 On 1 September the plugin switches to the new season by itself. Records from earlier seasons stay. In Settings you can also choose to keep working in a particular season.
@@ -137,7 +146,8 @@ The service publishes no separate terms of use or privacy policy. Swimmers who d
 
 == Changelog ==
 
-= 1.4.0 =
+= 1.3.2 =
+* Changed: staff notes on a member are no longer shown to the parent
 * New: fetch a swimmer's official results from croswimspace.org, the results database of the Croatian Swimming Federation, on the member's Results tab
 * New: individual medley disciplines (100, 200 and 400 m)
 * Changed: club equipment is ordered with an account linked to a member, and the order is saved for that member. The public order form, which could be used for spam, is gone; other visitors get a link that opens their email program
