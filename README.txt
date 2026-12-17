@@ -4,7 +4,7 @@ Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.3.3
+Stable tag:         1.4.0
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,7 @@ It is made for small and medium clubs where the same few people coach, collect t
 = Everything in one place =
 
 * **Members.** Contact details, parent or guardian, group, photo, fees, attendance, orders and results of each swimmer, on one screen with tabs. Staff notes stay with the staff.
+* **Import.** Bring in the list you already have from Excel, or paste it from Word. You see what will be added before anything is saved, and members who are already in are skipped.
 * **Fees.** See at a glance whose fee for the month is paid, pending or waived, with lower fees for a second and third child.
 * **Groups and schedules.** Days, times, pool, coach and number of places. Change it once, and the website shows it straight away.
 * **Competitions.** The season's calendar, entries, parents' consents and entry fees. You can also type in the times yourself, relays included.
@@ -46,7 +47,7 @@ Members and their data are not public. The training schedule can show the first 
 
 The plugin was made for clubs in Croatia and comes in English and Croatian. Please note before you install it:
 
-* a valid Croatian personal identification number (OIB) is needed for each member you add
+* a valid Croatian personal identification number (OIB) is needed for each member you add by hand; members from an imported list can get it later
 * age categories are those of the Croatian Swimming Federation
 * prices are in euros
 
@@ -145,6 +146,11 @@ Nothing is sent until a staff member presses **Fetch results** or **Refresh resu
 The service publishes no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
 
 == Changelog ==
+
+= 1.4.0 =
+* New: import members from Excel (.xlsx) or CSV; columns are recognised by their headings, and nothing is saved before you check the preview
+* New: paste a list from Word, with groups and years of birth, and the groups are added too
+* Imported members can be saved without an OIB until you enter it
 
 = 1.3.3 =
 * Phones: attendance buttons are always in sight and big enough for a finger

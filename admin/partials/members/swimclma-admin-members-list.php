@@ -109,6 +109,11 @@ $fee_status_badge = [
            class="page-title-action">
             <?php esc_html_e( 'Add New Member', 'swim-club-manager' ); ?>
         </a>
+        <?php if ( 'import' !== $action ) : ?>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members&action=import' ) ); ?>" class="page-title-action">
+                <?php esc_html_e( 'Import Members', 'swim-club-manager' ); ?>
+            </a>
+        <?php endif; ?>
     <?php endif; ?>
 
     <hr class="wp-header-end">
@@ -128,6 +133,10 @@ $fee_status_badge = [
     <?php if ( $is_form ) : ?>
 
         <?php include __DIR__ . '/_member-form.php'; ?>
+
+    <?php elseif ( 'import' === $action && $can_manage_members ) : ?>
+
+        <?php include __DIR__ . '/_member-import.php'; ?>
 
     <?php elseif ( $can_manage_members ) : ?>
 

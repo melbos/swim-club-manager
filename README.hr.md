@@ -37,6 +37,7 @@ Današnji treninzi čekaju na nadzornoj ploči. Otvorite trening, označite tko 
 - **Grupe i raspored:** dani, vrijeme, bazen, trener i slobodna mjesta. Promjena se odmah vidi na web stranici.
 - **Natjecanja:** kalendar sezone, prijave, suglasnosti roditelja i kotizacije.
 - **Klupska oprema:** katalog s cijenama i veličinama. Roditelj naručuje za svoje dijete, a klub prati narudžbu do isporuke.
+- **Uvoz popisa:** postojeći popis članova unesete iz Excela ili ga zalijepite iz Worda. Prije spremanja vidite tko će biti dodan.
 - **Upis preko weba:** roditelj ispuni obrazac, a klub ga pregleda prije nego što dijete postane član.
 - **Sezone:** nova počinje sama 1. rujna, a stari podaci ostaju.
 
@@ -59,7 +60,7 @@ Na javnom rasporedu prikazuju se ime, prezime i godište. Roditelj pri upisu pre
 1. U WordPressu otvorite **Dodaci → Dodaj novi**, potražite „Swim Club Manager“, instalirajte i aktivirajte ga.
 2. U izborniku **Plivački klub → Postavke** upišite naziv, adresu i IBAN kluba te iznos članarine.
 3. Dodajte grupe za trening.
-4. Dodajte članove ili na stranicu stavite obrazac za upis.
+4. Uvezite popis članova (**Članovi → Uvezi članove**), dodajte ih ručno ili na stranicu stavite obrazac za upis.
 
 Uplatnice se počinju slati tek kad to uključite, i to od idućeg mjeseca.
 
@@ -68,7 +69,7 @@ Uplatnice se počinju slati tek kad to uključite, i to od idućeg mjeseca.
 - Potrebna je vlastita stranica na WordPressu (verzija 6.4 ili novija, PHP 8.1 ili noviji).
 - Dodatak ne naplaćuje članarine. Uplate stižu na račun kluba, a klub ih označi kao plaćene.
 - E-poruke šalje web stranica kluba, pa prije uključivanja uplatnica provjerite stižu li njezine poruke.
-- Za svakog člana kojeg unosite potreban je OIB.
+- Za člana kojeg unosite ručno potreban je OIB. Uvezenim članovima možete ga dodati kasnije.
 - Rezultati dolaze s [croswimspace.org](https://croswimspace.org/). Dodatak nije proizvod Hrvatskog plivačkog saveza.
 
 **[Stranica dodatka na WordPress.org](https://wordpress.org/plugins/swim-club-manager/)** · [Isprobajte u pregledniku, bez instalacije](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/melbos/swim-club-manager/main/blueprint.json) · [Pitanja i prijedlozi](https://wordpress.org/support/plugin/swim-club-manager/)

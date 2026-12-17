@@ -2,7 +2,7 @@
 
 **Run your swimming club from the website you already have.** Free, for WordPress. 🇭🇷 **[Opis na hrvatskom, sa slikama](README.hr.md)**
 
-[![Version](https://img.shields.io/badge/version-1.3.3-2e7d32?style=flat-square)](README.txt)
+[![Version](https://img.shields.io/badge/version-1.4.0-2e7d32?style=flat-square)](README.txt)
 [![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-75D368?style=flat-square)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-018EFB?style=flat-square)](https://php.net)
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-135e96?style=flat-square)](LICENSE)

@@ -44,6 +44,7 @@ final class Plugin {
         $competition_entries = new Admin\Controllers\CompetitionEntryController();
         $settings            = new Admin\Controllers\SettingsController();
         $croswim             = new Admin\Controllers\CroswimController();
+        $member_import       = new Admin\Controllers\MemberImportController();
         $payment_slips       = new Admin\Controllers\PaymentSlipController();
 
         add_action( 'admin_init', static function () {
@@ -119,6 +120,9 @@ final class Plugin {
         add_action( 'admin_menu',                   [ $admin, 'register_menus' ] );
         add_action( 'admin_post_swimclma_save_member',    [ $members, 'save' ] );
         add_action( 'admin_post_swimclma_delete_member',  [ $members, 'delete' ] );
+        add_action( 'admin_post_swimclma_import_read',      [ $member_import, 'read' ] );
+        add_action( 'admin_post_swimclma_import_run',       [ $member_import, 'run' ] );
+        add_action( 'admin_post_swimclma_import_template',  [ $member_import, 'template' ] );
         add_action( 'admin_post_swimclma_save_group',       [ $groups, 'save' ] );
         add_action( 'admin_post_swimclma_delete_group',   [ $groups, 'delete' ] );
         add_action( 'admin_post_swimclma_save_attendance',   [ $attendance, 'save' ] );

@@ -44,3 +44,13 @@
 .sc-mr-table td {
     white-space: nowrap;
 }
+
+/* ── Import ───────────────────────────────────────────────────────────────── */
+
+.sc-import-box { max-width: 1080px; margin: 16px 0; padding: 4px 20px 12px; background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; }
+.sc-import-box h2 { font-size: 15px; }
+.sc-import-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 20px; }
+.sc-import-columns label span { display: block; overflow: hidden; color: #50575e; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.sc-import-columns select { width: 100%; margin-top: 4px; }
+.sc-import-summary { margin-left: 18px; list-style: disc; }
+.sc-import-scroll { max-height: 460px; overflow: auto; }

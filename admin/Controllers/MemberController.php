@@ -44,10 +44,10 @@ class MemberController extends Controller {
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by Member::sanitize_oib() (digit-extraction has no built-in WPCS-recognized equivalent) and rejected below unless it matches the full OIB format. No effect on Plugin Check (it ignores ignore comments) — left as local-dev/documentation only.
         $oib = \SwimClub\PostTypes\Member::sanitize_oib( wp_unslash( $_POST['_swimclma_oib'] ?? '' ) );
 
-        // Someone who registered online may not have given an OIB yet; they can be
+        // Someone who registered online or was imported may not have an OIB yet; they can be
         // reviewed and saved without it. Once entered, it can be changed but not removed.
         $oib_not_given_yet = '' === $oib && $member_id
-            && get_post_meta( $member_id, \SwimClub\Registration::META_DATE, true )
+            && ( get_post_meta( $member_id, \SwimClub\Registration::META_DATE, true ) || get_post_meta( $member_id, \SwimClub\MemberImport::META_DATE, true ) )
             && ! get_post_meta( $member_id, '_swimclma_oib', true );
 
         if ( ! $oib_not_given_yet && ! \SwimClub\PostTypes\Member::is_valid_oib( $oib ) ) {

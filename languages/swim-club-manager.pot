@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Swim Club Manager 1.3.3\n"
+"Project-Id-Version: Swim Club Manager 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/swim-club-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T17:53:59+00:00\n"
+"POT-Creation-Date: 2026-12-17T18:07:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swim-club-manager\n"
@@ -93,7 +93,7 @@ msgstr ""
 #: admin/Admin.php:104
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:68
 #: admin/partials/members/_member-attendance-section.php:22
-#: admin/partials/members/_member-form.php:60
+#: admin/partials/members/_member-form.php:61
 msgid "Attendance"
 msgstr ""
 
@@ -164,6 +164,9 @@ msgstr ""
 #: admin/Controllers/EquipmentOrderController.php:78
 #: admin/Controllers/GroupController.php:16
 #: admin/Controllers/MemberController.php:16
+#: admin/Controllers/MemberImportController.php:33
+#: admin/Controllers/MemberImportController.php:95
+#: admin/Controllers/MemberImportController.php:160
 #: admin/Controllers/MembershipFeeController.php:17
 #: admin/Controllers/MembershipFeeController.php:48
 #: admin/Controllers/MembershipFeeController.php:51
@@ -263,6 +266,56 @@ msgstr ""
 msgid "Failed to save member."
 msgstr ""
 
+#: admin/Controllers/MemberImportController.php:48
+msgid "The file is too big. A list of members is usually well under 5 MB; remove pictures from it."
+msgstr ""
+
+#: admin/Controllers/MemberImportController.php:50
+msgid "The file did not arrive. Please try again."
+msgstr ""
+
+#: admin/Controllers/MemberImportController.php:57
+msgid "Choose a file or paste a list."
+msgstr ""
+
+#: admin/Controllers/MemberImportController.php:87
+msgid "The list is too long to be read at once. Split it into two files."
+msgstr ""
+
+#: admin/Controllers/MemberImportController.php:107
+msgid "The list is no longer here. Please upload it again."
+msgstr ""
+
+#: admin/Controllers/MemberImportController.php:138
+msgid "You changed the settings. Check the new preview, then import."
+msgstr ""
+
+#. translators: %d: number of members
+#: admin/Controllers/MemberImportController.php:143
+#, php-format
+msgid "%d member added."
+msgid_plural "%d members added."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: row numbers
+#: admin/Controllers/MemberImportController.php:146
+#, php-format
+msgid "These rows could not be saved: %s."
+msgstr ""
+
+#. translators: %d: number of members
+#: admin/Controllers/MemberImportController.php:150
+#, php-format
+msgid "%d is left. Click the import button again to continue."
+msgid_plural "%d are left. Click the import button again to continue."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/Controllers/MemberImportController.php:167
+msgid "members"
+msgstr ""
+
 #: admin/Controllers/MembershipFeeController.php:26
 msgid "Invalid member, month, or year."
 msgstr ""
@@ -296,9 +349,11 @@ msgstr ""
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:80
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:453
 #: admin/partials/members/_member-attendance-section.php:90
-#: admin/partials/members/_member-form.php:262
-#: admin/partials/members/_member-form.php:381
-#: admin/partials/members/_member-list.php:206
+#: admin/partials/members/_member-form.php:263
+#: admin/partials/members/_member-form.php:382
+#: admin/partials/members/_member-import.php:171
+#: admin/partials/members/_member-list.php:209
+#: includes/MemberImport.php:64
 #: includes/PostTypes/Group.php:77
 #: public/partials/swimclma-public-member-list.php:51
 #: public/partials/swimclma-public-member-list.php:90
@@ -371,10 +426,11 @@ msgstr ""
 #: admin/partials/members/_member-equipment-section.php:74
 #: admin/partials/members/_member-fee-section.php:77
 #: admin/partials/members/_member-fee-section.php:211
-#: admin/partials/members/_member-form.php:276
-#: admin/partials/members/_member-form.php:385
-#: admin/partials/members/_member-list.php:207
+#: admin/partials/members/_member-form.php:277
+#: admin/partials/members/_member-form.php:386
+#: admin/partials/members/_member-list.php:210
 #: admin/partials/orders/swimclma-admin-orders.php:127
+#: includes/MemberImport.php:65
 #: public/partials/swimclma-public-member-list.php:52
 #: public/partials/swimclma-public-member-list.php:91
 msgid "Status"
@@ -383,6 +439,7 @@ msgstr ""
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:147
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:178
 #: admin/partials/members/_member-attendance-section.php:92
+#: admin/partials/members/_member-import.php:149
 msgid "Note"
 msgstr ""
 
@@ -481,7 +538,7 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:523
 #: admin/partials/equipment/swimclma-admin-equipment.php:150
 #: admin/partials/equipment/swimclma-admin-equipment.php:471
-#: admin/partials/members/_member-list.php:204
+#: admin/partials/members/_member-list.php:207
 #: public/partials/swimclma-public-member-list.php:48
 #: public/partials/swimclma-public-member-list.php:80
 msgid "Name"
@@ -499,8 +556,9 @@ msgstr ""
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:194
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:147
-#: admin/partials/members/_member-form.php:357
-#: admin/partials/members/_member-form.php:406
+#: admin/partials/members/_member-form.php:358
+#: admin/partials/members/_member-form.php:407
+#: admin/partials/members/_member-import.php:106
 msgid "— None —"
 msgstr ""
 
@@ -575,7 +633,8 @@ msgstr ""
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:292
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:524
-#: admin/partials/members/_member-form.php:204
+#: admin/partials/members/_member-form.php:205
+#: includes/MemberImport.php:63
 #: public/partials/swimclma-public-competition-calendar.php:46
 #: public/partials/swimclma-public-competition-calendar.php:89
 #: public/partials/swimclma-public-member-list.php:50
@@ -621,8 +680,9 @@ msgstr ""
 #: admin/partials/members/_member-competition-section.php:367
 #: admin/partials/members/_member-equipment-section.php:73
 #: admin/partials/members/_member-equipment-section.php:177
-#: admin/partials/members/_member-form.php:341
+#: admin/partials/members/_member-form.php:342
 #: admin/partials/orders/swimclma-admin-orders.php:126
+#: includes/MemberImport.php:67
 #: includes/Shortcodes.php:274
 msgid "Notes"
 msgstr ""
@@ -638,7 +698,8 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:351
 #: admin/partials/equipment/swimclma-admin-equipment.php:312
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:328
-#: admin/partials/members/_member-form.php:424
+#: admin/partials/members/_member-form.php:425
+#: admin/partials/members/_member-import.php:208
 msgid "Cancel"
 msgstr ""
 
@@ -720,7 +781,7 @@ msgstr ""
 #: admin/partials/equipment/swimclma-admin-equipment.php:535
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:537
 #: admin/partials/members/_member-competition-section.php:194
-#: admin/partials/members/_member-list.php:266
+#: admin/partials/members/_member-list.php:269
 msgid "Edit"
 msgstr ""
 
@@ -731,7 +792,7 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:592
 #: admin/partials/equipment/swimclma-admin-equipment.php:543
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:545
-#: admin/partials/members/_member-list.php:274
+#: admin/partials/members/_member-list.php:277
 msgid "Delete"
 msgstr ""
 
@@ -781,7 +842,7 @@ msgid "Quick Actions"
 msgstr ""
 
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:185
-#: admin/partials/members/_member-form.php:419
+#: admin/partials/members/_member-form.php:420
 #: includes/PostTypes/Member.php:101
 msgid "Add Member"
 msgstr ""
@@ -962,12 +1023,12 @@ msgid "Edit Club Equipment"
 msgstr ""
 
 #: admin/partials/equipment/swimclma-admin-equipment.php:138
-#: admin/partials/members/_member-form.php:130
+#: admin/partials/members/_member-form.php:131
 msgid "Choose photo"
 msgstr ""
 
 #: admin/partials/equipment/swimclma-admin-equipment.php:141
-#: admin/partials/members/_member-form.php:133
+#: admin/partials/members/_member-form.php:134
 msgid "JPEG or PNG, max 5 MB."
 msgstr ""
 
@@ -1418,24 +1479,29 @@ msgid "Waived"
 msgstr ""
 
 #: admin/partials/members/swimclma-admin-members-list.php:110
-#: admin/partials/members/_member-form.php:94
+#: admin/partials/members/_member-form.php:95
 #: includes/PostTypes/Member.php:102
 msgid "Add New Member"
 msgstr ""
 
-#: admin/partials/members/swimclma-admin-members-list.php:118
+#: admin/partials/members/swimclma-admin-members-list.php:114
+#: admin/partials/members/_member-import.php:219
+msgid "Import Members"
+msgstr ""
+
+#: admin/partials/members/swimclma-admin-members-list.php:123
 msgid "Member saved successfully."
 msgstr ""
 
-#: admin/partials/members/swimclma-admin-members-list.php:124
+#: admin/partials/members/swimclma-admin-members-list.php:129
 msgid "Member deleted."
 msgstr ""
 
-#: admin/partials/members/swimclma-admin-members-list.php:139
+#: admin/partials/members/swimclma-admin-members-list.php:148
 msgid "Choose a member to view:"
 msgstr ""
 
-#: admin/partials/members/swimclma-admin-members-list.php:158
+#: admin/partials/members/swimclma-admin-members-list.php:167
 msgid "No member record is linked to your account yet. Please contact the club."
 msgstr ""
 
@@ -1496,7 +1562,7 @@ msgid "%d ›"
 msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:24
-#: admin/partials/members/_member-form.php:63
+#: admin/partials/members/_member-form.php:64
 msgid "Competition Entries"
 msgstr ""
 
@@ -1550,16 +1616,16 @@ msgid "%s m pool"
 msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:132
-#: admin/partials/members/_member-form.php:394
-#: admin/partials/members/_member-form.php:398
-#: admin/partials/members/_member-list.php:295
+#: admin/partials/members/_member-form.php:395
+#: admin/partials/members/_member-form.php:399
+#: admin/partials/members/_member-list.php:298
 #: public/partials/swimclma-public-member-list.php:97
 msgid "Yes"
 msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:139
-#: admin/partials/members/_member-form.php:394
-#: admin/partials/members/_member-form.php:398
+#: admin/partials/members/_member-form.php:395
+#: admin/partials/members/_member-form.php:399
 msgid "No"
 msgstr ""
 
@@ -1690,7 +1756,7 @@ msgid "Remove fetched results"
 msgstr ""
 
 #: admin/partials/members/_member-equipment-section.php:22
-#: admin/partials/members/_member-form.php:61
+#: admin/partials/members/_member-form.php:62
 #: admin/partials/orders/swimclma-admin-orders.php:50
 msgid "Club Equipment Orders"
 msgstr ""
@@ -1753,7 +1819,7 @@ msgid "Add Order"
 msgstr ""
 
 #: admin/partials/members/_member-fee-section.php:27
-#: admin/partials/members/_member-form.php:59
+#: admin/partials/members/_member-form.php:60
 msgid "Membership Fee Payments"
 msgstr ""
 
@@ -1840,173 +1906,332 @@ msgstr ""
 msgid "Save Payment"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:47
+#: admin/partials/members/_member-form.php:48
 msgid "Standard"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:48
+#: admin/partials/members/_member-form.php:49
 msgid "2nd Child"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:49
+#: admin/partials/members/_member-form.php:50
 msgid "3rd Child"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:55
-#: admin/partials/members/_member-form.php:137
+#: admin/partials/members/_member-form.php:56
+#: admin/partials/members/_member-form.php:138
 msgid "Personal Information"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:56
-#: admin/partials/members/_member-form.php:239
+#: admin/partials/members/_member-form.php:57
+#: admin/partials/members/_member-form.php:240
 msgid "Club Details"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:64
+#: admin/partials/members/_member-form.php:65
 #: admin/partials/members/_member-results-section.php:17
 msgid "Results"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:93
+#: admin/partials/members/_member-form.php:94
 #: includes/PostTypes/Member.php:103
 msgid "Edit Member"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:142
+#: admin/partials/members/_member-form.php:143
+#: admin/partials/members/_member-import.php:168
+#: includes/MemberImport.php:52
 msgid "First Name"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:155
+#: admin/partials/members/_member-form.php:156
+#: admin/partials/members/_member-import.php:169
+#: includes/MemberImport.php:53
 msgid "Last Name"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:168
+#: admin/partials/members/_member-form.php:169
+#: includes/MemberImport.php:58
 #: public/partials/swimclma-public-registration.php:28
 msgid "OIB"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:176
+#: admin/partials/members/_member-form.php:177
 msgid "Personal identification number, 11 digits."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:180
+#: admin/partials/members/_member-form.php:181
+#: admin/partials/members/_member-import.php:170
+#: includes/MemberImport.php:56
 msgid "Date of Birth"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:188
+#: admin/partials/members/_member-form.php:189
+#: admin/partials/members/_member-import.php:173
+#: includes/MemberImport.php:60
 #: includes/Shortcodes.php:272
 #: public/partials/swimclma-public-registration.php:34
 msgid "Email"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:196
+#: admin/partials/members/_member-form.php:197
+#: includes/MemberImport.php:62
 msgid "Street"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:214
+#: admin/partials/members/_member-form.php:215
 #: public/partials/swimclma-public-registration.php:32
 msgid "Contact"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:217
+#: admin/partials/members/_member-form.php:218
+#: admin/partials/members/_member-import.php:172
+#: includes/MemberImport.php:59
 msgid "Parent / Guardian"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:225
+#: admin/partials/members/_member-form.php:226
 msgid "Phone Number"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:246
+#: admin/partials/members/_member-form.php:247
 msgid "Online registration"
 msgstr ""
 
 #. translators: %s: date and time
-#: admin/partials/members/_member-form.php:250
+#: admin/partials/members/_member-form.php:251
 #, php-format
 msgid "Sent on %s, with consent to process the registration."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:254
+#: admin/partials/members/_member-form.php:255
 msgid "The OIB entered already belongs to another member, so it was not saved here:"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:265
-#: admin/partials/members/_member-form.php:382
+#: admin/partials/members/_member-form.php:266
+#: admin/partials/members/_member-form.php:383
 msgid "— No group —"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:288
-#: admin/partials/members/_member-form.php:393
-#: admin/partials/members/_member-list.php:208
+#: admin/partials/members/_member-form.php:289
+#: admin/partials/members/_member-form.php:394
+#: admin/partials/members/_member-list.php:211
+#: includes/MemberImport.php:66
 #: public/partials/swimclma-public-member-list.php:53
 #: public/partials/swimclma-public-member-list.php:96
 msgid "Contestant"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:293
+#: admin/partials/members/_member-form.php:294
 msgid "This member competes in competitions"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:298
+#: admin/partials/members/_member-form.php:299
 msgid "Website"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:303
+#: admin/partials/members/_member-form.php:304
 msgid "Do not show this member on the website"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:306
+#: admin/partials/members/_member-form.php:307
 msgid "For example, when a parent does not want the child listed. Hides the member from the public group list, attendance, and results. Club staff still see everything here."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:311
-#: admin/partials/members/_member-form.php:401
+#: admin/partials/members/_member-form.php:312
+#: admin/partials/members/_member-form.php:402
 msgid "Membership Fee Tier"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:321
+#: admin/partials/members/_member-form.php:322
 msgid "Use 2nd/3rd Child for siblings in the same family who qualify for a discounted rate."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:327
-#: admin/partials/members/_member-form.php:405
+#: admin/partials/members/_member-form.php:328
+#: admin/partials/members/_member-form.php:406
 msgid "Pristupnica (PDF)"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:332
+#: admin/partials/members/_member-form.php:333
 msgid "Current file:"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:337
+#: admin/partials/members/_member-form.php:338
 msgid "HPS membership form (PDF)."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:345
+#: admin/partials/members/_member-form.php:346
 msgid "Only club staff see these notes. Parents do not."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:353
+#: admin/partials/members/_member-form.php:354
 msgid "Linked Parent Account"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:366
+#: admin/partials/members/_member-form.php:367
 msgid "The WP user account this member's parent uses to sign in — grants read-only access to this member's page, plus editing their own personal info."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:370
+#: admin/partials/members/_member-form.php:371
 msgid "No Parent accounts exist yet — create a user with the \"Parent\" role under Users to link one here."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:397
+#: admin/partials/members/_member-form.php:398
 msgid "Shown on the website"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:410
+#: admin/partials/members/_member-form.php:411
 msgid "Club Details are managed by club staff and can't be changed here."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:419
+#: admin/partials/members/_member-form.php:420
 msgid "Update Member"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:18
+msgid "Bring in the list your club already has. Nothing is saved until you have checked it on the next screen."
+msgstr ""
+
+#: admin/partials/members/_member-import.php:25
+msgid "From Excel"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:28
+msgid "An Excel workbook (.xlsx) or a CSV file. The first sheet is read, and the columns are recognised by their headings, in any order: first name, last name, date of birth, OIB, parent, email, phone, address, group…"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:29
+msgid "Download an empty table"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:34
+msgid "Or paste a list"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:35
+msgid "Swimming school 1"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:37
+msgid "Copy it from Word or Excel: the name of a group, and below it a swimmer in each row with the year of birth. Several groups next to each other in a table work too."
+msgstr ""
+
+#: admin/partials/members/_member-import.php:41
+msgid "Continue"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:76
+msgid "1. What is in each column"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:87
+msgid "(no heading)"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:91
+msgid "— Leave out —"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:102
+msgid "2. Settings"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:104
+msgid "Group for swimmers without one in the list:"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:113
+msgid "Add groups from the list that do not exist yet"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:115
+msgid "Where only the year of birth is known, enter 1 January of that year (the age category will be right; correct the date later)"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:116
+msgid "Do not show these members on the website"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:117
+msgid "Update the preview"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:121
+msgid "3. Check"
+msgstr ""
+
+#. translators: %d: number of members
+#: admin/partials/members/_member-import.php:124
+#, php-format
+msgid "%d new member"
+msgid_plural "%d new members"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rows
+#: admin/partials/members/_member-import.php:127
+#, php-format
+msgid "%d is already a member and will be skipped"
+msgid_plural "%d are already members and will be skipped"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rows
+#: admin/partials/members/_member-import.php:131
+#, php-format
+msgid "%d row without a full name will be skipped"
+msgid_plural "%d rows without a full name will be skipped"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: names of groups
+#: admin/partials/members/_member-import.php:135
+#, php-format
+msgid "New groups: %s"
+msgstr ""
+
+#. translators: %d: number of members
+#: admin/partials/members/_member-import.php:139
+#, php-format
+msgid "%d with only the year of birth; it will be written in the staff notes"
+msgid_plural "%d with only the year of birth; it will be written in the staff notes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/partials/members/_member-import.php:144
+msgid "Look at these"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:147
+msgid "Row"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:148
+#: includes/MemberImport.php:54
+msgid "First and last name"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:164
+msgid "New members"
+msgstr ""
+
+#: admin/partials/members/_member-import.php:174
+#: includes/MemberImport.php:61
+#: includes/Shortcodes.php:273
+#: public/partials/swimclma-public-registration.php:35
+msgid "Phone"
+msgstr ""
+
+#. translators: %d: number of members
+#: admin/partials/members/_member-import.php:205
+#, php-format
+msgid "Import %d member"
+msgid_plural "Import %d members"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/partials/members/_member-import.php:225
+msgid "Show members"
 msgstr ""
 
 #. translators: %d: number of registrations
@@ -2045,23 +2270,27 @@ msgstr ""
 msgid "No members yet."
 msgstr ""
 
-#: admin/partials/members/_member-list.php:205
+#: admin/partials/members/_member-list.php:196
+msgid "Import a list"
+msgstr ""
+
+#: admin/partials/members/_member-list.php:208
 #: public/partials/swimclma-public-member-list.php:49
 #: public/partials/swimclma-public-member-list.php:81
 msgid "Birthday"
 msgstr ""
 
-#: admin/partials/members/_member-list.php:210
+#: admin/partials/members/_member-list.php:213
 msgid "Membership Fee"
 msgstr ""
 
-#: admin/partials/members/_member-list.php:238
+#: admin/partials/members/_member-list.php:241
 #: includes/PostTypes/Equipment.php:110
 #: public/partials/swimclma-public-member-list.php:73
 msgid "y"
 msgstr ""
 
-#: admin/partials/members/_member-list.php:273
+#: admin/partials/members/_member-list.php:276
 msgid "Delete this member? This cannot be undone."
 msgstr ""
 
@@ -2387,6 +2616,68 @@ msgstr ""
 msgid "Question about club equipment: %s"
 msgstr ""
 
+#: includes/MemberImport.php:55
+msgid "Last and first name"
+msgstr ""
+
+#: includes/MemberImport.php:57
+msgid "Year of birth"
+msgstr ""
+
+#: includes/MemberImport.php:324
+msgid "The first or last name is missing."
+msgstr ""
+
+#: includes/MemberImport.php:336
+msgid "Already in the list of members, or twice in the file. Nothing will be changed."
+msgstr ""
+
+#. translators: 1: first name, 2: last name
+#: includes/MemberImport.php:342
+#, php-format
+msgid "Three names: check that \"%1$s\" is the first name and \"%2$s\" the last name."
+msgstr ""
+
+#. translators: %s: year
+#: includes/MemberImport.php:346
+#, php-format
+msgid "Only the year of birth is known: %s."
+msgstr ""
+
+#: includes/MemberImport.php:353
+msgid "No date of birth."
+msgstr ""
+
+#. translators: %s: text from the file
+#: includes/MemberImport.php:355
+#, php-format
+msgid "The date of birth \"%s\" is not clear and will be left empty."
+msgstr ""
+
+#. translators: %s: text from the file
+#: includes/MemberImport.php:359
+#, php-format
+msgid "The OIB \"%s\" is not valid and will be left empty."
+msgstr ""
+
+#. translators: %s: text from the file
+#: includes/MemberImport.php:364
+#, php-format
+msgid "The email \"%s\" is not valid and will be left empty."
+msgstr ""
+
+#. translators: %s: text from the file
+#: includes/MemberImport.php:370
+#, php-format
+msgid "The status \"%s\" is not known; the member will be active."
+msgstr ""
+
+#. translators: %s: group name
+#: includes/MemberImport.php:383
+#, php-format
+msgid "There is no group \"%s\"; the member will be without a group."
+msgstr ""
+
 #: includes/Pagination.php:56
 msgid "‹ Previous"
 msgstr ""
@@ -2634,11 +2925,6 @@ msgstr ""
 msgid "Ordered by"
 msgstr ""
 
-#: includes/Shortcodes.php:273
-#: public/partials/swimclma-public-registration.php:35
-msgid "Phone"
-msgstr ""
-
 #. translators: %s: equipment item name
 #: includes/Shortcodes.php:289
 #, php-format
@@ -2753,6 +3039,30 @@ msgstr ""
 #: includes/SlipMailer.php:239
 #, php-format
 msgid "Payment slips for %s"
+msgstr ""
+
+#: includes/Spreadsheet.php:27
+#: includes/Spreadsheet.php:53
+msgid "The file is empty."
+msgstr ""
+
+#: includes/Spreadsheet.php:32
+msgid "This is an old or password-protected Excel file. Open it in Excel, choose Save As and the type \"Excel Workbook (.xlsx)\", without a password."
+msgstr ""
+
+#. translators: %d: number of rows
+#: includes/Spreadsheet.php:57
+#, php-format
+msgid "The file has too many rows. Split it into files of up to %d rows."
+msgstr ""
+
+#: includes/Spreadsheet.php:74
+#: includes/Spreadsheet.php:116
+msgid "This file can't be read. Save the list as an Excel workbook (.xlsx) and try again."
+msgstr ""
+
+#: includes/Spreadsheet.php:114
+msgid "Your hosting can't open Excel files. In Excel choose Save As and the type \"CSV UTF-8\", and upload that file."
 msgstr ""
 
 #: includes/Taxonomies/Age_Category.php:51
