@@ -63,8 +63,9 @@ $days_short = [
     'sun' => __( 'Sun', 'swim-club-manager' ),
 ];
 
-$all_programs = get_terms( [ 'taxonomy' => 'swimclma_program', 'hide_empty' => false ] );
-$all_seasons  = get_terms( [ 'taxonomy' => 'swimclma_season',  'hide_empty' => false ] );
+// Programmes can no longer be assigned; offer the filter only where older groups still have one.
+$all_programs = get_terms( [ 'taxonomy' => 'swimclma_program', 'hide_empty' => true ] );
+$all_seasons  = get_terms( [ 'taxonomy' => 'swimclma_season',  'hide_empty' => false, 'orderby' => 'slug', 'order' => 'DESC' ] );
 ?>
 <div class="wrap swimclma-admin">
 
@@ -103,6 +104,12 @@ $all_seasons  = get_terms( [ 'taxonomy' => 'swimclma_season',  'hide_empty' => f
 
         $current_seasons = $group_id ? wp_get_post_terms( $group_id, 'swimclma_season' ) : [];
         $current_season  = ! empty( $current_seasons ) ? $current_seasons[0]->term_id : 0;
+
+        // Default season to active season when adding new.
+        if ( ! $is_edit ) {
+            $active_term    = get_term_by( 'slug', \SwimClub\Season::active(), \SwimClub\Taxonomies\Season::TAXONOMY );
+            $current_season = $active_term ? $active_term->term_id : 0;
+        }
     ?>
 
     <h2 style="margin-top:0;"><?php echo $is_edit

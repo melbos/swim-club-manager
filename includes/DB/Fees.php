@@ -86,7 +86,7 @@ class Fees {
 
         $row = [
             'member_id' => $member_id,
-            'season'    => get_option( 'swimclma_active_season', '' ),
+            'season'    => \SwimClub\Season::for_month( $year, $month ),
             'month'     => $month,
             'year'      => $year,
             'amount'    => '' !== $data['amount'] ? $data['amount'] : '0.00',

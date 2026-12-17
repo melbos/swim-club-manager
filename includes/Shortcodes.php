@@ -9,6 +9,7 @@
  *   [swimclma_member_list]
  *   [swimclma_attendance_stats member_id="123"]
  *   [swimclma_member_results member_id="123"]
+ *   [swimclma_registration] (see Registration.php)
  *
  * @package SwimClub
  */
@@ -35,9 +36,11 @@ class Shortcodes {
     // ── Groups schedule ───────────────────────────────────────────────────────
 
     public function groups_schedule( array $atts ): string {
+        $season_requested = isset( $atts['season'] );
+
         $atts = shortcode_atts( [
             'group_id' => 0,
-            'season'   => get_option( 'swimclma_active_season', '2025-26' ),
+            'season'   => \SwimClub\Season::active(),
         ], $atts, 'swimclma_groups_schedule' );
 
         $args = [
@@ -64,12 +67,20 @@ class Shortcodes {
 
         $groups = get_posts( $args );
 
+        // A new season starts before groups are moved into it. Unless the page asks
+        // for a specific season, keep showing last season's schedule until then.
+        if ( empty( $groups ) && ! $season_requested ) {
+            $args['tax_query'][0]['terms'] = Season::previous( $atts['season'] );
+            $groups = get_posts( $args );
+        }
+
         if ( empty( $groups ) ) {
             return '<p>' . esc_html__( 'No training groups available.', 'swim-club-manager' ) . '</p>';
         }
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-groups-schedule.php';
+        require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-groups-schedule.php';
+        swim_club_manager_render_groups_schedule_public( $groups );
         return ob_get_clean();
     }
 
@@ -77,7 +88,7 @@ class Shortcodes {
 
     public function competition_calendar( array $atts ): string {
         $atts = shortcode_atts( [
-            'season' => get_option( 'swimclma_active_season', '2025-26' ),
+            'season' => \SwimClub\Season::active(),
         ], $atts, 'swimclma_competition_calendar' );
 
         $competitions = get_posts( [
@@ -99,7 +110,8 @@ class Shortcodes {
         }
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-competition-calendar.php';
+        require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-competition-calendar.php';
+        swim_club_manager_render_competition_calendar( $competitions );
         return ob_get_clean();
     }
 
@@ -153,7 +165,8 @@ class Shortcodes {
         }
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-equipment-catalog.php';
+        require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-equipment-catalog.php';
+        swim_club_manager_render_equipment_catalog( $items );
         return ob_get_clean();
     }
 
@@ -318,7 +331,7 @@ class Shortcodes {
         }
 
         $atts = shortcode_atts( [
-            'season' => get_option( 'swimclma_active_season', '2025-26' ),
+            'season' => \SwimClub\Season::active(),
         ], $atts, 'swimclma_member_list' );
 
         $args = [
@@ -336,7 +349,8 @@ class Shortcodes {
         $members       = $pagination['items'];
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-member-list.php';
+        require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-member-list.php';
+        swim_club_manager_render_member_list( $members, $pagination, $list_base_url );
         return ob_get_clean();
     }
 
@@ -346,14 +360,15 @@ class Shortcodes {
         $atts      = shortcode_atts( [ 'member_id' => 0 ], $atts, 'swimclma_attendance_stats' );
         $member_id = absint( $atts['member_id'] );
 
-        if ( ! $member_id ) {
+        if ( ! $member_id || 'swimclma_member' !== get_post_type( $member_id ) || get_post_meta( $member_id, '_swimclma_hide_public', true ) ) {
             return '';
         }
 
         $rate = PostTypes\Member::attendance_rate( $member_id );
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-attendance-stats.php';
+        require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-attendance-stats.php';
+        swim_club_manager_render_attendance_stats( $rate );
         return ob_get_clean();
     }
 
@@ -363,7 +378,7 @@ class Shortcodes {
         $atts      = shortcode_atts( [ 'member_id' => 0 ], $atts, 'swimclma_member_results' );
         $member_id = absint( $atts['member_id'] );
 
-        if ( ! $member_id || 'swimclma_member' !== get_post_type( $member_id ) ) {
+        if ( ! $member_id || 'swimclma_member' !== get_post_type( $member_id ) || get_post_meta( $member_id, '_swimclma_hide_public', true ) ) {
             return '';
         }
 
@@ -371,7 +386,8 @@ class Shortcodes {
         $results_base_url = remove_query_arg( 'results_page' );
 
         ob_start();
-        include SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-member-results.php';
+        require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-member-results.php';
+        swim_club_manager_render_member_results( $member_id, $results, $results_base_url );
         return ob_get_clean();
     }
 }

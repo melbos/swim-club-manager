@@ -44,7 +44,13 @@ class MemberController extends Controller {
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by Member::sanitize_oib() (digit-extraction has no built-in WPCS-recognized equivalent) and rejected below unless it matches the full OIB format. No effect on Plugin Check (it ignores ignore comments) — left as local-dev/documentation only.
         $oib = \SwimClub\PostTypes\Member::sanitize_oib( wp_unslash( $_POST['_swimclma_oib'] ?? '' ) );
 
-        if ( ! \SwimClub\PostTypes\Member::is_valid_oib( $oib ) ) {
+        // Someone who registered online may not have given an OIB yet; they can be
+        // reviewed and saved without it. Once entered, it can be changed but not removed.
+        $oib_not_given_yet = '' === $oib && $member_id
+            && get_post_meta( $member_id, \SwimClub\Registration::META_DATE, true )
+            && ! get_post_meta( $member_id, '_swimclma_oib', true );
+
+        if ( ! $oib_not_given_yet && ! \SwimClub\PostTypes\Member::is_valid_oib( $oib ) ) {
             wp_die( esc_html__( 'A valid 11-digit OIB is required.', 'swim-club-manager' ) );
         }
 
@@ -52,7 +58,7 @@ class MemberController extends Controller {
         // -- OIB is meant to be unique, so this result set is always tiny (0-1 rows in
         // practice), and avoiding an exclusionary query param sidesteps
         // WPVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude.
-        $oib_owner = get_posts( [
+        $oib_owner = $oib_not_given_yet ? [] : get_posts( [
             'post_type'      => 'swimclma_member',
             'post_status'    => 'publish',
             'posts_per_page' => -1,
@@ -111,8 +117,9 @@ class MemberController extends Controller {
                 return in_array( $key, [ '_swimclma_photo_id', '_swimclma_pristupnica_id' ], true );
             },
             [
-                // Checkbox — absent from POST when unchecked.
+                // Checkboxes — absent from POST when unchecked.
                 '_swimclma_is_contestant' => isset( $_POST['_swimclma_is_contestant'] ) ? 1 : 0,
+                '_swimclma_hide_public'   => isset( $_POST['_swimclma_hide_public'] ) ? 1 : 0,
             ]
         );
 

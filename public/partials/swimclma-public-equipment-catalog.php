@@ -162,4 +162,3 @@ $order_result = isset( $_GET['swimclma_order'] ) ? sanitize_key( $_GET['swimclma
 </div>
 <?php
 }
-swim_club_manager_render_equipment_catalog( $items );

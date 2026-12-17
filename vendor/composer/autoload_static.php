@@ -119,6 +119,8 @@ class ComposerStaticInite194a0d8b9ac67989330e1f41bc70053
         'SwimClub\\PostTypes\\Group' => __DIR__ . '/../..' . '/includes/PostTypes/Group.php',
         'SwimClub\\PostTypes\\Member' => __DIR__ . '/../..' . '/includes/PostTypes/Member.php',
         'SwimClub\\Public\\PublicAssets' => __DIR__ . '/../..' . '/public/PublicAssets.php',
+        'SwimClub\\Registration' => __DIR__ . '/../..' . '/includes/Registration.php',
+        'SwimClub\\Season' => __DIR__ . '/../..' . '/includes/Season.php',
         'SwimClub\\Shortcodes' => __DIR__ . '/../..' . '/includes/Shortcodes.php',
         'SwimClub\\Taxonomies\\Age_Category' => __DIR__ . '/../..' . '/includes/Taxonomies/Age_Category.php',
         'SwimClub\\Taxonomies\\Program' => __DIR__ . '/../..' . '/includes/Taxonomies/Program.php',

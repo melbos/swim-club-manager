@@ -24,6 +24,12 @@ class SettingsController extends Controller {
             update_option( $key, sanitize_text_field( wp_unslash( $_POST[ $key ] ?? '' ) ) );
         }
 
+        $season = sanitize_key( wp_unslash( $_POST['swimclma_active_season'] ?? '' ) );
+        update_option(
+            \SwimClub\Season::OPTION,
+            \SwimClub\Season::is_valid( $season ) ? $season : \SwimClub\Season::AUTO
+        );
+
         wp_safe_redirect( admin_url( 'admin.php?page=swimclma-settings&saved=1' ) );
         exit;
     }

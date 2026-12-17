@@ -2,9 +2,9 @@
 Contributors:       mebo
 Tags:               sports, swimming, club, members, attendance
 Requires at least:  6.4
-Tested up to:       7.1
+Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.2.0
+Stable tag:         1.3.0
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,12 +25,13 @@ All data is managed through the WordPress admin. Shortcodes are available for fr
 
 == Shortcodes ==
 
-* `[swimclma_groups_schedule program="competitive" season="2025-26"]` — training groups & weekly schedule (both attributes optional)
+* `[swimclma_groups_schedule group_id="123" season="2025-26"]` — training groups & weekly schedule (both attributes optional)
 * `[swimclma_competition_calendar season="2025-26"]` — upcoming competitions for a season
 * `[swimclma_equipment_catalog in_stock="1"]` — club equipment catalog with an "order via email" form
-* `[swimclma_member_list program="competitive"]` — member list (visible to logged-in staff only)
+* `[swimclma_member_list]` — member list (visible to logged-in staff only)
 * `[swimclma_attendance_stats member_id="123"]` — one member's attendance rate
 * `[swimclma_member_results member_id="123"]` — one member's personal-best times, grouped by pool length, year and discipline
+* `[swimclma_registration]` — membership registration form; new registrations appear in Members as Pending, and the club and the parent get an email
 
 == Installation ==
 
@@ -72,6 +73,24 @@ Sub-namespaces map to subdirectories one-to-one, and the filename must match the
 * `includes/Activator.php` and `includes/Deactivator.php` are autoloaded like everything else; they don't need to be required manually before `plugins_loaded` since `register_activation_hook()`/`register_deactivation_hook()` only invoke their callback once WordPress actually fires the (de)activation event, by which point the autoloader is already registered.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: `[swimclma_registration]` shortcode — parents register online, and club staff review the registration before the member becomes active
+* New: Active Season setting — automatic (switches every 1 September) or a fixed season of your choice
+* New: seasons go back to 2001/02, and season lists show the newest first
+* Fixed: seasons after 2025/26 are now created automatically, including the next one so you can prepare ahead
+* Fixed: a membership fee is now filed under the season of its own month and year; existing records are corrected once on upgrade
+* Fixed: attendance rates, the dashboard, and shortcodes were stuck on season 2025/26
+* Fixed: competitions from 1 September 2026 that were filed under 2025/26 by default move to the correct season
+* New: "Do not show this member on the website" option on the member's Club Details, which hides the member from the public group list, attendance, and results
+* Security: member names could be read by anyone through the WordPress REST API; members are no longer available there
+* Fixed: attendance shortcode showed 0% for a member that does not exist
+* Fixed: using the same shortcode more than once on a page caused a fatal error
+* Fixed: shortcode icons were missing for visitors who are not logged in
+* Groups schedule shortcode: shows last season's groups until groups are assigned to the new season
+* Training groups are no longer created on activation — each club adds its own; existing groups are kept
+* The programme filter on the Groups page appears only if a group still has a programme; removed unused programme setup code and the non-working `program` attribute from the docs
+* New groups are assigned to the active season by default
 
 = 1.2.0 =
 * Members list: removed the City column and adjusted the Name, Group, and Membership Fee column widths

@@ -22,6 +22,7 @@ function swim_club_manager_render_settings(): void {
 wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ?? '' ), 'swimclma_admin_view' );
 
 $orders_email      = get_option( 'swimclma_club_email', '' );
+$season_choice     = get_option( \SwimClub\Season::OPTION, \SwimClub\Season::AUTO );
 $fee_standard      = get_option( 'swimclma_membership_fee', '' );
 $fee_second_child  = get_option( 'swimclma_membership_fee_2nd_child', '' );
 $fee_third_child   = get_option( 'swimclma_membership_fee_3rd_child', '' );
@@ -39,6 +40,29 @@ $fee_third_child   = get_option( 'swimclma_membership_fee_3rd_child', '' );
     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
         <?php wp_nonce_field( 'swimclma_save_settings', 'swimclma_settings_nonce' ); ?>
         <input type="hidden" name="action" value="swimclma_save_settings">
+
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Season', 'swim-club-manager' ); ?></h3>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row"><label for="swimclma_active_season"><?php esc_html_e( 'Active Season', 'swim-club-manager' ); ?></label></th>
+                <td>
+                    <select id="swimclma_active_season" name="swimclma_active_season">
+                        <option value="<?php echo esc_attr( \SwimClub\Season::AUTO ); ?>" <?php selected( $season_choice, \SwimClub\Season::AUTO ); ?>>
+                            <?php
+                            /* translators: %s = season label, e.g. 2026-27 */
+                            echo esc_html( sprintf( __( 'Automatic (currently %s)', 'swim-club-manager' ), \SwimClub\Season::current() ) );
+                            ?>
+                        </option>
+                        <?php foreach ( array_reverse( \SwimClub\Season::all(), true ) as $slug => $name ) : ?>
+                            <option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $season_choice, $slug ); ?>><?php echo esc_html( $name ); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <p class="description">
+                        <?php esc_html_e( 'Automatic switches to the new season every 1 September. Choose a season only to keep working in it.', 'swim-club-manager' ); ?>
+                    </p>
+                </td>
+            </tr>
+        </table>
 
         <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Membership Fees', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
@@ -77,16 +101,16 @@ $fee_third_child   = get_option( 'swimclma_membership_fee_3rd_child', '' );
             </tr>
         </table>
 
-        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Club Equipment Orders', 'swim-club-manager' ); ?></h3>
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Website Forms', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><label for="swimclma_club_email"><?php esc_html_e( 'Orders Email Recipient', 'swim-club-manager' ); ?></label></th>
+                <th scope="row"><label for="swimclma_club_email"><?php esc_html_e( 'Club Email', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="email" id="swimclma_club_email" name="swimclma_club_email"
                            value="<?php echo esc_attr( $orders_email ); ?>"
                            class="regular-text" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
                     <p class="description">
-                        <?php esc_html_e( 'Club equipment order requests submitted from the website are sent here. Leave blank to use the site admin email.', 'swim-club-manager' ); ?>
+                        <?php esc_html_e( 'Club equipment orders and membership registrations submitted from the website are sent here. Leave blank to use the site admin email.', 'swim-club-manager' ); ?>
                     </p>
                 </td>
             </tr>

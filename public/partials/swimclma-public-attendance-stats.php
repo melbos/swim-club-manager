@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 function swim_club_manager_render_attendance_stats( float $rate ): void {
 
 $rate    = max( 0.0, min( 100.0, $rate ) );
-$season  = get_option( 'swimclma_active_season', '' );
+$season  = \SwimClub\Season::active();
 $bar_color = $rate >= 80 ? '#28a745' : ( $rate >= 50 ? '#ffc107' : '#dc3545' );
 ?>
 <div class="swimclma-attendance-stats">
@@ -38,4 +38,3 @@ $bar_color = $rate >= 80 ? '#28a745' : ( $rate >= 50 ? '#ffc107' : '#dc3545' );
 </div>
 <?php
 }
-swim_club_manager_render_attendance_stats( $rate );

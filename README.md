@@ -2,7 +2,7 @@
 
 **Member management, training attendance, groups & schedules, competition calendar, and club equipment catalog — all in one place.**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-2e7d32?style=flat-square)](README.txt)
+[![Version](https://img.shields.io/badge/version-1.3.0-2e7d32?style=flat-square)](README.txt)
 [![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-75D368?style=flat-square)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-018EFB?style=flat-square)](https://php.net)
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-135e96?style=flat-square)](LICENSE)
@@ -58,12 +58,13 @@ The admin UI uses a consistent blue-to-green palette across the dashboard, stat 
 
 | Shortcode | Description |
 |---|---|
-| `[swimclma_groups_schedule program="competitive" season="2025-26"]` | Training groups & weekly schedule (both attributes optional) |
+| `[swimclma_groups_schedule group_id="123" season="2025-26"]` | Training groups & weekly schedule (both attributes optional) |
 | `[swimclma_competition_calendar season="2025-26"]` | Upcoming competitions for a season |
 | `[swimclma_equipment_catalog in_stock="1"]` | Club equipment catalog with an "order via email" form |
-| `[swimclma_member_list program="competitive"]` | Member list (visible to logged-in staff only) |
+| `[swimclma_member_list]` | Member list (visible to logged-in staff only) |
 | `[swimclma_attendance_stats member_id="123"]` | One member's attendance rate |
 | `[swimclma_member_results member_id="123"]` | One member's personal-best times, grouped by pool length, year and discipline |
+| `[swimclma_registration]` | Membership registration form; new registrations appear in Members as Pending |
 
 ## 📦 Installation
 

@@ -20,7 +20,7 @@ function swim_club_manager_render_dashboard(): void {
 
 $total_members  = (int) wp_count_posts( 'swimclma_member' )->publish;
 $total_groups   = (int) wp_count_posts( 'swimclma_group' )->publish;
-$active_season  = get_option( 'swimclma_active_season', '2025-26' );
+$active_season  = \SwimClub\Season::active();
 $club_name      = get_option( 'swimclma_club_name', '' );
 
 $active_members = count( get_posts( [
@@ -325,6 +325,10 @@ if ( $has_groups && $has_members ) {
                         [
                             'code' => '[swimclma_member_results member_id="123"]',
                             'desc' => __( 'One member\'s personal-best times, grouped by pool length, year and discipline.', 'swim-club-manager' ),
+                        ],
+                        [
+                            'code' => '[swimclma_registration]',
+                            'desc' => __( 'Membership registration form. New registrations appear in Members as Pending.', 'swim-club-manager' ),
                         ],
                     ];
                     ?>
