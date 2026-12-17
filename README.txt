@@ -4,7 +4,7 @@ Tags:               sports, swimming, club, members, attendance
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.3.2
+Stable tag:         1.4.0
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,14 @@ All data is managed through the WordPress admin. Shortcodes are available for fr
 * `[swimclma_attendance_stats member_id="123"]` — one member's attendance rate
 * `[swimclma_member_results member_id="123"]` — one member's personal-best times, grouped by pool length, year and discipline
 * `[swimclma_registration]` — membership registration form; new registrations appear in Members as Pending, and the club and the parent get an email
+
+== External services ==
+
+The plugin can fetch a swimmer's results from [croswimspace.org](https://croswimspace.org/), the public results database of the Croatian Swimming Federation (Hrvatski plivački savez). This is optional and useful only to clubs in Croatia.
+
+Nothing is sent until a staff member presses **Fetch results** or **Refresh results** on a member's Results tab. The first time, the member's first and last name are sent to find the swimmer; after that, only the swimmer's code in that database. The request comes from your server, so the service also sees its IP address. The fetched results are stored on your site until you press **Remove fetched results** or delete the member.
+
+The service publishes no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
 
 == Installation ==
 
@@ -74,9 +82,13 @@ Sub-namespaces map to subdirectories one-to-one, and the filename must match the
 
 == Changelog ==
 
-= 1.3.2 =
+= 1.4.0 =
+* New: fetch a swimmer's official results from croswimspace.org, the results database of the Croatian Swimming Federation, on the member's Results tab
+* New: individual medley disciplines (100, 200 and 400 m)
 * Fixed: training times overlapped in the weekly schedule of groups with two trainings a day; times are 24-hour, so the AM and PM marks are gone
-* The weekly schedule scrolls sideways on narrow screens
+* Fixed: names with č, ć, đ, š and ž are in the right alphabetical order on the website
+* Competition calendar: dates stay on one line and age categories run from youngest to oldest
+* Results tables keep the year in view and show when there is more to scroll to
 
 = 1.3.1 =
 * New: Croatian translation

@@ -90,6 +90,7 @@ class CompetitionEntries {
      */
     public static function get_personal_bests( int $member_id ): array {
         $entries = self::get_for_member( $member_id );
+        $entries = array_merge( $entries, \SwimClub\Croswim::as_entries( $member_id, $entries ) );
 
         $pool_lengths = [];
         foreach ( self::POOL_LENGTHS as $pl ) {

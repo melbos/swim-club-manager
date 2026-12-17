@@ -20,6 +20,9 @@
     </p>
 
     <?php
+        require_once __DIR__ . '/_member-croswim.php';
+        swim_club_manager_render_member_croswim( $member_id );
+
         $results             = \SwimClub\DB\CompetitionEntries::get_personal_bests( $member_id );
         $results_base_url    = admin_url( "admin.php?page=swimclma-members&action=edit&id={$member_id}&tab=results" );
         require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-member-results.php';

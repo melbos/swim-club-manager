@@ -12,6 +12,10 @@
   opacity: .55;
 }
 
+.sc-cc-date {
+  white-space: nowrap;
+}
+
 .sc-cc-badge {
   display: inline-block;
   padding: 2px 8px;
@@ -35,6 +39,10 @@
   &--type-international {
     background: $color-amber-bg;
     color: $color-amber-text;
+  }
+
+  &[class*='--obligation-'] {
+    white-space: normal; // the longest label would push the dates together
   }
 
   &--obligation-mandatory {

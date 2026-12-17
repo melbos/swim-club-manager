@@ -58,6 +58,11 @@ $today = current_time( 'Y-m-d' );
                 $c_obligation = get_post_meta( $comp->ID, '_swimclma_obligation', true ) ?: 'none';
 
                 $age_cat_terms = wp_get_post_terms( $comp->ID, 'swimclma_age_category' );
+                if ( is_array( $age_cat_terms ) ) {
+                    // Youngest first, not alphabetically.
+                    $age_order = array_flip( array_keys( \SwimClub\Taxonomies\Age_Category::CATEGORIES ) );
+                    usort( $age_cat_terms, static fn( $a, $b ) => ( $age_order[ $a->slug ] ?? 99 ) <=> ( $age_order[ $b->slug ] ?? 99 ) );
+                }
                 $age_cat_names = ! empty( $age_cat_terms ) && ! is_wp_error( $age_cat_terms )
                     ? wp_list_pluck( $age_cat_terms, 'name' )
                     : [];
@@ -72,12 +77,14 @@ $today = current_time( 'Y-m-d' );
                     $date_display = $ds->format( 'j. n. Y.' );
                 } elseif ( $ds->format( 'Y-m' ) === $de->format( 'Y-m' ) ) {
                     $date_display = $ds->format( 'j.' ) . '–' . $de->format( 'j. n. Y.' );
+                } elseif ( $ds->format( 'Y' ) === $de->format( 'Y' ) ) {
+                    $date_display = $ds->format( 'j. n.' ) . ' – ' . $de->format( 'j. n. Y.' );
                 } else {
                     $date_display = $ds->format( 'j. n. Y.' ) . ' – ' . $de->format( 'j. n. Y.' );
                 }
             ?>
             <tr class="<?php echo $is_past ? 'sc-cc-row--past' : ''; ?>">
-                <td data-colname="<?php esc_attr_e( 'Date', 'swim-club-manager' ); ?>"><?php echo esc_html( $date_display ); ?></td>
+                <td class="sc-cc-date" data-colname="<?php esc_attr_e( 'Date', 'swim-club-manager' ); ?>"><?php echo esc_html( $date_display ); ?></td>
                 <td data-colname="<?php esc_attr_e( 'Competition', 'swim-club-manager' ); ?>"><?php echo esc_html( $comp->post_title ); ?></td>
                 <td data-colname="<?php esc_attr_e( 'City', 'swim-club-manager' ); ?>"><?php echo esc_html( $c_city ?: '—' ); ?></td>
                 <td data-colname="<?php esc_attr_e( 'Type', 'swim-club-manager' ); ?>">

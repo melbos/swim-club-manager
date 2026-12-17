@@ -43,6 +43,7 @@ final class Plugin {
         $membership_fees     = new Admin\Controllers\MembershipFeeController();
         $competition_entries = new Admin\Controllers\CompetitionEntryController();
         $settings            = new Admin\Controllers\SettingsController();
+        $croswim             = new Admin\Controllers\CroswimController();
 
         add_action( 'admin_init', static function () {
             $role         = get_role( 'administrator' );
@@ -130,6 +131,8 @@ final class Plugin {
         add_action( 'admin_post_swimclma_delete_membership_fee',  [ $membership_fees, 'delete' ] );
         add_action( 'admin_post_swimclma_save_competition_entry',   [ $competition_entries, 'save' ] );
         add_action( 'admin_post_swimclma_delete_competition_entry', [ $competition_entries, 'delete' ] );
+        add_action( 'admin_post_swimclma_croswim_fetch',          [ $croswim, 'fetch' ] );
+        add_action( 'admin_post_swimclma_croswim_forget',         [ $croswim, 'forget' ] );
         add_action( 'admin_post_swimclma_save_settings',          [ $settings, 'save' ] );
         add_filter( 'plugin_action_links_' . SWIM_CLUB_MANAGER_PLUGIN_BASE, [ $admin, 'add_action_links' ] );
 

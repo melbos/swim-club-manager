@@ -3,7 +3,7 @@
  * Plugin Name:       Swim Club Manager
  * Plugin URI:        https://github.com/melbos/sc-plugin
  * Description:       Member management, training attendance, groups & schedules, competition calendar, and club equipment catalog for swimming clubs.
- * Version:           1.3.2
+ * Version:           1.4.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            melbos
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-define( 'SWIM_CLUB_MANAGER_VERSION',     '1.3.2' );
+define( 'SWIM_CLUB_MANAGER_VERSION',     '1.4.0' );
 define( 'SWIM_CLUB_MANAGER_PLUGIN_FILE', __FILE__ );
 define( 'SWIM_CLUB_MANAGER_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
 define( 'SWIM_CLUB_MANAGER_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );
