@@ -74,7 +74,7 @@ The admin UI uses a consistent blue-to-green palette across the dashboard, stat 
 
 ## 🛠️ Developer Notes
 
-Autoloading conventions, the admin controller architecture, and the Sass build for public-facing styles are documented in [`README.txt`](README.txt) under **Developer Notes**.
+How the code is organised, autoloading, and the Sass build: [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 
 ## 📄 License
 
