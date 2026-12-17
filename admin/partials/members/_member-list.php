@@ -192,6 +192,9 @@
                    class="button button-primary">
                     <?php esc_html_e( 'Add your first member', 'swim-club-manager' ); ?>
                 </a>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members&action=import' ) ); ?>" class="button">
+                    <?php esc_html_e( 'Import a list', 'swim-club-manager' ); ?>
+                </a>
             <?php endif; ?>
         </div>
 
