@@ -200,10 +200,12 @@ if ( $has_groups && $has_members ) {
                         <span class="dashicons dashicons-calendar-alt"></span>
                         <?php esc_html_e( 'All Groups', 'swim-club-manager' ); ?>
                     </a>
+                    <?php if ( current_user_can( 'manage_options' ) ) : // Settings are for the website administrator only. ?>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-settings' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-admin-settings"></span>
                         <?php esc_html_e( 'Settings', 'swim-club-manager' ); ?>
                     </a>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -287,9 +289,11 @@ if ( $has_groups && $has_members ) {
                     </li>
                 </ul>
                 <p style="margin-top:12px;">
+                    <?php if ( current_user_can( 'manage_options' ) ) : // Settings are for the website administrator only. ?>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-settings' ) ); ?>" class="button button-secondary button-small">
                         <?php esc_html_e( 'Club Settings', 'swim-club-manager' ); ?>
                     </a>
+                    <?php endif; ?>
                 </p>
             </div>
 
@@ -312,7 +316,7 @@ if ( $has_groups && $has_members ) {
                         ],
                         [
                             'code' => '[swimclma_equipment_catalog in_stock="1"]',
-                            'desc' => __( 'Club equipment catalog with an "order via email" form.', 'swim-club-manager' ),
+                            'desc' => __( 'Club equipment catalog. Logged-in parents order for their linked members; everyone else gets a link to ask by email.', 'swim-club-manager' ),
                         ],
                         [
                             'code' => '[swimclma_member_list]',

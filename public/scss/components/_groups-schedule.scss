@@ -12,7 +12,7 @@
 .swimclma-groups-schedule {
   .sc-gs-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
@@ -30,6 +30,7 @@
     &__schedule {
       margin: 10px 0;
       font-size: 13px;
+      overflow-x: auto; // narrow screens: scroll the week instead of overlapping it
     }
 
     &__meta {
@@ -83,6 +84,7 @@
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
+    min-width: 590px;
 
     th,
     td {
@@ -109,18 +111,6 @@
         margin-top: 3px;
       }
     }
-  }
-
-  .sc-gs-tag {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 700;
-    padding: 0 4px;
-    border-radius: $radius-sm;
-    background: $color-purple-bg;
-    color: $color-purple-text;
-    margin-right: 2px;
-    vertical-align: middle;
   }
 
   .sc-gs-muted {

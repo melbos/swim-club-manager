@@ -37,7 +37,7 @@ function swim_club_manager_uninstall(): void {
     wp_cache_delete( 'v', 'swimclma_competition_entries' );
 
     // Remove options
-    foreach ( [ 'swimclma_active_season','swimclma_seasons_synced','swimclma_club_name','swimclma_club_email','swimclma_currency','swimclma_version','swimclma_db_version','swimclma_membership_fee','swimclma_membership_fee_2nd_child','swimclma_membership_fee_3rd_child' ] as $opt ) {
+    foreach ( [ 'swimclma_active_season','swimclma_seasons_synced','swimclma_club_name','swimclma_club_email','swimclma_currency','swimclma_version','swimclma_db_version','swimclma_membership_fee','swimclma_membership_fee_2nd_child','swimclma_membership_fee_3rd_child','swimclma_club_iban','swimclma_club_street','swimclma_club_city','swimclma_slip_due_day','swimclma_slip_months','swimclma_slips_from','swimclma_slips_run' ] as $opt ) {
         delete_option( $opt );
     }
 

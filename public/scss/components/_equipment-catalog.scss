@@ -25,6 +25,11 @@
       background: $color-danger-bg;
       color: $color-danger-text;
     }
+
+    &--info {
+      background: $color-brand-tint-bg;
+      color: $color-brand;
+    }
   }
 }
 
@@ -145,6 +150,7 @@
   }
 
   input,
+  select,
   textarea {
     width: 100%;
     box-sizing: border-box;

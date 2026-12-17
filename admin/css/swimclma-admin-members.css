@@ -32,3 +32,15 @@
     width: 100%;
     font-size: 12px;
 }
+
+/* ── Results tab: personal bests ──────────────────────────────────────────────── */
+
+/* The WordPress "fixed" table squeezes 18 columns until times break in half; the wrapper scrolls instead. */
+.sc-mr-table.fixed {
+    table-layout: auto;
+}
+
+.sc-mr-table th,
+.sc-mr-table td {
+    white-space: nowrap;
+}

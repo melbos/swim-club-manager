@@ -193,11 +193,11 @@ class Member {
         $members = array_filter( $members, static fn( $m ) => ! get_post_meta( $m->ID, '_swimclma_hide_public', true ) );
 
         usort( $members, function ( $a, $b ) {
-            $last_cmp = strcasecmp(
+            $last_cmp = \SwimClub\Names::compare(
                 get_post_meta( $a->ID, '_swimclma_last_name', true ),
                 get_post_meta( $b->ID, '_swimclma_last_name', true )
             );
-            return $last_cmp ?: strcasecmp(
+            return $last_cmp ?: \SwimClub\Names::compare(
                 get_post_meta( $a->ID, '_swimclma_first_name', true ),
                 get_post_meta( $b->ID, '_swimclma_first_name', true )
             );

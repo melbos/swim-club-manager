@@ -21,6 +21,10 @@
 
   .sc-mr-table-wrap {
     overflow-x: auto;
+    // Shadow on the right edge while there are more columns to scroll to.
+    background:
+      linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right / 40px 100% no-repeat local,
+      linear-gradient(to left, rgba(0, 0, 0, .28), rgba(0, 0, 0, 0)) right / 16px 100% no-repeat scroll;
   }
 
   .sc-mr-table {
@@ -36,8 +40,9 @@
       white-space: nowrap;
     }
 
+    // See-through, so that the scroll shadow shows.
     thead th {
-      background: $color-border-lighter;
+      background: rgba(0, 0, 0, .035);
       font-weight: 600;
     }
 
@@ -50,8 +55,20 @@
     }
   }
 
-  .sc-mr-corner {
+  .sc-mr-table:not(.sc-mr-table--relays) tr > :first-child {
+    position: sticky; // keep the year in view while scrolling
+    left: 0;
+    z-index: 1;
     background: #fff;
+  }
+
+  .sc-mr-source {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: $color-text-muted;
+  }
+
+  .sc-mr-corner {
     border: none;
   }
 
@@ -68,7 +85,7 @@
   }
 
   .sc-mr-row--best {
-    background: $color-brand-tint-bg-soft;
+    background: rgba(19, 94, 150, .09);
 
     .sc-mr-row-label {
       color: $color-brand;

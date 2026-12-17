@@ -342,6 +342,7 @@
                 <td>
                     <textarea id="swimclma_notes" name="_swimclma_notes" rows="3"
                               class="large-text"><?php echo esc_textarea( $meta['_swimclma_notes'] ?? '' ); ?></textarea>
+                    <p class="description"><?php esc_html_e( 'Only club staff see these notes. Parents do not.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
             <?php
@@ -403,10 +404,6 @@
             <tr>
                 <th scope="row"><?php esc_html_e( 'Pristupnica (PDF)', 'swim-club-manager' ); ?></th>
                 <td><?php echo $pdf_filename ? esc_html( $pdf_filename ) : esc_html__( '— None —', 'swim-club-manager' ); ?></td>
-            </tr>
-            <tr>
-                <th scope="row"><?php esc_html_e( 'Notes', 'swim-club-manager' ); ?></th>
-                <td><?php echo $meta['_swimclma_notes'] ? nl2br( esc_html( $meta['_swimclma_notes'] ) ) : '—'; ?></td>
             </tr>
         </table>
         <p class="description">

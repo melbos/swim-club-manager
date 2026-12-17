@@ -32,7 +32,7 @@ $pool_length_labels = [
     '25' => __( '25m Pool', 'swim-club-manager' ),
 ];
 
-$stroke_labels = \SwimClub\Disciplines::strokes(); // free/back/breast/fly => label
+$stroke_labels = \SwimClub\Disciplines::strokes() + [ 'medley' => __( 'Medley', 'swim-club-manager' ) ]; // free/back/breast/fly/medley => label
 
 // Build discipline columns grouped by stroke, e.g. 'free' => ['25m_free','50m_free',...],
 // preserving Competition::DISCIPLINES' own ordering within each group.
@@ -65,6 +65,7 @@ foreach ( $results['pool_lengths'] as $pl_data ) {
     }
 }
 $has_relays = ! empty( $results['relays'] );
+$croswim    = \SwimClub\Croswim::stored( $member_id );
 
 // Paginate the matrix by year — collect every year present across pool lengths,
 // newest first, and only render the current page's years in each pool's table.
@@ -96,7 +97,7 @@ $relays_pagination = \SwimClub\Pagination::slice(
         }
     ?>
         <h3 class="sc-mr-pool-title"><?php echo esc_html( $pool_label ); ?></h3>
-        <div class="sc-mr-table-wrap" style="overflow-x:auto;">
+        <div class="sc-mr-table-wrap" style="overflow-x:auto;" tabindex="0" role="region" aria-label="<?php echo esc_attr( $pool_label ); ?>">
             <table class="wp-list-table widefat fixed striped sc-mr-table">
                 <thead>
                     <tr>
@@ -190,7 +191,7 @@ $relays_pagination = \SwimClub\Pagination::slice(
 
     <?php if ( $has_relays ) : ?>
         <h3 class="sc-mr-pool-title"><?php esc_html_e( 'Relay Results', 'swim-club-manager' ); ?></h3>
-        <div class="sc-mr-table-wrap" style="overflow-x:auto;">
+        <div class="sc-mr-table-wrap" style="overflow-x:auto;" tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Relay Results', 'swim-club-manager' ); ?>">
             <table class="wp-list-table widefat fixed striped sc-mr-table sc-mr-table--relays">
                 <thead>
                     <tr>
@@ -223,6 +224,17 @@ $relays_pagination = \SwimClub\Pagination::slice(
         ); ?>
     <?php endif; ?>
 
+    <?php if ( $croswim ) : ?>
+        <p class="sc-mr-source">
+            <?php
+            echo esc_html( sprintf(
+                /* translators: %s: date */
+                __( 'Includes results from the Croatian Swimming Federation (croswimspace.org), fetched on %s.', 'swim-club-manager' ),
+                wp_date( 'd.m.Y', $croswim['fetched'] )
+            ) );
+            ?>
+        </p>
+    <?php endif; ?>
 
 </div>
     <?php

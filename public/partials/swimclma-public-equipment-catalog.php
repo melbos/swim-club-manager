@@ -32,17 +32,33 @@ $condition_labels = [
     'poor' => __( 'Poor', 'swim-club-manager' ),
 ];
 
+$members      = \SwimClub\EquipmentOrdering::members();
 $order_result = isset( $_GET['swimclma_order'] ) ? sanitize_key( $_GET['swimclma_order'] ) : '';
 ?>
 <div class="swimclma-equipment-catalog">
 
     <?php if ( 'sent' === $order_result ) : ?>
         <p class="sc-eq-notice sc-eq-notice--success">
-            <?php esc_html_e( 'Thanks! Your order request has been sent — we\'ll be in touch by email.', 'swim-club-manager' ); ?>
+            <?php esc_html_e( 'Thanks! Your order has been received. The details are in your email.', 'swim-club-manager' ); ?>
         </p>
     <?php elseif ( 'error' === $order_result ) : ?>
         <p class="sc-eq-notice sc-eq-notice--error">
-            <?php esc_html_e( 'Something went wrong sending your request. Please check the form and try again.', 'swim-club-manager' ); ?>
+            <?php esc_html_e( 'Your order was not saved. Please check the form and try again.', 'swim-club-manager' ); ?>
+        </p>
+    <?php elseif ( 'stock' === $order_result ) : ?>
+        <p class="sc-eq-notice sc-eq-notice--error">
+            <?php esc_html_e( 'Your order was not saved, because there are not that many in stock.', 'swim-club-manager' ); ?>
+        </p>
+    <?php endif; ?>
+
+    <?php if ( ! $members ) : ?>
+        <p class="sc-eq-notice sc-eq-notice--info">
+            <?php if ( is_user_logged_in() ) : ?>
+                <?php esc_html_e( 'Your account is not linked to a club member, so it cannot place orders. Please contact the club, or send a question by email.', 'swim-club-manager' ); ?>
+            <?php else : ?>
+                <?php esc_html_e( 'Club members order with their account. Everyone else can send a question by email.', 'swim-club-manager' ); ?>
+                <a href="<?php echo esc_url( wp_login_url( (string) get_permalink() ) ); ?>"><?php esc_html_e( 'Log in', 'swim-club-manager' ); ?></a>
+            <?php endif; ?>
         </p>
     <?php endif; ?>
 
@@ -92,9 +108,12 @@ $order_result = isset( $_GET['swimclma_order'] ) ? sanitize_key( $_GET['swimclma
                     <p class="sc-eq-card__price"><?php echo esc_html( number_format_i18n( (float) $price, 2 ) ); ?> &euro;</p>
                 <?php endif; ?>
 
+                <?php if ( ! $members ) : ?>
+                    <a class="sc-eq-card__ask" href="<?php echo esc_url( \SwimClub\EquipmentOrdering::inquiry_url( $item->post_title ) ); ?>"><?php esc_html_e( 'Ask by email', 'swim-club-manager' ); ?></a>
+                <?php else : ?>
                 <button type="button" class="sc-eq-card__order-btn button" data-sc-toggle="<?php echo esc_attr( $form_id ); ?>"
                         <?php disabled( $in_stock, false ); ?>>
-                    <?php esc_html_e( 'Order via email', 'swim-club-manager' ); ?>
+                    <?php esc_html_e( 'Order', 'swim-club-manager' ); ?>
                 </button>
 
                 <form id="<?php echo esc_attr( $form_id ); ?>" class="sc-eq-order-form" method="post"
@@ -103,25 +122,20 @@ $order_result = isset( $_GET['swimclma_order'] ) ? sanitize_key( $_GET['swimclma
                     <input type="hidden" name="action"       value="swimclma_order_equipment">
                     <input type="hidden" name="equipment_id" value="<?php echo esc_attr( $item->ID ); ?>">
 
-                    <!-- Honeypot — left blank by humans, hidden from screen readers and sighted users alike. -->
-                    <p class="sc-eq-hp" aria-hidden="true">
-                        <label>Website
-                            <input type="text" name="swimclma_website" tabindex="-1" autocomplete="off">
-                        </label>
-                    </p>
-
-                    <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-name"><?php esc_html_e( 'Your name', 'swim-club-manager' ); ?> *</label>
-                        <input type="text" id="<?php echo esc_attr( $form_id ); ?>-name" name="swimclma_name" required>
-                    </p>
-                    <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-email"><?php esc_html_e( 'Email', 'swim-club-manager' ); ?> *</label>
-                        <input type="email" id="<?php echo esc_attr( $form_id ); ?>-email" name="swimclma_email" required>
-                    </p>
-                    <p>
-                        <label for="<?php echo esc_attr( $form_id ); ?>-phone"><?php esc_html_e( 'Phone (optional)', 'swim-club-manager' ); ?></label>
-                        <input type="tel" id="<?php echo esc_attr( $form_id ); ?>-phone" name="swimclma_phone">
-                    </p>
+                    <?php if ( 1 === count( $members ) ) : ?>
+                        <input type="hidden" name="swimclma_member" value="<?php echo esc_attr( array_key_first( $members ) ); ?>">
+                        <p><?php esc_html_e( 'Member', 'swim-club-manager' ); ?>: <strong><?php echo esc_html( reset( $members ) ); ?></strong></p>
+                    <?php else : ?>
+                        <p>
+                            <label for="<?php echo esc_attr( $form_id ); ?>-member"><?php esc_html_e( 'Member', 'swim-club-manager' ); ?> *</label>
+                            <select id="<?php echo esc_attr( $form_id ); ?>-member" name="swimclma_member" required>
+                                <option value=""><?php esc_html_e( '— Select —', 'swim-club-manager' ); ?></option>
+                                <?php foreach ( $members as $id => $member_name ) : ?>
+                                    <option value="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $member_name ); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </p>
+                    <?php endif; ?>
                     <?php if ( $size_type && $size_stock ) : ?>
                     <p>
                         <label for="<?php echo esc_attr( $form_id ); ?>-size"><?php esc_html_e( 'Size', 'swim-club-manager' ); ?> *</label>
@@ -145,15 +159,16 @@ $order_result = isset( $_GET['swimclma_order'] ) ? sanitize_key( $_GET['swimclma
                     <?php endif; ?>
                     <p>
                         <label for="<?php echo esc_attr( $form_id ); ?>-qty"><?php esc_html_e( 'Quantity', 'swim-club-manager' ); ?></label>
-                        <input type="number" id="<?php echo esc_attr( $form_id ); ?>-qty" name="swimclma_quantity" min="1" step="1" value="1">
+                        <input type="number" id="<?php echo esc_attr( $form_id ); ?>-qty" name="swimclma_quantity" min="1" step="1" value="1"<?php echo ! $size_type && '' !== $available ? ' max="' . esc_attr( $available ) . '"' : ''; ?>>
                     </p>
                     <p>
                         <label for="<?php echo esc_attr( $form_id ); ?>-notes"><?php esc_html_e( 'Notes (optional)', 'swim-club-manager' ); ?></label>
                         <textarea id="<?php echo esc_attr( $form_id ); ?>-notes" name="swimclma_notes" rows="2"></textarea>
                     </p>
 
-                    <button type="submit" class="button button-primary"><?php esc_html_e( 'Send order request', 'swim-club-manager' ); ?></button>
+                    <button type="submit" class="button button-primary"><?php esc_html_e( 'Place order', 'swim-club-manager' ); ?></button>
                 </form>
+                <?php endif; ?>
             </div>
         </div>
         <?php endforeach; ?>

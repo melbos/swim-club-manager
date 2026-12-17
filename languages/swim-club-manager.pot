@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Swim Club Manager 1.3.1\n"
+"Project-Id-Version: Swim Club Manager 1.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/swim-club-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T13:25:22+00:00\n"
+"POT-Creation-Date: 2026-12-17T17:19:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swim-club-manager\n"
@@ -59,7 +59,7 @@ msgstr ""
 
 #: admin/Admin.php:64
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:192
-#: public/partials/swimclma-public-member-results.php:203
+#: public/partials/swimclma-public-member-results.php:204
 msgid "Time"
 msgstr ""
 
@@ -82,11 +82,11 @@ msgid "Swim Club"
 msgstr ""
 
 #: admin/Admin.php:103
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:281
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:283
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:459
 #: admin/partials/members/swimclma-admin-members-list.php:105
 #: includes/PostTypes/Member.php:99
-#: public/partials/swimclma-public-groups-schedule.php:146
+#: public/partials/swimclma-public-groups-schedule.php:142
 msgid "Members"
 msgstr ""
 
@@ -104,7 +104,7 @@ msgstr ""
 
 #: admin/Admin.php:106
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:112
-#: includes/PostTypes/Competition.php:129
+#: includes/PostTypes/Competition.php:132
 msgid "Competitions"
 msgstr ""
 
@@ -121,7 +121,7 @@ msgstr ""
 
 #: admin/Admin.php:109
 #: admin/Admin.php:200
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:205
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:206
 #: admin/partials/settings/swimclma-admin-settings.php:31
 msgid "Settings"
 msgstr ""
@@ -154,6 +154,8 @@ msgstr ""
 #: admin/Controllers/Controller.php:71
 #: admin/Controllers/Controller.php:105
 #: admin/Controllers/Controller.php:108
+#: admin/Controllers/CroswimController.php:24
+#: admin/Controllers/CroswimController.php:68
 #: admin/Controllers/EquipmentController.php:16
 #: admin/Controllers/EquipmentOrderController.php:17
 #: admin/Controllers/EquipmentOrderController.php:51
@@ -165,6 +167,8 @@ msgstr ""
 #: admin/Controllers/MembershipFeeController.php:17
 #: admin/Controllers/MembershipFeeController.php:48
 #: admin/Controllers/MembershipFeeController.php:51
+#: admin/Controllers/PaymentSlipController.php:23
+#: admin/Controllers/PaymentSlipController.php:45
 #: admin/Controllers/SettingsController.php:16
 msgid "Security check failed."
 msgstr ""
@@ -182,6 +186,7 @@ msgid "Failed to save competition."
 msgstr ""
 
 #: admin/Controllers/CompetitionEntryController.php:25
+#: admin/Controllers/CroswimController.php:79
 #: admin/Controllers/EquipmentOrderController.php:25
 msgid "Invalid member."
 msgstr ""
@@ -194,7 +199,28 @@ msgstr ""
 #: admin/Controllers/EquipmentOrderController.php:58
 #: admin/Controllers/MemberController.php:22
 #: admin/Controllers/MemberController.php:32
+#: admin/Controllers/PaymentSlipController.php:27
 msgid "Insufficient permissions."
+msgstr ""
+
+#: admin/Controllers/CroswimController.php:39
+msgid "No swimmer with this name and year of birth was found on croswimspace.org."
+msgstr ""
+
+#: admin/Controllers/CroswimController.php:50
+msgid "The date of birth does not settle it. Choose the right swimmer:"
+msgstr ""
+
+#. translators: %d: number of competitions
+#: admin/Controllers/CroswimController.php:60
+#, php-format
+msgid "Results from %d competition fetched."
+msgid_plural "Results from %d competitions fetched."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/Controllers/CroswimController.php:74
+msgid "The fetched results were removed."
 msgstr ""
 
 #: admin/Controllers/EquipmentController.php:24
@@ -241,6 +267,16 @@ msgstr ""
 msgid "Invalid member, month, or year."
 msgstr ""
 
+#. translators: %s: reason
+#: admin/Controllers/PaymentSlipController.php:52
+#, php-format
+msgid "The payment slip was not sent: %s."
+msgstr ""
+
+#: admin/Controllers/PaymentSlipController.php:66
+msgid "There is no payment slip for this record."
+msgstr ""
+
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:61
 msgid "P"
 msgstr ""
@@ -261,7 +297,7 @@ msgstr ""
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:453
 #: admin/partials/members/_member-attendance-section.php:90
 #: admin/partials/members/_member-form.php:262
-#: admin/partials/members/_member-form.php:380
+#: admin/partials/members/_member-form.php:381
 #: admin/partials/members/_member-list.php:206
 #: includes/PostTypes/Group.php:77
 #: public/partials/swimclma-public-member-list.php:51
@@ -279,8 +315,8 @@ msgstr ""
 #: admin/partials/members/_member-equipment-section.php:71
 #: admin/partials/orders/swimclma-admin-orders.php:124
 #: public/partials/swimclma-public-competition-calendar.php:44
-#: public/partials/swimclma-public-competition-calendar.php:80
-#: public/partials/swimclma-public-member-results.php:198
+#: public/partials/swimclma-public-competition-calendar.php:87
+#: public/partials/swimclma-public-member-results.php:199
 msgid "Date"
 msgstr ""
 
@@ -319,6 +355,10 @@ msgstr ""
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:145
 #: admin/partials/orders/swimclma-admin-orders.php:121
 #: includes/PostTypes/Member.php:100
+#: includes/Shortcodes.php:270
+#: includes/Shortcodes.php:304
+#: public/partials/swimclma-public-equipment-catalog.php:127
+#: public/partials/swimclma-public-equipment-catalog.php:130
 #: public/partials/swimclma-public-registration.php:24
 msgid "Member"
 msgstr ""
@@ -329,10 +369,10 @@ msgstr ""
 #: admin/partials/equipment/swimclma-admin-equipment.php:477
 #: admin/partials/members/_member-attendance-section.php:91
 #: admin/partials/members/_member-equipment-section.php:74
-#: admin/partials/members/_member-fee-section.php:70
-#: admin/partials/members/_member-fee-section.php:184
+#: admin/partials/members/_member-fee-section.php:77
+#: admin/partials/members/_member-fee-section.php:211
 #: admin/partials/members/_member-form.php:276
-#: admin/partials/members/_member-form.php:384
+#: admin/partials/members/_member-form.php:385
 #: admin/partials/members/_member-list.php:207
 #: admin/partials/orders/swimclma-admin-orders.php:127
 #: public/partials/swimclma-public-member-list.php:52
@@ -416,7 +456,7 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:117
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:164
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:346
-#: includes/PostTypes/Competition.php:131
+#: includes/PostTypes/Competition.php:134
 msgid "Add Competition"
 msgstr ""
 
@@ -429,7 +469,7 @@ msgid "Competition deleted."
 msgstr ""
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:163
-#: includes/PostTypes/Competition.php:133
+#: includes/PostTypes/Competition.php:136
 msgid "Edit Competition"
 msgstr ""
 
@@ -442,7 +482,6 @@ msgstr ""
 #: admin/partials/equipment/swimclma-admin-equipment.php:150
 #: admin/partials/equipment/swimclma-admin-equipment.php:471
 #: admin/partials/members/_member-list.php:204
-#: includes/Shortcodes.php:278
 #: public/partials/swimclma-public-member-list.php:48
 #: public/partials/swimclma-public-member-list.php:80
 msgid "Name"
@@ -452,30 +491,31 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:527
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:144
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:455
-#: admin/partials/members/_member-fee-section.php:66
-#: admin/partials/settings/swimclma-admin-settings.php:44
+#: admin/partials/members/_member-fee-section.php:73
+#: admin/partials/settings/swimclma-admin-settings.php:57
 #: includes/Taxonomies/Season.php:38
 msgid "Season"
 msgstr ""
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:194
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:147
-#: admin/partials/members/_member-form.php:356
-#: admin/partials/members/_member-form.php:405
+#: admin/partials/members/_member-form.php:357
+#: admin/partials/members/_member-form.php:406
 msgid "— None —"
 msgstr ""
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:205
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:525
 #: public/partials/swimclma-public-competition-calendar.php:47
-#: public/partials/swimclma-public-competition-calendar.php:83
+#: public/partials/swimclma-public-competition-calendar.php:90
 msgid "Type"
 msgstr ""
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:208
 #: admin/partials/members/_member-competition-section.php:233
 #: admin/partials/members/_member-equipment-section.php:148
-#: public/partials/swimclma-public-equipment-catalog.php:129
+#: public/partials/swimclma-public-equipment-catalog.php:132
+#: public/partials/swimclma-public-equipment-catalog.php:143
 msgid "— Select —"
 msgstr ""
 
@@ -491,7 +531,7 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:229
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:528
 #: public/partials/swimclma-public-competition-calendar.php:48
-#: public/partials/swimclma-public-competition-calendar.php:92
+#: public/partials/swimclma-public-competition-calendar.php:99
 msgid "Obligation"
 msgstr ""
 
@@ -537,7 +577,7 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:524
 #: admin/partials/members/_member-form.php:204
 #: public/partials/swimclma-public-competition-calendar.php:46
-#: public/partials/swimclma-public-competition-calendar.php:82
+#: public/partials/swimclma-public-competition-calendar.php:89
 #: public/partials/swimclma-public-member-list.php:50
 #: public/partials/swimclma-public-member-list.php:89
 #: public/partials/swimclma-public-registration.php:30
@@ -582,9 +622,8 @@ msgstr ""
 #: admin/partials/members/_member-equipment-section.php:73
 #: admin/partials/members/_member-equipment-section.php:177
 #: admin/partials/members/_member-form.php:341
-#: admin/partials/members/_member-form.php:408
 #: admin/partials/orders/swimclma-admin-orders.php:126
-#: includes/Shortcodes.php:282
+#: includes/Shortcodes.php:274
 msgid "Notes"
 msgstr ""
 
@@ -599,7 +638,7 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:351
 #: admin/partials/equipment/swimclma-admin-equipment.php:312
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:328
-#: admin/partials/members/_member-form.php:427
+#: admin/partials/members/_member-form.php:424
 msgid "Cancel"
 msgstr ""
 
@@ -665,7 +704,7 @@ msgstr ""
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:529
 #: public/partials/swimclma-public-competition-calendar.php:49
-#: public/partials/swimclma-public-competition-calendar.php:97
+#: public/partials/swimclma-public-competition-calendar.php:104
 msgid "Categories"
 msgstr ""
 
@@ -698,7 +737,7 @@ msgstr ""
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:620
 #: admin/partials/equipment/swimclma-admin-equipment.php:393
-#: public/partials/swimclma-public-competition-calendar.php:98
+#: public/partials/swimclma-public-competition-calendar.php:105
 msgid "All categories"
 msgstr ""
 
@@ -742,7 +781,7 @@ msgid "Quick Actions"
 msgstr ""
 
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:185
-#: admin/partials/members/_member-form.php:422
+#: admin/partials/members/_member-form.php:419
 #: includes/PostTypes/Member.php:101
 msgid "Add Member"
 msgstr ""
@@ -765,97 +804,97 @@ msgstr ""
 msgid "All Groups"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:217
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:219
 msgid "Getting Started"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:221
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:223
 msgid "Plugin activated"
 msgstr ""
 
 #. translators: %d: number of training groups created
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:229
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:231
 #, php-format
 msgid "%d groups created"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:233
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:235
 msgid "Create your first training group"
 msgstr ""
 
 #. translators: %d: number of members added
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:244
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:246
 #, php-format
 msgid "%d members added"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:248
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:250
 #: admin/partials/members/_member-list.php:193
 msgid "Add your first member"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:257
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:259
 msgid "Attendance recorded"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:260
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:262
 msgid "Record first attendance"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:270
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:272
 msgid "About"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:273
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:275
 msgid "Version"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:277
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:279
 msgid "Active season"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:285
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:287
 #: includes/PostTypes/Group.php:76
 msgid "Groups"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:291
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:294
 msgid "Club Settings"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:298
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:302
 msgid "Frontend Shortcodes"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:300
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:304
 msgid "Paste these into any page or post to display club data on your website."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:307
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:311
 msgid "Training groups & weekly schedule (both attributes optional)."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:311
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:315
 msgid "Upcoming competitions for a season."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:315
-msgid "Club equipment catalog with an \"order via email\" form."
-msgstr ""
-
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:319
-msgid "Member list — visible to logged-in staff only."
+msgid "Club equipment catalog. Logged-in parents order for their linked members; everyone else gets a link to ask by email."
 msgstr ""
 
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:323
-msgid "One member's attendance rate."
+msgid "Member list — visible to logged-in staff only."
 msgstr ""
 
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:327
-msgid "One member's personal-best times, grouped by pool length, year and discipline."
+msgid "One member's attendance rate."
 msgstr ""
 
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:331
+msgid "One member's personal-best times, grouped by pool length, year and discipline."
+msgstr ""
+
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:335
 msgid "Membership registration form. New registrations appear in Members as Pending."
 msgstr ""
 
@@ -992,9 +1031,9 @@ msgstr ""
 
 #: admin/partials/equipment/swimclma-admin-equipment.php:233
 #: admin/partials/equipment/swimclma-admin-equipment.php:473
-#: includes/Shortcodes.php:276
-#: includes/Shortcodes.php:313
-#: public/partials/swimclma-public-equipment-catalog.php:127
+#: includes/Shortcodes.php:268
+#: includes/Shortcodes.php:306
+#: public/partials/swimclma-public-equipment-catalog.php:141
 msgid "Size"
 msgstr ""
 
@@ -1002,9 +1041,9 @@ msgstr ""
 #: admin/partials/equipment/swimclma-admin-equipment.php:259
 #: admin/partials/equipment/swimclma-admin-equipment.php:475
 #: admin/partials/members/_member-equipment-section.php:158
-#: includes/Shortcodes.php:277
-#: includes/Shortcodes.php:314
-#: public/partials/swimclma-public-equipment-catalog.php:147
+#: includes/Shortcodes.php:269
+#: includes/Shortcodes.php:307
+#: public/partials/swimclma-public-equipment-catalog.php:161
 msgid "Quantity"
 msgstr ""
 
@@ -1419,8 +1458,8 @@ msgstr ""
 
 #: admin/partials/members/_member-attendance-section.php:88
 #: admin/partials/members/_member-attendance-section.php:137
-#: admin/partials/members/_member-fee-section.php:67
-#: admin/partials/members/_member-fee-section.php:130
+#: admin/partials/members/_member-fee-section.php:74
+#: admin/partials/members/_member-fee-section.php:157
 msgid "Month"
 msgstr ""
 
@@ -1475,10 +1514,10 @@ msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:80
 #: admin/partials/members/_member-competition-section.php:227
-#: includes/PostTypes/Competition.php:130
+#: includes/PostTypes/Competition.php:133
 #: public/partials/swimclma-public-competition-calendar.php:45
-#: public/partials/swimclma-public-competition-calendar.php:81
-#: public/partials/swimclma-public-member-results.php:197
+#: public/partials/swimclma-public-competition-calendar.php:88
+#: public/partials/swimclma-public-member-results.php:198
 msgid "Competition"
 msgstr ""
 
@@ -1500,7 +1539,7 @@ msgid "Fee Status"
 msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:112
-#: public/partials/swimclma-public-member-results.php:209
+#: public/partials/swimclma-public-member-results.php:210
 msgid "(deleted competition)"
 msgstr ""
 
@@ -1511,16 +1550,16 @@ msgid "%s m pool"
 msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:132
-#: admin/partials/members/_member-form.php:393
-#: admin/partials/members/_member-form.php:397
+#: admin/partials/members/_member-form.php:394
+#: admin/partials/members/_member-form.php:398
 #: admin/partials/members/_member-list.php:295
 #: public/partials/swimclma-public-member-list.php:97
 msgid "Yes"
 msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:139
-#: admin/partials/members/_member-form.php:393
-#: admin/partials/members/_member-form.php:397
+#: admin/partials/members/_member-form.php:394
+#: admin/partials/members/_member-form.php:398
 msgid "No"
 msgstr ""
 
@@ -1537,7 +1576,7 @@ msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:200
 #: admin/partials/members/_member-equipment-section.php:115
-#: admin/partials/members/_member-fee-section.php:105
+#: admin/partials/members/_member-fee-section.php:132
 #: admin/partials/orders/swimclma-admin-orders.php:207
 msgid "Remove"
 msgstr ""
@@ -1599,7 +1638,7 @@ msgid "Check the disciplines this member is entered in. Fill in a time once the 
 msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:311
-#: public/partials/swimclma-public-member-results.php:200
+#: public/partials/swimclma-public-member-results.php:201
 msgid "Discipline"
 msgstr ""
 
@@ -1617,6 +1656,37 @@ msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:374
 msgid "Save Entry"
+msgstr ""
+
+#: admin/partials/members/_member-croswim.php:25
+msgid "Results from the Croatian Swimming Federation"
+msgstr ""
+
+#. translators: 1: date and time, 2: club names
+#: admin/partials/members/_member-croswim.php:36
+#, php-format
+msgid "Last fetched: %1$s. Clubs: %2$s."
+msgstr ""
+
+#: admin/partials/members/_member-croswim.php:41
+#: admin/partials/members/_member-croswim.php:61
+msgid "Open on croswimspace.org"
+msgstr ""
+
+#: admin/partials/members/_member-croswim.php:45
+msgid "Finds the swimmer on croswimspace.org by name and year of birth and adds their official results to the table below. The member's first and last name are sent to that site."
+msgstr ""
+
+#: admin/partials/members/_member-croswim.php:66
+msgid "Refresh results"
+msgstr ""
+
+#: admin/partials/members/_member-croswim.php:66
+msgid "Fetch results"
+msgstr ""
+
+#: admin/partials/members/_member-croswim.php:75
+msgid "Remove fetched results"
 msgstr ""
 
 #: admin/partials/members/_member-equipment-section.php:22
@@ -1650,8 +1720,8 @@ msgstr ""
 
 #: admin/partials/members/_member-equipment-section.php:69
 #: admin/partials/orders/swimclma-admin-orders.php:122
-#: includes/Shortcodes.php:275
-#: includes/Shortcodes.php:312
+#: includes/Shortcodes.php:267
+#: includes/Shortcodes.php:305
 msgid "Item"
 msgstr ""
 
@@ -1695,62 +1765,78 @@ msgstr ""
 msgid "Payment record removed."
 msgstr ""
 
+#: admin/partials/members/_member-fee-section.php:42
+msgid "The payment slip was sent."
+msgstr ""
+
 #. translators: %s: monthly fee amount, or a note that none is configured
-#: admin/partials/members/_member-fee-section.php:54
+#: admin/partials/members/_member-fee-section.php:61
 #, php-format
 msgid "Expected monthly fee for this member's tier: %s"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:57
+#: admin/partials/members/_member-fee-section.php:64
 msgid "not set — configure under Swim Club → Settings"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:68
+#: admin/partials/members/_member-fee-section.php:75
 msgid "Amount"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:69
-#: admin/partials/members/_member-fee-section.php:178
+#: admin/partials/members/_member-fee-section.php:76
+#: admin/partials/members/_member-fee-section.php:205
 msgid "Paid Date"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:71
+#: admin/partials/members/_member-fee-section.php:78
 msgid "Reference"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:104
+#: admin/partials/members/_member-fee-section.php:80
+msgid "Payment Slip"
+msgstr ""
+
+#: admin/partials/members/_member-fee-section.php:118
+msgid "PDF"
+msgstr ""
+
+#: admin/partials/members/_member-fee-section.php:120
+msgid "Send by email"
+msgstr ""
+
+#: admin/partials/members/_member-fee-section.php:131
 msgid "Remove this payment record?"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:117
+#: admin/partials/members/_member-fee-section.php:144
 msgid "No membership fee payments recorded yet."
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:122
+#: admin/partials/members/_member-fee-section.php:149
 msgid "Log a Monthly Payment"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:152
+#: admin/partials/members/_member-fee-section.php:179
 msgid "Amount (EUR)"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:168
+#: admin/partials/members/_member-fee-section.php:195
 msgid "Amounts are configured under Swim Club → Settings."
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:172
+#: admin/partials/members/_member-fee-section.php:199
 msgid "No membership fee amounts configured yet — set them under Swim Club → Settings."
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:195
+#: admin/partials/members/_member-fee-section.php:222
 msgid "Reference / Note"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:198
+#: admin/partials/members/_member-fee-section.php:225
 msgid "e.g. bank transaction note"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:203
+#: admin/partials/members/_member-fee-section.php:230
 msgid "Save Payment"
 msgstr ""
 
@@ -1808,8 +1894,7 @@ msgid "Date of Birth"
 msgstr ""
 
 #: admin/partials/members/_member-form.php:188
-#: includes/Shortcodes.php:279
-#: public/partials/swimclma-public-equipment-catalog.php:118
+#: includes/Shortcodes.php:272
 #: public/partials/swimclma-public-registration.php:34
 msgid "Email"
 msgstr ""
@@ -1846,12 +1931,12 @@ msgid "The OIB entered already belongs to another member, so it was not saved he
 msgstr ""
 
 #: admin/partials/members/_member-form.php:265
-#: admin/partials/members/_member-form.php:381
+#: admin/partials/members/_member-form.php:382
 msgid "— No group —"
 msgstr ""
 
 #: admin/partials/members/_member-form.php:288
-#: admin/partials/members/_member-form.php:392
+#: admin/partials/members/_member-form.php:393
 #: admin/partials/members/_member-list.php:208
 #: public/partials/swimclma-public-member-list.php:53
 #: public/partials/swimclma-public-member-list.php:96
@@ -1875,7 +1960,7 @@ msgid "For example, when a parent does not want the child listed. Hides the memb
 msgstr ""
 
 #: admin/partials/members/_member-form.php:311
-#: admin/partials/members/_member-form.php:400
+#: admin/partials/members/_member-form.php:401
 msgid "Membership Fee Tier"
 msgstr ""
 
@@ -1884,7 +1969,7 @@ msgid "Use 2nd/3rd Child for siblings in the same family who qualify for a disco
 msgstr ""
 
 #: admin/partials/members/_member-form.php:327
-#: admin/partials/members/_member-form.php:404
+#: admin/partials/members/_member-form.php:405
 msgid "Pristupnica (PDF)"
 msgstr ""
 
@@ -1896,27 +1981,31 @@ msgstr ""
 msgid "HPS membership form (PDF)."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:352
+#: admin/partials/members/_member-form.php:345
+msgid "Only club staff see these notes. Parents do not."
+msgstr ""
+
+#: admin/partials/members/_member-form.php:353
 msgid "Linked Parent Account"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:365
+#: admin/partials/members/_member-form.php:366
 msgid "The WP user account this member's parent uses to sign in — grants read-only access to this member's page, plus editing their own personal info."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:369
+#: admin/partials/members/_member-form.php:370
 msgid "No Parent accounts exist yet — create a user with the \"Parent\" role under Users to link one here."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:396
+#: admin/partials/members/_member-form.php:397
 msgid "Shown on the website"
 msgstr ""
 
-#: admin/partials/members/_member-form.php:413
+#: admin/partials/members/_member-form.php:410
 msgid "Club Details are managed by club staff and can't be changed here."
 msgstr ""
 
-#: admin/partials/members/_member-form.php:422
+#: admin/partials/members/_member-form.php:419
 msgid "Update Member"
 msgstr ""
 
@@ -2024,61 +2113,131 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
+#: admin/partials/settings/swimclma-admin-settings.php:46
+msgid "The IBAN was not saved, because it is not a valid Croatian IBAN. Please check it."
+msgstr ""
+
 #: admin/partials/settings/swimclma-admin-settings.php:47
+msgid "Monthly payment slips are not switched on yet. Enter the club name and IBAN first."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:60
 msgid "Active Season"
 msgstr ""
 
 #. translators: %s = season label, e.g. 2026-27
-#: admin/partials/settings/swimclma-admin-settings.php:53
+#: admin/partials/settings/swimclma-admin-settings.php:66
 #, php-format
 msgid "Automatic (currently %s)"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:61
+#: admin/partials/settings/swimclma-admin-settings.php:74
 msgid "Automatic switches to the new season every 1 September. Choose a season only to keep working in it."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:67
+#: admin/partials/settings/swimclma-admin-settings.php:80
 msgid "Membership Fees"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:70
+#: admin/partials/settings/swimclma-admin-settings.php:83
 msgid "Monthly Membership Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:76
+#: admin/partials/settings/swimclma-admin-settings.php:89
 msgid "Standard monthly fee each member pays."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:81
+#: admin/partials/settings/swimclma-admin-settings.php:94
 msgid "2nd Child Monthly Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:87
+#: admin/partials/settings/swimclma-admin-settings.php:100
 msgid "Discounted monthly fee for a family's 2nd enrolled child."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:92
+#: admin/partials/settings/swimclma-admin-settings.php:105
 msgid "3rd Child Monthly Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:98
+#: admin/partials/settings/swimclma-admin-settings.php:111
 msgid "Discounted monthly fee for a family's 3rd enrolled child (and beyond)."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:104
+#: admin/partials/settings/swimclma-admin-settings.php:117
+msgid "Payment Slips"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:120
+msgid "Club Name"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:124
+msgid "Shown on payment slips, in emails and on the dashboard."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:128
+msgid "Street and Number"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:135
+msgid "Postcode and City"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:142
+msgid "Club IBAN"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:146
+msgid "The account members pay their fees to."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:150
+msgid "Payment Due"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:154
+msgid "Day of the month."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:158
+msgid "Send Every Month"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:162
+msgid "On the 1st of the month, record the fee for every active member and email them a payment slip"
+msgstr ""
+
+#. translators: %s: month and year, e.g. 01.2027.
+#: admin/partials/settings/swimclma-admin-settings.php:169
+#, php-format
+msgid "Switched on, starting with %s"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:171
+msgid "Sending starts with the next month, never right away. Members whose fee is already paid or waived are skipped."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:178
+msgid "Months With a Fee"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:187
+msgid "Untick the months in which the club does not charge a fee. No slips are sent then."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:192
 msgid "Website Forms"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:107
+#: admin/partials/settings/swimclma-admin-settings.php:195
 msgid "Club Email"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:113
+#: admin/partials/settings/swimclma-admin-settings.php:201
 msgid "Club equipment orders and membership registrations submitted from the website are sent here. Leave blank to use the site admin email."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:119
+#: admin/partials/settings/swimclma-admin-settings.php:207
 msgid "Save Settings"
 msgstr ""
 
@@ -2088,6 +2247,18 @@ msgstr ""
 
 #: includes/Capabilities.php:82
 msgid "Parent"
+msgstr ""
+
+#: includes/Croswim.php:56
+msgid "Enter the member's first name, last name and date of birth first."
+msgstr ""
+
+#: includes/Croswim.php:278
+msgid "croswimspace.org did not answer. Please try again later."
+msgstr ""
+
+#: includes/Croswim.php:284
+msgid "The answer from croswimspace.org could not be read, so nothing was changed. The site may have changed."
 msgstr ""
 
 #: includes/Disciplines.php:21
@@ -2167,35 +2338,53 @@ msgid "1500m Freestyle"
 msgstr ""
 
 #: includes/Disciplines.php:40
-msgid "4x50m Relay"
+msgid "100m Individual Medley"
 msgstr ""
 
 #: includes/Disciplines.php:41
-msgid "4x100m Relay"
+msgid "200m Individual Medley"
 msgstr ""
 
 #: includes/Disciplines.php:42
-msgid "4x50m Freestyle Relay"
+msgid "400m Individual Medley"
 msgstr ""
 
 #: includes/Disciplines.php:43
+msgid "4x50m Relay"
+msgstr ""
+
+#: includes/Disciplines.php:44
+msgid "4x100m Relay"
+msgstr ""
+
+#: includes/Disciplines.php:45
+msgid "4x50m Freestyle Relay"
+msgstr ""
+
+#: includes/Disciplines.php:46
 msgid "4x100m Freestyle Relay"
 msgstr ""
 
-#: includes/Disciplines.php:50
+#: includes/Disciplines.php:53
 msgid "Freestyle"
 msgstr ""
 
-#: includes/Disciplines.php:51
+#: includes/Disciplines.php:54
 msgid "Backstroke"
 msgstr ""
 
-#: includes/Disciplines.php:52
+#: includes/Disciplines.php:55
 msgid "Breaststroke"
 msgstr ""
 
-#: includes/Disciplines.php:53
+#: includes/Disciplines.php:56
 msgid "Butterfly"
+msgstr ""
+
+#. translators: %s: equipment item name
+#: includes/EquipmentOrdering.php:55
+#, php-format
+msgid "Question about club equipment: %s"
 msgstr ""
 
 #: includes/Pagination.php:56
@@ -2212,27 +2401,40 @@ msgstr ""
 msgid "Next ›"
 msgstr ""
 
-#: includes/PostTypes/Competition.php:132
-msgid "Add New Competition"
+#. translators: 1: month and year, 2: member name
+#: includes/PaymentSlip.php:87
+#, php-format
+msgid "Membership fee %1$s %2$s"
 msgstr ""
 
-#: includes/PostTypes/Competition.php:134
-msgid "New Competition"
+#. translators: %s: date
+#: includes/PaymentSlip.php:212
+#: includes/SlipMailer.php:181
+#, php-format
+msgid "Due: %s"
 msgstr ""
 
 #: includes/PostTypes/Competition.php:135
-msgid "View Competition"
-msgstr ""
-
-#: includes/PostTypes/Competition.php:136
-msgid "Search Competitions"
+msgid "Add New Competition"
 msgstr ""
 
 #: includes/PostTypes/Competition.php:137
-msgid "No competitions found."
+msgid "New Competition"
 msgstr ""
 
 #: includes/PostTypes/Competition.php:138
+msgid "View Competition"
+msgstr ""
+
+#: includes/PostTypes/Competition.php:139
+msgid "Search Competitions"
+msgstr ""
+
+#: includes/PostTypes/Competition.php:140
+msgid "No competitions found."
+msgstr ""
+
+#: includes/PostTypes/Competition.php:141
 msgid "No competitions in trash."
 msgstr ""
 
@@ -2369,7 +2571,6 @@ msgstr ""
 
 #. translators: %s: phone number
 #: includes/Registration.php:265
-#: includes/Shortcodes.php:246
 #, php-format
 msgid "Phone: %s"
 msgstr ""
@@ -2383,6 +2584,7 @@ msgid "New membership registration"
 msgstr ""
 
 #: includes/Registration.php:280
+#: includes/SlipMailer.php:172
 msgid "Hello,"
 msgstr ""
 
@@ -2400,73 +2602,157 @@ msgstr ""
 msgid "Registration received: %s"
 msgstr ""
 
-#: includes/Shortcodes.php:78
+#: includes/Shortcodes.php:81
 msgid "No training groups available."
 msgstr ""
 
-#: includes/Shortcodes.php:109
+#: includes/Shortcodes.php:112
 msgid "No competitions scheduled."
 msgstr ""
 
-#: includes/Shortcodes.php:164
+#: includes/Shortcodes.php:167
 msgid "No club equipment items found."
 msgstr ""
 
 #. translators: %s: size label, e.g. "M" or "10y"
-#: includes/Shortcodes.php:240
+#: includes/Shortcodes.php:235
 #, php-format
 msgid "Size: %s"
 msgstr ""
 
 #. translators: %s: equipment item name
-#: includes/Shortcodes.php:268
+#: includes/Shortcodes.php:260
 #, php-format
-msgid "Club equipment order request: %s"
+msgid "Club equipment order: %s"
 msgstr ""
 
-#: includes/Shortcodes.php:274
-msgid "A new club equipment order request was submitted from the website."
+#: includes/Shortcodes.php:266
+msgid "A member's new club equipment order from the website. It is listed under Swim Club → Orders."
 msgstr ""
 
-#: includes/Shortcodes.php:280
+#: includes/Shortcodes.php:271
+msgid "Ordered by"
+msgstr ""
+
+#: includes/Shortcodes.php:273
 #: public/partials/swimclma-public-registration.php:35
 msgid "Phone"
 msgstr ""
 
-#: includes/Shortcodes.php:281
-msgid "Matched member"
-msgstr ""
-
-#: includes/Shortcodes.php:281
-msgid "no match — not a registered member"
-msgstr ""
-
 #. translators: %s: equipment item name
-#: includes/Shortcodes.php:297
+#: includes/Shortcodes.php:289
 #, php-format
 msgid "Your order: %s"
 msgstr ""
 
 #. translators: 1: number of days to pay, 2: payment due date
-#: includes/Shortcodes.php:303
+#: includes/Shortcodes.php:295
 #, php-format
 msgid "Please arrange payment within %1$d days of your order — by %2$s. If payment isn't received by then, this order will automatically be closed."
 msgstr ""
 
-#: includes/Shortcodes.php:310
+#: includes/Shortcodes.php:302
 msgid "Hi"
 msgstr ""
 
-#: includes/Shortcodes.php:311
+#: includes/Shortcodes.php:303
 msgid "Thanks for your order — here are the details:"
 msgstr ""
 
-#: includes/Shortcodes.php:316
+#: includes/Shortcodes.php:309
 msgid "If you have any questions, just reply to this email."
 msgstr ""
 
-#: includes/Shortcodes.php:317
+#: includes/Shortcodes.php:310
 msgid "Thanks"
+msgstr ""
+
+#: includes/SlipMailer.php:128
+msgid "no monthly fee is set"
+msgstr ""
+
+#: includes/SlipMailer.php:140
+msgid "the fee could not be saved"
+msgstr ""
+
+#: includes/SlipMailer.php:167
+msgid "no email address"
+msgstr ""
+
+#. translators: 1: month and year, 2: member name
+#: includes/SlipMailer.php:175
+#, php-format
+msgid "Attached is the payment slip for the membership fee for %1$s (%2$s)."
+msgstr ""
+
+#: includes/SlipMailer.php:176
+msgid "The easiest way to pay is to scan the barcode on the slip with your banking app."
+msgstr ""
+
+#. translators: %s: amount
+#: includes/SlipMailer.php:179
+#, php-format
+msgid "Amount: %s EUR"
+msgstr ""
+
+#. translators: %s: club name and address
+#: includes/SlipMailer.php:183
+#, php-format
+msgid "Recipient: %s"
+msgstr ""
+
+#. translators: %s: payment model and reference number
+#: includes/SlipMailer.php:186
+#, php-format
+msgid "Model and reference number: %s"
+msgstr ""
+
+#. translators: %s: payment description
+#: includes/SlipMailer.php:188
+#, php-format
+msgid "Description: %s"
+msgstr ""
+
+#: includes/SlipMailer.php:190
+msgid "If you enter the details yourself, please copy the reference number exactly. The club uses it to recognise your payment."
+msgstr ""
+
+#: includes/SlipMailer.php:191
+msgid "If you have already paid, you can ignore this message."
+msgstr ""
+
+#: includes/SlipMailer.php:200
+msgid "the slip could not be made"
+msgstr ""
+
+#. translators: 1: month and year, 2: club name
+#: includes/SlipMailer.php:206
+#, php-format
+msgid "Membership fee %1$s – %2$s"
+msgstr ""
+
+#: includes/SlipMailer.php:213
+msgid "the email could not be sent"
+msgstr ""
+
+#. translators: 1: month and year, 2: number of slips
+#: includes/SlipMailer.php:230
+#, php-format
+msgid "Payment slips sent for %1$s: %2$d"
+msgstr ""
+
+#: includes/SlipMailer.php:233
+msgid "These members did not get one:"
+msgstr ""
+
+#: includes/SlipMailer.php:234
+msgid "You can send a slip from the member's Membership Fee Payments tab."
+msgstr ""
+
+#. translators: %s: month and year
+#: includes/SlipMailer.php:239
+#, php-format
+msgid "Payment slips for %s"
 msgstr ""
 
 #: includes/Taxonomies/Age_Category.php:51
@@ -2583,63 +2869,67 @@ msgstr ""
 msgid "Mandatory — club co-funded"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:41
-msgid "Thanks! Your order request has been sent — we'll be in touch by email."
+#: public/partials/swimclma-public-equipment-catalog.php:42
+msgid "Thanks! Your order has been received. The details are in your email."
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:45
-msgid "Something went wrong sending your request. Please check the form and try again."
+#: public/partials/swimclma-public-equipment-catalog.php:46
+msgid "Your order was not saved. Please check the form and try again."
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:87
+#: public/partials/swimclma-public-equipment-catalog.php:50
+msgid "Your order was not saved, because there are not that many in stock."
+msgstr ""
+
+#: public/partials/swimclma-public-equipment-catalog.php:57
+msgid "Your account is not linked to a club member, so it cannot place orders. Please contact the club, or send a question by email."
+msgstr ""
+
+#: public/partials/swimclma-public-equipment-catalog.php:59
+msgid "Club members order with their account. Everyone else can send a question by email."
+msgstr ""
+
+#: public/partials/swimclma-public-equipment-catalog.php:60
+msgid "Log in"
+msgstr ""
+
+#: public/partials/swimclma-public-equipment-catalog.php:103
 msgid "Out of stock"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:97
-msgid "Order via email"
+#: public/partials/swimclma-public-equipment-catalog.php:112
+msgid "Ask by email"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:114
-msgid "Your name"
-msgstr ""
-
-#: public/partials/swimclma-public-equipment-catalog.php:122
-msgid "Phone (optional)"
+#: public/partials/swimclma-public-equipment-catalog.php:116
+msgid "Order"
 msgstr ""
 
 #. translators: 1: size label, 2: number available in this size
-#: public/partials/swimclma-public-equipment-catalog.php:135
+#: public/partials/swimclma-public-equipment-catalog.php:149
 #, php-format
 msgid "%1$s (%2$d available)"
 msgstr ""
 
 #. translators: %s: size label
-#: public/partials/swimclma-public-equipment-catalog.php:137
+#: public/partials/swimclma-public-equipment-catalog.php:151
 #, php-format
 msgid "%s — out of stock"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:151
+#: public/partials/swimclma-public-equipment-catalog.php:165
 msgid "Notes (optional)"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:155
-msgid "Send order request"
+#: public/partials/swimclma-public-equipment-catalog.php:169
+msgid "Place order"
 msgstr ""
 
-#: public/partials/swimclma-public-groups-schedule.php:64
-msgid "AM"
-msgstr ""
-
-#: public/partials/swimclma-public-groups-schedule.php:67
-msgid "PM"
-msgstr ""
-
-#: public/partials/swimclma-public-groups-schedule.php:129
+#: public/partials/swimclma-public-groups-schedule.php:125
 msgid "Schedule not yet published."
 msgstr ""
 
-#: public/partials/swimclma-public-groups-schedule.php:166
+#: public/partials/swimclma-public-groups-schedule.php:162
 msgid "No active members in this group yet."
 msgstr ""
 
@@ -2651,42 +2941,53 @@ msgstr ""
 msgid "25m Pool"
 msgstr ""
 
-#: public/partials/swimclma-public-member-results.php:89
+#: public/partials/swimclma-public-member-results.php:35
+msgid "Medley"
+msgstr ""
+
+#: public/partials/swimclma-public-member-results.php:90
 msgid "No competition results recorded yet."
 msgstr ""
 
-#: public/partials/swimclma-public-member-results.php:120
+#: public/partials/swimclma-public-member-results.php:121
 msgid "Best Ever"
 msgstr ""
 
 #. translators: 1: date, 2: competition name
-#: public/partials/swimclma-public-member-results.php:130
+#: public/partials/swimclma-public-member-results.php:131
 #, php-format
 msgid "%1$s — %2$s"
 msgstr ""
 
 #. translators: 1: date, 2: competition name, 3: number of times swum that year
-#: public/partials/swimclma-public-member-results.php:167
+#: public/partials/swimclma-public-member-results.php:168
 #, php-format
 msgid "%1$s — %2$s (%3$d start)"
 msgid_plural "%1$s — %2$s (%3$d starts)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/partials/swimclma-public-member-results.php:192
+#: public/partials/swimclma-public-member-results.php:193
+#: public/partials/swimclma-public-member-results.php:194
 msgid "Relay Results"
 msgstr ""
 
-#: public/partials/swimclma-public-member-results.php:199
+#: public/partials/swimclma-public-member-results.php:200
 msgid "Pool"
 msgstr ""
 
-#: public/partials/swimclma-public-member-results.php:201
+#: public/partials/swimclma-public-member-results.php:202
 msgid "Leg"
 msgstr ""
 
-#: public/partials/swimclma-public-member-results.php:202
+#: public/partials/swimclma-public-member-results.php:203
 msgid "Stroke"
+msgstr ""
+
+#. translators: %s: date
+#: public/partials/swimclma-public-member-results.php:232
+#, php-format
+msgid "Includes results from the Croatian Swimming Federation (croswimspace.org), fetched on %s."
 msgstr ""
 
 #: public/partials/swimclma-public-registration.php:25

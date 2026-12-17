@@ -1,78 +1,164 @@
 === Swim Club Manager ===
 Contributors:       mebo
-Tags:               sports, swimming, club, members, attendance
+Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.3.1
+Stable tag:         1.3.2
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
-Member management, training attendance, groups, schedules, competition calendar, club equipment catalog, and competition results for swimming clubs.
+Run your swimming club from your website: members, attendance, fees and payment slips, schedules, results, equipment and parent accounts.
 
 == Description ==
 
-Swim Club Manager is a WordPress plugin for managing all aspects of a swimming club:
+Lists in one spreadsheet, fees in another, attendance on paper and questions from parents on your phone. Swim Club Manager brings the everyday paperwork of a swimming club together on the website you already have.
 
-* **Members** — full profiles (personal info, club details, membership fees, equipment orders, competition entries, results) organized into tabs on a single edit screen
-* **Attendance** — per-session log with present / absent / excused status
-* **Groups & Schedules** — training groups with weekly schedule management
-* **Competition Calendar** — upcoming meets with participant tracking
-* **Competition Entries & Results** — log which disciplines a member is entered in per meet (including relay leg/stroke and pool length), and see their personal-best times automatically summarized in a year-by-year, pool-length results matrix
-* **Club Equipment Catalog** — club gear with stock and pricing info
+It is made for small and medium clubs where the same few people coach, collect the fees and answer the parents. It is free, with no limit on the number of members, and your club's data stays on your own website.
 
-All data is managed through the WordPress admin. Shortcodes are available for frontend display — see **Shortcodes** below, or the full list with a copy-paste-ready syntax on the plugin's **Dashboard** page in wp-admin.
+= What saves you the most time =
 
-== Shortcodes ==
+* **Payment slips that send themselves.** At the start of the month every active member gets a Croatian payment slip (HUB 3A) by email. Parents scan the barcode with their banking app and pay. The club gets a short report, with the names of anyone who was missed.
+* **Official results in one click.** Fetch a swimmer's results from the database of the Croatian Swimming Federation. Personal bests by year and by pool length are put together for you.
+* **Parents find the answers themselves.** With their own account they see their child's fees, attendance, competition entries and results.
+* **Attendance in a minute.** The dashboard lists today's trainings. Open one, mark who is present, absent or excused, and save.
 
-* `[swimclma_groups_schedule group_id="123" season="2025-26"]` — training groups & weekly schedule (both attributes optional)
-* `[swimclma_competition_calendar season="2025-26"]` — upcoming competitions for a season
-* `[swimclma_equipment_catalog in_stock="1"]` — club equipment catalog with an "order via email" form
-* `[swimclma_member_list]` — member list (visible to logged-in staff only)
-* `[swimclma_attendance_stats member_id="123"]` — one member's attendance rate
-* `[swimclma_member_results member_id="123"]` — one member's personal-best times, grouped by pool length, year and discipline
-* `[swimclma_registration]` — membership registration form; new registrations appear in Members as Pending, and the club and the parent get an email
+= Everything in one place =
+
+* **Members.** Contact details, parent or guardian, group, photo, fees, attendance, orders and results of each swimmer, on one screen with tabs. Staff notes stay with the staff.
+* **Fees.** See at a glance whose fee for the month is paid, pending or waived, with lower fees for a second and third child.
+* **Groups and schedules.** Days, times, pool, coach and number of places. Change it once, and the website shows it straight away.
+* **Competitions.** The season's calendar, entries, parents' consents and entry fees. You can also type in the times yourself, relays included.
+* **Club equipment.** Show T-shirts, caps and goggles with prices and sizes. Parents order for their own child, and you follow every order until it is delivered.
+* **Online registration.** Parents fill in a form on your website. You review it before the child becomes a member.
+* **Seasons.** Groups, fees, attendance and competitions are kept by season, and the new season starts by itself on 1 September.
+
+= Everyone sees what they need =
+
+* **The website's administrator** can do everything, and is the only one who can change the settings.
+* **Club admins** look after members, groups, attendance, competitions, club equipment and orders.
+* **Coaches** look after members, groups and attendance. On a member's record they can also enter fees, competition entries and equipment orders.
+* **Parents** log in and see only their own children: fees and payment slips, attendance, orders, competition entries and results. They can correct contact details and the photo, and nothing else. They do not see staff notes.
+
+Members and their data are not public. The training schedule can show the first name, last name and year of birth of the swimmers in each group, so that parents can find theirs. If a family does not want that, tick one box and the child is not shown on the website.
+
+= Made in Croatia =
+
+The plugin was made for clubs in Croatia and comes in English and Croatian. Please note before you install it:
+
+* a valid Croatian personal identification number (OIB) is needed for each member you add
+* age categories are those of the Croatian Swimming Federation
+* prices are in euros
+
+Is your club in another country and would you like to use it? Write in the [support forum](https://wordpress.org/support/plugin/swim-club-manager/) and say what you need.
+
+= Show it on your website =
+
+Put any of these on a page. The Dashboard has the same list, ready to copy.
+
+* `[swimclma_groups_schedule]` — training groups and the weekly schedule
+* `[swimclma_competition_calendar]` — competitions of the season
+* `[swimclma_equipment_catalog]` — club equipment, with ordering for logged-in parents
+* `[swimclma_registration]` — registration form for new members
+* `[swimclma_member_results member_id="123"]` — personal bests of one swimmer
+* `[swimclma_attendance_stats member_id="123"]` — attendance rate of one swimmer
+* `[swimclma_member_list]` — list of members, visible only to logged-in staff
+
+The schedule and the calendar show the active season. To show another one, add for example `season="2025-26"`.
 
 == Installation ==
 
-1. Upload the `swim-club-manager` folder to `/wp-content/plugins/`
-2. Activate through the Plugins menu
-3. Configure under **Swim Club → Settings**
+1. In WordPress, go to **Plugins → Add New Plugin**, search for "Swim Club Manager", then install and activate it.
+2. Open **Swim Club → Settings** and enter the club's email address and the monthly fees.
+3. Add your training groups under **Swim Club → Groups & Schedules**.
+4. Add members, or put the registration form on a page and let parents fill it in.
 
-== Developer Notes ==
+== Frequently Asked Questions ==
 
-**Autoloading**
+= Is it free? =
 
-Classes are loaded via Composer's PSR-4 autoloader (`vendor/autoload.php`), required once at the top of `swim-club-manager.php`.
+Yes. There is no paid version and no limit on the number of members.
 
-`composer.json` maps the `SwimClub` namespace to three base directories:
+= Where is our data kept? =
 
-* `SwimClub\`        → `includes/`
-* `SwimClub\Admin\`  → `admin/`
-* `SwimClub\Public\` → `public/`
+In the database of your own website. Nothing is sent elsewhere, except when you choose to fetch a swimmer's results; see **External services**.
 
-Sub-namespaces map to subdirectories one-to-one, and the filename must match the class name exactly (PSR-4):
+= How does a parent get access to their child's record? =
 
-* `SwimClub\PostTypes\Member`        → `includes/PostTypes/Member.php`
-* `SwimClub\Taxonomies\Age_Category` → `includes/Taxonomies/Age_Category.php`
-* `SwimClub\DB\EquipmentOrders`      → `includes/DB/EquipmentOrders.php`
-* `SwimClub\Admin\Admin`             → `admin/Admin.php`
+Create a WordPress user with the role **Parent** and the same email address as on the child's record. The two are then linked automatically. You can also choose the account yourself on the member's Club Details.
 
-`includes/Plugin.php` (`SwimClub\Plugin`, the bootstrap singleton returned by `swim_club_manager()`) wires up admin/public hooks, post types, taxonomies, shortcodes, and REST routes — each referenced class is autoloaded lazily when first instantiated, not eagerly required.
+= Can one parent have several children in the club? =
 
-**Admin controllers**
+Yes. All of them are linked to the same account, and you can set the lower fee for a second and third child.
 
-`admin/Admin.php` only handles enqueueing, menu registration, page-partial rendering, and meta boxes. Form/CRUD handling (the `admin_post_swimclma_*` actions) lives one-per-domain under `admin/Controllers/` (`SwimClub\Admin\Controllers\`) — `MemberController`, `GroupController`, `AttendanceController`, `CompetitionController`, `EquipmentController`, `EquipmentOrderController`, `MembershipFeeController`, `CompetitionEntryController`, `SettingsController`. Each exposes `save()` / `delete()` (and `update_status()` where relevant) and is wired directly to its `admin_post_*` hook in `Plugin::define_admin_hooks()`. They all extend the abstract `Controller` base class, which provides the shared nonce/capability guard helpers (`verify_nonce_or_die()`, `verify_request_nonce_or_die()`, `require_cap_or_die()`).
+= Can a child be left out of the public schedule? =
 
-**Working with the code**
+Yes. Tick "Do not show this member on the website" on the member's Club Details. A child registered online is shown only if the parent allowed it in the form.
 
-* After pulling changes that add/rename/move a class, run `composer dump-autoload -o` to regenerate the optimized classmap in `vendor/`.
-* `vendor/` is committed and ships with the plugin — WordPress installs don't run a Composer build step, so it must be present in the deployed copy.
-* Non-class files (admin partials, public partials, JS/CSS) are `include`d directly by the components that render them and are unaffected by autoloading.
-* Public-facing shortcode styles are written as Sass (`public/scss/`) — one BEM component per shortcode under `public/scss/components/`, shared tokens/mixins under `public/scss/abstracts/`, compiled to `public/css/public.css` via `npm install && npm run build:css` (or `npm run watch:css` while editing). Like `vendor/`, `public/css/public.css` is committed and ships with the plugin — regenerate it after any `.scss` change, since WordPress installs don't run this build step either. It's enqueued by `SwimClub\Public\PublicAssets::enqueue_styles()` (wired in `Plugin::define_public_hooks()`), which only loads it on pages whose content contains one of the plugin's shortcodes.
-* `includes/Activator.php` and `includes/Deactivator.php` are autoloaded like everything else; they don't need to be required manually before `plugins_loaded` since `register_activation_hook()`/`register_deactivation_hook()` only invoke their callback once WordPress actually fires the (de)activation event, by which point the autoloader is already registered.
+= Does it take online payments? =
+
+No. Parents pay to the club's bank account, with the payment slip or on their own, and you mark the fee as paid.
+
+= How do the monthly payment slips work? =
+
+Enter the club's name, address and IBAN in **Swim Club → Settings**, choose the months in which you charge a fee, and switch on sending. From the next month on, the plugin records the fee for every active member on the 1st and emails the slip as a PDF. Members who have already paid, or do not pay, are skipped. You can also open or send a single slip from the member's record.
+
+The slip is made on your own website. Emails go out the way your website sends all its email, so first check that those arrive. WordPress does scheduled work when someone visits the site, so on a quiet website the slips can go out a little later.
+
+= Where do the official results come from? =
+
+From [croswimspace.org](https://croswimspace.org/), the public results database of the Croatian Swimming Federation. The plugin is not made or endorsed by the Federation. Results are fetched only when staff press the button, one swimmer at a time.
+
+= What happens when a new season starts? =
+
+On 1 September the plugin switches to the new season by itself. Records from earlier seasons stay. In Settings you can also choose to keep working in a particular season.
+
+== Screenshots ==
+
+1. The dashboard with today's trainings
+2. All members, with their group, status and this month's fee
+3. Adding a member
+4. Taking attendance
+5. Groups with schedule, pool, coach and free places
+6. Adding a group
+7. The season's competitions
+8. Adding a competition
+9. Membership fees of one member, with payment slips
+10. A payment slip with a barcode for banking apps
+11. Personal bests by year and pool length
+12. Club equipment
+13. Adding equipment
+14. Equipment orders
+15. Settings
+16. What a parent sees: the record of their own child
+17. On the website: the training schedule
+18. On the website: a swimmer's attendance and results
+19. On the website: club equipment
+20. On the website: the registration form
+
+== External services ==
+
+The plugin can fetch a swimmer's results from [croswimspace.org](https://croswimspace.org/), the public results database of the Croatian Swimming Federation (Hrvatski plivački savez). This is optional and useful only to clubs in Croatia.
+
+Nothing is sent until a staff member presses **Fetch results** or **Refresh results** on a member's Results tab. The first time, the member's first and last name are sent to find the swimmer; after that, only the swimmer's code in that database. The request comes from your server, so the service also sees its IP address. The fetched results are stored on your site until you press **Remove fetched results** or delete the member.
+
+The service publishes no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
 
 == Changelog ==
+
+= 1.3.2 =
+* Changed: staff notes on a member are no longer shown to the parent
+* New: fetch a swimmer's official results from croswimspace.org, the results database of the Croatian Swimming Federation, on the member's Results tab
+* New: individual medley disciplines (100, 200 and 400 m)
+* Changed: club equipment is ordered with an account linked to a member, and the order is saved for that member. The public order form, which could be used for spam, is gone; other visitors get a link that opens their email program
+* Fixed: training times overlapped in the weekly schedule of groups with two trainings a day; times are 24-hour, so the AM and PM marks are gone
+* Fixed: names with č, ć, đ, š and ž are in the right alphabetical order on the website
+* Competition calendar: dates stay on one line and age categories run from youngest to oldest
+* New: payment slips (HUB 3A) with a barcode, as a PDF for each unpaid fee, and by email to all active members at the start of the month if you switch it on in Settings
+* The club's name, address and IBAN can be entered in Settings
+* Links to Settings are shown only to those who can open them
+* Fixed: times on the member's Results tab in the admin no longer break in the middle
+* Results tables keep the year in view and show when there is more to scroll to
 
 = 1.3.1 =
 * New: Croatian translation
