@@ -61,12 +61,35 @@
             } );
         }
 
+        labelTableCells();
         initGroupsScheduleForm();
         initMemberForm();
         initMemberCompetitionSection();
         initEquipmentForm();
 
     } );
+
+    // ── Lists on a phone ─────────────────────────────────────────────────────
+    // Each row becomes a card there (see swimclma-admin-mobile.css), and every
+    // value needs the name of its column, which is copied from the header.
+    function labelTableCells() {
+        document.querySelectorAll( '.swimclma-admin table.wp-list-table:not(.sc-mr-table):not(.sc-att-table)' ).forEach( function ( table ) {
+            var labels = Array.prototype.map.call( table.querySelectorAll( 'thead tr:last-child > *' ), function ( th ) {
+                return th.textContent.trim().replace( /\s+/g, ' ' );
+            } );
+            table.querySelectorAll( 'tbody tr' ).forEach( function ( row ) {
+                if ( row.children.length !== labels.length ) { return; }
+                Array.prototype.forEach.call( row.children, function ( cell, i ) {
+                    cell.dataset.label = labels[ i ];
+                    var text = cell.textContent.trim();
+                    if ( ( text === '' || text === '—' ) && ! cell.querySelector( 'img, input, select, button, svg, .dashicons' ) ) {
+                        cell.classList.add( 'sc-cell-empty' );
+                    }
+                } );
+            } );
+            table.classList.add( 'sc-cards' );
+        } );
+    }
 
     // ── Groups & Schedules form ──────────────────────────────────────────────
     function initGroupsScheduleForm() {

@@ -25,7 +25,7 @@ class Admin {
             [],
             SWIM_CLUB_MANAGER_VERSION
         );
-        foreach ( [ 'members', 'dashboard', 'attendance' ] as $component ) {
+        foreach ( [ 'members', 'dashboard', 'attendance', 'mobile' ] as $component ) {
             wp_enqueue_style(
                 "swimclma-admin-{$component}",
                 SWIM_CLUB_MANAGER_PLUGIN_URL . "admin/css/swimclma-admin-{$component}.css",

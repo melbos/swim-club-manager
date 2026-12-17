@@ -155,7 +155,7 @@ $status_labels = [
                         $rec     = $attendance[ $m->ID ] ?? [ 'status' => 'present', 'note' => '' ];
                         $current = $rec['status'];
                     ?>
-                        <tr>
+                        <tr<?php echo '' !== (string) $rec['note'] ? ' class="is-expanded"' : ''; ?>>
                             <td class="column-primary">
                                 <strong><?php echo esc_html( $name ); ?></strong>
                                 <button type="button" class="toggle-row">
@@ -209,12 +209,12 @@ $status_labels = [
                 ?>
                     <li>
                         <a href="<?php echo esc_url( $url ); ?>">
-                            <?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $d ) ) ); ?>
+                            <?php echo esc_html( mysql2date( get_option( 'date_format' ), $d ) ); ?>
                         </a>
                         —
-                        <span class="sc-att-summary__item sc-att-summary__item--present"><?php echo esc_html( $s['present'] ); ?>&nbsp;P</span>
-                        <span class="sc-att-summary__item sc-att-summary__item--absent"><?php echo esc_html( $s['absent'] ); ?>&nbsp;A</span>
-                        <span class="sc-att-summary__item sc-att-summary__item--excused"><?php echo esc_html( $s['excused'] ); ?>&nbsp;E</span>
+                        <span class="sc-att-summary__item sc-att-summary__item--present"><?php echo esc_html( $s['present'] ); ?>&nbsp;<?php echo esc_html( $status_labels['present'] ); ?></span>
+                        <span class="sc-att-summary__item sc-att-summary__item--absent"><?php echo esc_html( $s['absent'] ); ?>&nbsp;<?php echo esc_html( $status_labels['absent'] ); ?></span>
+                        <span class="sc-att-summary__item sc-att-summary__item--excused"><?php echo esc_html( $s['excused'] ); ?>&nbsp;<?php echo esc_html( $status_labels['excused'] ); ?></span>
                     </li>
                 <?php endforeach; ?>
             </ul>

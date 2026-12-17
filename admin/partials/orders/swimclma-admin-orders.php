@@ -183,7 +183,7 @@ $total      = $pagination['total'];
                                 <?php echo esc_html( $status_labels[ $status ] ); ?>
                             </span>
                             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-                                  style="display:flex;gap:4px;align-items:center;">
+                                  style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
                                 <?php wp_nonce_field( 'swimclma_update_order_status_' . $o['id'], 'swimclma_order_status_nonce' ); ?>
                                 <input type="hidden" name="action"   value="swimclma_update_order_status">
                                 <input type="hidden" name="order_id" value="<?php echo esc_attr( $o['id'] ); ?>">

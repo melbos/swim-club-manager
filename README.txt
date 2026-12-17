@@ -4,7 +4,7 @@ Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.3.2
+Stable tag:         1.3.3
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,16 @@ Nothing is sent until a staff member presses **Fetch results** or **Refresh resu
 The service publishes no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
 
 == Changelog ==
+
+= 1.3.3 =
+* Phones: attendance buttons are always in sight and big enough for a finger
+* Phones: fees, orders, competition entries, groups and equipment are shown as cards with the name of each value; the members list shows group, status and this month's fee
+* Phones: personal bests on the member's Results tab stay a table that scrolls sideways
+* Phones: a shadow on the training schedule shows that there are more days to scroll to
+* Fixed: recent sessions used the English letters P, A and E in every language
+* Fixed: recent sessions showed the previous day on sites west of UTC
+* Fixed: today's trainings on the dashboard ran off the screen on phones
+* Fixed: the right edge of the competition calendar was cut off on phones
 
 = 1.3.2 =
 * Changed: staff notes on a member are no longer shown to the parent

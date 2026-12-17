@@ -56,16 +56,7 @@
     max-width: 300px;
 }
 
-/* Below 782px, WP core's own list-table CSS hides the Status/Note columns
- * and shows a "toggle-row" button in the primary column instead — tapping it
- * (handled by WP core's common.js, no custom JS needed here) expands the row
- * and reveals each hidden cell labelled with its data-colname. See the
- * .toggle-row button and data-colname attributes in the PHP template. */
-@media screen and (max-width: 782px) {
-    .sc-att-btns {
-        flex-wrap: wrap;
-    }
-}
+/* Phones: see swimclma-admin-mobile.css. */
 
 /* ── P / A / E toggle buttons ──────────────────────────────────────────────── */
 
