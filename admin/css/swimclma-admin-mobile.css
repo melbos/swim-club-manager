@@ -1,0 +1,106 @@
+/* Phones. #wpbody is there to win over the WordPress rules for narrow list tables, which hide or stack the cells. */
+
+@media screen and (max-width: 782px) {
+
+    /* ── Lists: one card per row, "column name: value" ── */
+
+    #wpbody .sc-cards thead,
+    #wpbody .sc-cards tfoot { display: none; }
+
+    #wpbody .sc-cards,
+    #wpbody .sc-cards tbody,
+    #wpbody .sc-cards tr { display: block; }
+
+    #wpbody .sc-cards tr { padding: 8px 0; border-bottom: 1px solid #dcdcde; }
+    #wpbody .sc-cards tr:last-child { border-bottom: 0; }
+
+    #wpbody .sc-cards td {
+        display: block;
+        position: relative;
+        box-sizing: border-box;
+        width: auto !important;
+        min-height: 28px;
+        padding: 4px 12px 4px 130px;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+    #wpbody .sc-cards td[style*="center"] { text-align: left !important; }
+
+    #wpbody .sc-cards td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 12px;
+        width: 110px;
+        color: #50575e;
+        font-size: 13px;
+        font-weight: 400;
+        text-align: left;
+        white-space: normal;
+    }
+
+    /* There is no hover on a phone, so the actions under the name are always shown. */
+    #wpbody .sc-cards .row-actions { position: static; padding: 2px 0 4px; font-size: 13px; }
+    #wpbody .sc-cards .row-actions a { display: inline-block; padding: 6px 2px; }
+
+    #wpbody .swimclma-orders-table td > div { flex-wrap: wrap; }
+
+    #wpbody .sc-cards td.column-primary { padding-left: 12px; font-size: 15px; }
+    #wpbody .sc-cards td.column-primary::before { content: none; }
+    #wpbody .sc-cards td[data-label=""] { padding-left: 130px; }
+    #wpbody .sc-cards td.sc-cell-empty { display: none; }
+
+    /* Links that act on a row need room for a finger. */
+    #wpbody .sc-cards td:not(.column-primary) a:not(.button) { display: inline-block; padding: 6px 0; }
+
+    /* Columns left out on smaller computer screens stay out. */
+    #wpbody .swimclma-competitions-table td:nth-child(n+5),
+    #wpbody .swimclma-equipment-table .sc-col-size,
+    #wpbody .swimclma-equipment-table .sc-col-condition,
+    #wpbody .swimclma-equipment-table .sc-col-purchased,
+    #wpbody .swimclma-equipment-table .sc-col-notes { display: none; }
+
+    /* ── Members and equipment: photo on the left ── */
+
+    #wpbody .swimclma-members-table tr,
+    #wpbody .swimclma-equipment-table tr { position: relative; min-height: 56px; padding-left: 64px; }
+
+    #wpbody .swimclma-members-table td:first-child,
+    #wpbody .swimclma-equipment-table td:first-child { position: absolute; top: 8px; left: 0; padding: 4px 12px; }
+
+    /* Members: name, group, then status and this month's fee in one line. */
+    #wpbody .swimclma-members-table td { display: none; padding: 2px 8px 2px 0; }
+    #wpbody .swimclma-members-table td::before { content: none; }
+    #wpbody .swimclma-members-table td:first-child { display: block; padding: 4px 12px; }
+    #wpbody .swimclma-members-table td.column-primary,
+    #wpbody .swimclma-members-table td:nth-child(4) { display: block; }
+    #wpbody .swimclma-members-table td:nth-child(5),
+    #wpbody .swimclma-members-table td:nth-child(7) { display: inline-block; }
+    #wpbody .swimclma-members-table td:nth-child(7)::before { content: attr(data-label) ": "; position: static; display: inline; }
+    #wpbody .swimclma-members-table td.sc-cell-empty { display: none; }
+
+    /* ── Attendance: the buttons are always in sight; the arrow opens the note ── */
+
+    #wpbody .sc-att-table thead { display: none; }
+    #wpbody .sc-att-table,
+    #wpbody .sc-att-table tbody { display: block; }
+    #wpbody .sc-att-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid #f0f0f1; }
+    #wpbody .sc-att-table td.column-primary { display: block; padding: 8px 40px 8px 10px; }
+    #wpbody .sc-att-table td.sc-att-col-status { display: block; width: auto; padding: 6px 10px 6px 0; }
+    #wpbody .sc-att-table td.sc-att-col-status::before { content: none; }
+    #wpbody .sc-att-table td:last-child { grid-column: 1 / -1; padding: 0 10px 10px; }
+    #wpbody .sc-att-table td:last-child::before { content: none; }
+    #wpbody .sc-att-btns { flex-wrap: nowrap; gap: 6px; }
+    #wpbody .sc-att-btn { box-sizing: border-box; width: 44px; height: 44px; justify-content: center; font-size: 15px; }
+    #wpbody .sc-att-note { width: 100%; max-width: none; }
+
+    /* ── Personal bests: a real table that scrolls sideways, with the year always in view ── */
+
+    #wpbody .sc-mr-table { display: table; width: max-content; min-width: 100%; }
+    #wpbody .sc-mr-table thead { display: table-header-group; }
+    #wpbody .sc-mr-table tbody { display: table-row-group; }
+    #wpbody .sc-mr-table tr { display: table-row; }
+    #wpbody .sc-mr-table th,
+    #wpbody .sc-mr-table td { display: table-cell; padding: 8px 10px; }
+    #wpbody .sc-mr-table td::before { content: none; }
+    #wpbody .sc-mr-table:not(.sc-mr-table--relays) tr > :first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+}

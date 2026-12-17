@@ -331,13 +331,17 @@
 }
 
 @media ( max-width: 900px ) {
-    .sc-dash__body { grid-template-columns: 1fr; }
+    .sc-dash__body { grid-template-columns: minmax(0, 1fr); }
     .sc-dash__actions { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media ( max-width: 600px ) {
     .sc-dash__stats { grid-template-columns: repeat(2, 1fr); }
     .sc-dash__hero  { flex-direction: column; text-align: center; }
+    .sc-dash__box   { padding: 16px; }
+    .sc-dash__session { flex-wrap: wrap; }
+    .sc-dash__session-info { flex: 1 1 180px; min-width: 0; }
+    .sc-dash__session-btn.button { flex: 1 0 100%; text-align: center; }
 }
 
 /* Legacy card classes kept for backward compat */
