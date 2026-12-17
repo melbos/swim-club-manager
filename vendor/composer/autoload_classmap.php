@@ -79,6 +79,7 @@ return array(
     'SwimClub\\DB\\Fees' => $baseDir . '/includes/DB/Fees.php',
     'SwimClub\\Deactivator' => $baseDir . '/includes/Deactivator.php',
     'SwimClub\\Loader' => $baseDir . '/includes/Loader.php',
+    'SwimClub\\Disciplines' => $baseDir . '/includes/Disciplines.php',
     'SwimClub\\Pagination' => $baseDir . '/includes/Pagination.php',
     'SwimClub\\Plugin' => $baseDir . '/includes/Plugin.php',
     'SwimClub\\PostTypes\\Competition' => $baseDir . '/includes/PostTypes/Competition.php',

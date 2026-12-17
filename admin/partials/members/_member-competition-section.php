@@ -148,7 +148,7 @@
                                     $result = $entry['results'][ $slug ] ?? null;
                                 ?>
                                     <li>
-                                        <?php echo esc_html( \SwimClub\PostTypes\Competition::DISCIPLINES[ $slug ] ?? $slug ); ?>
+                                        <?php echo esc_html( \SwimClub\Disciplines::all()[ $slug ] ?? $slug ); ?>
                                         <?php if ( is_array( $result ) ) : ?>
                                             <?php if ( ! empty( $result['leg'] ) || ! empty( $result['stroke'] ) ) : ?>
                                                 <br><span style="color:#8c8f94;">
@@ -159,7 +159,7 @@
                                                         $bits[] = sprintf( __( 'Leg %d', 'swim-club-manager' ), (int) $result['leg'] );
                                                     }
                                                     if ( ! empty( $result['stroke'] ) ) {
-                                                        $bits[] = \SwimClub\PostTypes\Competition::RELAY_STROKES[ $result['stroke'] ] ?? $result['stroke'];
+                                                        $bits[] = \SwimClub\Disciplines::strokes()[ $result['stroke'] ] ?? $result['stroke'];
                                                     }
                                                     echo esc_html( implode( ' · ', $bits ) );
                                                     ?>
@@ -313,7 +313,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ( \SwimClub\PostTypes\Competition::DISCIPLINES as $slug => $label ) :
+                            <?php foreach ( \SwimClub\Disciplines::all() as $slug => $label ) :
                                 if ( str_starts_with( $slug, '25m_' ) ) {
                                     continue; // 25m individual races are not offered.
                                 }
@@ -348,7 +348,7 @@
                                                 </select>
                                                 <select name="relay_stroke[<?php echo esc_attr( $slug ); ?>]" class="sc-relay-stroke">
                                                     <option value=""><?php esc_html_e( '— Stroke —', 'swim-club-manager' ); ?></option>
-                                                    <?php foreach ( \SwimClub\PostTypes\Competition::RELAY_STROKES as $stroke_slug => $stroke_label ) : ?>
+                                                    <?php foreach ( \SwimClub\Disciplines::strokes() as $stroke_slug => $stroke_label ) : ?>
                                                         <option value="<?php echo esc_attr( $stroke_slug ); ?>">
                                                             <?php echo esc_html( $stroke_label ); ?>
                                                         </option>
