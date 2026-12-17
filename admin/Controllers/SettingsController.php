@@ -24,13 +24,33 @@ class SettingsController extends Controller {
             update_option( $key, sanitize_text_field( wp_unslash( $_POST[ $key ] ?? '' ) ) );
         }
 
+        foreach ( [ 'swimclma_club_name', 'swimclma_club_street', 'swimclma_club_city' ] as $key ) {
+            update_option( $key, sanitize_text_field( wp_unslash( $_POST[ $key ] ?? '' ) ) );
+        }
+        $iban       = sanitize_text_field( wp_unslash( $_POST['swimclma_club_iban'] ?? '' ) );
+        $valid_iban = \SwimClub\PaymentSlip::sanitize_iban( $iban );
+        update_option( 'swimclma_club_iban', $valid_iban );
+        update_option( 'swimclma_slip_due_day', min( 28, max( 1, absint( $_POST['swimclma_slip_due_day'] ?? 15 ) ) ) );
+        update_option(
+            \SwimClub\SlipMailer::OPTION_MONTHS,
+            array_values( array_intersect( range( 1, 12 ), array_map( 'absint', (array) wp_unslash( $_POST['swimclma_slip_months'] ?? [] ) ) ) )
+        );
+        $wants_slips = ! empty( $_POST['swimclma_send_slips'] );
+        \SwimClub\SlipMailer::switch_to( $wants_slips && \SwimClub\PaymentSlip::is_ready() );
+
         $season = sanitize_key( wp_unslash( $_POST['swimclma_active_season'] ?? '' ) );
         update_option(
             \SwimClub\Season::OPTION,
             \SwimClub\Season::is_valid( $season ) ? $season : \SwimClub\Season::AUTO
         );
 
-        wp_safe_redirect( admin_url( 'admin.php?page=swimclma-settings&saved=1' ) );
+        $problem = '';
+        if ( '' !== $iban && '' === $valid_iban ) {
+            $problem = '&problem=iban';
+        } elseif ( $wants_slips && ! \SwimClub\PaymentSlip::is_ready() ) {
+            $problem = '&problem=slips';
+        }
+        wp_safe_redirect( admin_url( 'admin.php?page=swimclma-settings&saved=1' . $problem ) );
         exit;
     }
 }

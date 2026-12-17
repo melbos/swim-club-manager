@@ -37,7 +37,14 @@
         </div>
     <?php endif; ?>
 
+    <?php if ( isset( $_GET['slip_sent'] ) ) : ?>
+        <div class="notice notice-success is-dismissible">
+            <p><?php esc_html_e( 'The payment slip was sent.', 'swim-club-manager' ); ?></p>
+        </div>
+    <?php endif; ?>
+
     <?php
+        $slips_ready         = \SwimClub\PaymentSlip::is_ready();
         $expected_fee        = \SwimClub\PostTypes\Member::expected_fee_for_tier( $cur_fee_tier );
         $membership_fees_all = \SwimClub\DB\Fees::get_for_member( $member_id );
 
@@ -60,7 +67,7 @@
     </p>
 
     <?php if ( $membership_fees ) : ?>
-        <table class="wp-list-table widefat fixed striped" style="max-width:800px;">
+        <table class="wp-list-table widefat fixed striped" style="max-width:1080px;">
             <thead>
                 <tr>
                     <th style="width:110px;"><?php esc_html_e( 'Season',    'swim-club-manager' ); ?></th>
@@ -69,6 +76,9 @@
                     <th style="width:110px;"><?php esc_html_e( 'Paid Date', 'swim-club-manager' ); ?></th>
                     <th style="width:100px;"><?php esc_html_e( 'Status',   'swim-club-manager' ); ?></th>
                     <th><?php esc_html_e( 'Reference', 'swim-club-manager' ); ?></th>
+                    <?php if ( $slips_ready ) : ?>
+                        <th style="width:170px;"><?php esc_html_e( 'Payment Slip', 'swim-club-manager' ); ?></th>
+                    <?php endif; ?>
                     <?php if ( $can_manage_members ) : ?>
                         <th style="width:70px;"></th>
                     <?php endif; ?>
@@ -97,6 +107,23 @@
                         </span>
                     </td>
                     <td style="vertical-align:middle;font-size:12px;color:#50575e;"><?php echo esc_html( $f['reference'] ?: '—' ); ?></td>
+                    <?php if ( $slips_ready ) : ?>
+                        <td style="vertical-align:middle;">
+                            <?php if ( 'pending' === $f_status && (float) $f['amount'] > 0 ) :
+                                $slip_url = static fn( string $action ): string => wp_nonce_url(
+                                    admin_url( "admin-post.php?action={$action}&id={$f['id']}&member_id={$member_id}" ),
+                                    'swimclma_slip_' . $f['id']
+                                );
+                            ?>
+                                <a href="<?php echo esc_url( $slip_url( 'swimclma_slip_pdf' ) ); ?>" target="_blank"><?php esc_html_e( 'PDF', 'swim-club-manager' ); ?></a>
+                                <?php if ( $can_manage_members ) : ?>
+                                    | <a href="<?php echo esc_url( $slip_url( 'swimclma_slip_send' ) ); ?>"><?php esc_html_e( 'Send by email', 'swim-club-manager' ); ?></a>
+                                <?php endif; ?>
+                            <?php else : ?>
+                                —
+                            <?php endif; ?>
+                        </td>
+                    <?php endif; ?>
                     <?php if ( $can_manage_members ) : ?>
                         <td style="vertical-align:middle;">
                             <a href="<?php echo esc_url( $del_fee_url ); ?>"

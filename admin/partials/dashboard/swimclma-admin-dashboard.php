@@ -200,10 +200,12 @@ if ( $has_groups && $has_members ) {
                         <span class="dashicons dashicons-calendar-alt"></span>
                         <?php esc_html_e( 'All Groups', 'swim-club-manager' ); ?>
                     </a>
+                    <?php if ( current_user_can( 'manage_options' ) ) : // Settings are for the website administrator only. ?>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-settings' ) ); ?>" class="sc-dash__action">
                         <span class="dashicons dashicons-admin-settings"></span>
                         <?php esc_html_e( 'Settings', 'swim-club-manager' ); ?>
                     </a>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -287,9 +289,11 @@ if ( $has_groups && $has_members ) {
                     </li>
                 </ul>
                 <p style="margin-top:12px;">
+                    <?php if ( current_user_can( 'manage_options' ) ) : // Settings are for the website administrator only. ?>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-settings' ) ); ?>" class="button button-secondary button-small">
                         <?php esc_html_e( 'Club Settings', 'swim-club-manager' ); ?>
                     </a>
+                    <?php endif; ?>
                 </p>
             </div>
 

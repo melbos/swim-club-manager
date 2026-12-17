@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T16:59:32+00:00\n"
+"POT-Creation-Date: 2026-12-17T17:13:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swim-club-manager\n"
@@ -82,7 +82,7 @@ msgid "Swim Club"
 msgstr ""
 
 #: admin/Admin.php:103
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:281
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:283
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:459
 #: admin/partials/members/swimclma-admin-members-list.php:105
 #: includes/PostTypes/Member.php:99
@@ -121,7 +121,7 @@ msgstr ""
 
 #: admin/Admin.php:109
 #: admin/Admin.php:200
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:205
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:206
 #: admin/partials/settings/swimclma-admin-settings.php:31
 msgid "Settings"
 msgstr ""
@@ -167,6 +167,8 @@ msgstr ""
 #: admin/Controllers/MembershipFeeController.php:17
 #: admin/Controllers/MembershipFeeController.php:48
 #: admin/Controllers/MembershipFeeController.php:51
+#: admin/Controllers/PaymentSlipController.php:23
+#: admin/Controllers/PaymentSlipController.php:45
 #: admin/Controllers/SettingsController.php:16
 msgid "Security check failed."
 msgstr ""
@@ -197,6 +199,7 @@ msgstr ""
 #: admin/Controllers/EquipmentOrderController.php:58
 #: admin/Controllers/MemberController.php:22
 #: admin/Controllers/MemberController.php:32
+#: admin/Controllers/PaymentSlipController.php:27
 msgid "Insufficient permissions."
 msgstr ""
 
@@ -262,6 +265,16 @@ msgstr ""
 
 #: admin/Controllers/MembershipFeeController.php:26
 msgid "Invalid member, month, or year."
+msgstr ""
+
+#. translators: %s: reason
+#: admin/Controllers/PaymentSlipController.php:52
+#, php-format
+msgid "The payment slip was not sent: %s."
+msgstr ""
+
+#: admin/Controllers/PaymentSlipController.php:66
+msgid "There is no payment slip for this record."
 msgstr ""
 
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:61
@@ -356,8 +369,8 @@ msgstr ""
 #: admin/partials/equipment/swimclma-admin-equipment.php:477
 #: admin/partials/members/_member-attendance-section.php:91
 #: admin/partials/members/_member-equipment-section.php:74
-#: admin/partials/members/_member-fee-section.php:70
-#: admin/partials/members/_member-fee-section.php:184
+#: admin/partials/members/_member-fee-section.php:77
+#: admin/partials/members/_member-fee-section.php:211
 #: admin/partials/members/_member-form.php:276
 #: admin/partials/members/_member-form.php:384
 #: admin/partials/members/_member-list.php:207
@@ -478,8 +491,8 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:527
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:144
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:455
-#: admin/partials/members/_member-fee-section.php:66
-#: admin/partials/settings/swimclma-admin-settings.php:44
+#: admin/partials/members/_member-fee-section.php:73
+#: admin/partials/settings/swimclma-admin-settings.php:57
 #: includes/Taxonomies/Season.php:38
 msgid "Season"
 msgstr ""
@@ -792,97 +805,97 @@ msgstr ""
 msgid "All Groups"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:217
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:219
 msgid "Getting Started"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:221
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:223
 msgid "Plugin activated"
 msgstr ""
 
 #. translators: %d: number of training groups created
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:229
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:231
 #, php-format
 msgid "%d groups created"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:233
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:235
 msgid "Create your first training group"
 msgstr ""
 
 #. translators: %d: number of members added
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:244
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:246
 #, php-format
 msgid "%d members added"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:248
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:250
 #: admin/partials/members/_member-list.php:193
 msgid "Add your first member"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:257
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:259
 msgid "Attendance recorded"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:260
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:262
 msgid "Record first attendance"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:270
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:272
 msgid "About"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:273
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:275
 msgid "Version"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:277
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:279
 msgid "Active season"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:285
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:287
 #: includes/PostTypes/Group.php:76
 msgid "Groups"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:291
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:294
 msgid "Club Settings"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:298
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:302
 msgid "Frontend Shortcodes"
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:300
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:304
 msgid "Paste these into any page or post to display club data on your website."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:307
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:311
 msgid "Training groups & weekly schedule (both attributes optional)."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:311
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:315
 msgid "Upcoming competitions for a season."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:315
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:319
 msgid "Club equipment catalog. Logged-in parents order for their linked members; everyone else gets a link to ask by email."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:319
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:323
 msgid "Member list — visible to logged-in staff only."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:323
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:327
 msgid "One member's attendance rate."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:327
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:331
 msgid "One member's personal-best times, grouped by pool length, year and discipline."
 msgstr ""
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:331
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:335
 msgid "Membership registration form. New registrations appear in Members as Pending."
 msgstr ""
 
@@ -1446,8 +1459,8 @@ msgstr ""
 
 #: admin/partials/members/_member-attendance-section.php:88
 #: admin/partials/members/_member-attendance-section.php:137
-#: admin/partials/members/_member-fee-section.php:67
-#: admin/partials/members/_member-fee-section.php:130
+#: admin/partials/members/_member-fee-section.php:74
+#: admin/partials/members/_member-fee-section.php:157
 msgid "Month"
 msgstr ""
 
@@ -1564,7 +1577,7 @@ msgstr ""
 
 #: admin/partials/members/_member-competition-section.php:200
 #: admin/partials/members/_member-equipment-section.php:115
-#: admin/partials/members/_member-fee-section.php:105
+#: admin/partials/members/_member-fee-section.php:132
 #: admin/partials/orders/swimclma-admin-orders.php:207
 msgid "Remove"
 msgstr ""
@@ -1753,62 +1766,78 @@ msgstr ""
 msgid "Payment record removed."
 msgstr ""
 
+#: admin/partials/members/_member-fee-section.php:42
+msgid "The payment slip was sent."
+msgstr ""
+
 #. translators: %s: monthly fee amount, or a note that none is configured
-#: admin/partials/members/_member-fee-section.php:54
+#: admin/partials/members/_member-fee-section.php:61
 #, php-format
 msgid "Expected monthly fee for this member's tier: %s"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:57
+#: admin/partials/members/_member-fee-section.php:64
 msgid "not set — configure under Swim Club → Settings"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:68
+#: admin/partials/members/_member-fee-section.php:75
 msgid "Amount"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:69
-#: admin/partials/members/_member-fee-section.php:178
+#: admin/partials/members/_member-fee-section.php:76
+#: admin/partials/members/_member-fee-section.php:205
 msgid "Paid Date"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:71
+#: admin/partials/members/_member-fee-section.php:78
 msgid "Reference"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:104
+#: admin/partials/members/_member-fee-section.php:80
+msgid "Payment Slip"
+msgstr ""
+
+#: admin/partials/members/_member-fee-section.php:118
+msgid "PDF"
+msgstr ""
+
+#: admin/partials/members/_member-fee-section.php:120
+msgid "Send by email"
+msgstr ""
+
+#: admin/partials/members/_member-fee-section.php:131
 msgid "Remove this payment record?"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:117
+#: admin/partials/members/_member-fee-section.php:144
 msgid "No membership fee payments recorded yet."
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:122
+#: admin/partials/members/_member-fee-section.php:149
 msgid "Log a Monthly Payment"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:152
+#: admin/partials/members/_member-fee-section.php:179
 msgid "Amount (EUR)"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:168
+#: admin/partials/members/_member-fee-section.php:195
 msgid "Amounts are configured under Swim Club → Settings."
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:172
+#: admin/partials/members/_member-fee-section.php:199
 msgid "No membership fee amounts configured yet — set them under Swim Club → Settings."
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:195
+#: admin/partials/members/_member-fee-section.php:222
 msgid "Reference / Note"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:198
+#: admin/partials/members/_member-fee-section.php:225
 msgid "e.g. bank transaction note"
 msgstr ""
 
-#: admin/partials/members/_member-fee-section.php:203
+#: admin/partials/members/_member-fee-section.php:230
 msgid "Save Payment"
 msgstr ""
 
@@ -2081,61 +2110,131 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
+#: admin/partials/settings/swimclma-admin-settings.php:46
+msgid "The IBAN was not saved, because it is not a valid Croatian IBAN. Please check it."
+msgstr ""
+
 #: admin/partials/settings/swimclma-admin-settings.php:47
+msgid "Monthly payment slips are not switched on yet. Enter the club name and IBAN first."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:60
 msgid "Active Season"
 msgstr ""
 
 #. translators: %s = season label, e.g. 2026-27
-#: admin/partials/settings/swimclma-admin-settings.php:53
+#: admin/partials/settings/swimclma-admin-settings.php:66
 #, php-format
 msgid "Automatic (currently %s)"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:61
+#: admin/partials/settings/swimclma-admin-settings.php:74
 msgid "Automatic switches to the new season every 1 September. Choose a season only to keep working in it."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:67
+#: admin/partials/settings/swimclma-admin-settings.php:80
 msgid "Membership Fees"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:70
+#: admin/partials/settings/swimclma-admin-settings.php:83
 msgid "Monthly Membership Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:76
+#: admin/partials/settings/swimclma-admin-settings.php:89
 msgid "Standard monthly fee each member pays."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:81
+#: admin/partials/settings/swimclma-admin-settings.php:94
 msgid "2nd Child Monthly Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:87
+#: admin/partials/settings/swimclma-admin-settings.php:100
 msgid "Discounted monthly fee for a family's 2nd enrolled child."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:92
+#: admin/partials/settings/swimclma-admin-settings.php:105
 msgid "3rd Child Monthly Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:98
+#: admin/partials/settings/swimclma-admin-settings.php:111
 msgid "Discounted monthly fee for a family's 3rd enrolled child (and beyond)."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:104
+#: admin/partials/settings/swimclma-admin-settings.php:117
+msgid "Payment Slips"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:120
+msgid "Club Name"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:124
+msgid "Shown on payment slips, in emails and on the dashboard."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:128
+msgid "Street and Number"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:135
+msgid "Postcode and City"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:142
+msgid "Club IBAN"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:146
+msgid "The account members pay their fees to."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:150
+msgid "Payment Due"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:154
+msgid "Day of the month."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:158
+msgid "Send Every Month"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:162
+msgid "On the 1st of the month, record the fee for every active member and email them a payment slip"
+msgstr ""
+
+#. translators: %s: month and year, e.g. 01.2027.
+#: admin/partials/settings/swimclma-admin-settings.php:169
+#, php-format
+msgid "Switched on, starting with %s"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:171
+msgid "Sending starts with the next month, never right away. Members whose fee is already paid or waived are skipped."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:178
+msgid "Months With a Fee"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:187
+msgid "Untick the months in which the club does not charge a fee. No slips are sent then."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:192
 msgid "Website Forms"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:107
+#: admin/partials/settings/swimclma-admin-settings.php:195
 msgid "Club Email"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:113
+#: admin/partials/settings/swimclma-admin-settings.php:201
 msgid "Club equipment orders and membership registrations submitted from the website are sent here. Leave blank to use the site admin email."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:119
+#: admin/partials/settings/swimclma-admin-settings.php:207
 msgid "Save Settings"
 msgstr ""
 
@@ -2297,6 +2396,19 @@ msgstr ""
 
 #: includes/Pagination.php:73
 msgid "Next ›"
+msgstr ""
+
+#. translators: 1: month and year, 2: member name
+#: includes/PaymentSlip.php:87
+#, php-format
+msgid "Membership fee %1$s %2$s"
+msgstr ""
+
+#. translators: %s: date
+#: includes/PaymentSlip.php:212
+#: includes/SlipMailer.php:181
+#, php-format
+msgid "Due: %s"
 msgstr ""
 
 #: includes/PostTypes/Competition.php:135
@@ -2469,6 +2581,7 @@ msgid "New membership registration"
 msgstr ""
 
 #: includes/Registration.php:280
+#: includes/SlipMailer.php:172
 msgid "Hello,"
 msgstr ""
 
@@ -2549,6 +2662,94 @@ msgstr ""
 
 #: includes/Shortcodes.php:310
 msgid "Thanks"
+msgstr ""
+
+#: includes/SlipMailer.php:128
+msgid "no monthly fee is set"
+msgstr ""
+
+#: includes/SlipMailer.php:140
+msgid "the fee could not be saved"
+msgstr ""
+
+#: includes/SlipMailer.php:167
+msgid "no email address"
+msgstr ""
+
+#. translators: 1: month and year, 2: member name
+#: includes/SlipMailer.php:175
+#, php-format
+msgid "Attached is the payment slip for the membership fee for %1$s (%2$s)."
+msgstr ""
+
+#: includes/SlipMailer.php:176
+msgid "The easiest way to pay is to scan the barcode on the slip with your banking app."
+msgstr ""
+
+#. translators: %s: amount
+#: includes/SlipMailer.php:179
+#, php-format
+msgid "Amount: %s EUR"
+msgstr ""
+
+#. translators: %s: club name and address
+#: includes/SlipMailer.php:183
+#, php-format
+msgid "Recipient: %s"
+msgstr ""
+
+#. translators: %s: payment model and reference number
+#: includes/SlipMailer.php:186
+#, php-format
+msgid "Model and reference number: %s"
+msgstr ""
+
+#. translators: %s: payment description
+#: includes/SlipMailer.php:188
+#, php-format
+msgid "Description: %s"
+msgstr ""
+
+#: includes/SlipMailer.php:190
+msgid "If you enter the details yourself, please copy the reference number exactly. The club uses it to recognise your payment."
+msgstr ""
+
+#: includes/SlipMailer.php:191
+msgid "If you have already paid, you can ignore this message."
+msgstr ""
+
+#: includes/SlipMailer.php:200
+msgid "the slip could not be made"
+msgstr ""
+
+#. translators: 1: month and year, 2: club name
+#: includes/SlipMailer.php:206
+#, php-format
+msgid "Membership fee %1$s – %2$s"
+msgstr ""
+
+#: includes/SlipMailer.php:213
+msgid "the email could not be sent"
+msgstr ""
+
+#. translators: 1: month and year, 2: number of slips
+#: includes/SlipMailer.php:230
+#, php-format
+msgid "Payment slips sent for %1$s: %2$d"
+msgstr ""
+
+#: includes/SlipMailer.php:233
+msgid "These members did not get one:"
+msgstr ""
+
+#: includes/SlipMailer.php:234
+msgid "You can send a slip from the member's Membership Fee Payments tab."
+msgstr ""
+
+#. translators: %s: month and year
+#: includes/SlipMailer.php:239
+#, php-format
+msgid "Payment slips for %s"
 msgstr ""
 
 #: includes/Taxonomies/Age_Category.php:51

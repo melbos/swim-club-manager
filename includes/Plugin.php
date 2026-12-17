@@ -44,6 +44,7 @@ final class Plugin {
         $competition_entries = new Admin\Controllers\CompetitionEntryController();
         $settings            = new Admin\Controllers\SettingsController();
         $croswim             = new Admin\Controllers\CroswimController();
+        $payment_slips       = new Admin\Controllers\PaymentSlipController();
 
         add_action( 'admin_init', static function () {
             $role         = get_role( 'administrator' );
@@ -67,6 +68,7 @@ final class Plugin {
             // Make sure the overdue-orders cron is scheduled, even on installs
             // that were already active before this feature existed.
             Activator::schedule_cron_events();
+            SlipMailer::sync_schedule();
 
             // Seed any missing season terms (idempotent).
             foreach ( Activator::seasons() as $slug => $name ) {
@@ -136,6 +138,9 @@ final class Plugin {
         add_action( 'admin_post_swimclma_save_settings',          [ $settings, 'save' ] );
         add_filter( 'plugin_action_links_' . SWIM_CLUB_MANAGER_PLUGIN_BASE, [ $admin, 'add_action_links' ] );
 
+        add_action( 'admin_post_swimclma_slip_pdf',               [ $payment_slips, 'pdf' ] );
+        add_action( 'admin_post_swimclma_slip_send',              [ $payment_slips, 'send' ] );
+        add_action( SlipMailer::HOOK, static function () { SlipMailer::run(); } );
         add_action( 'swimclma_close_overdue_orders', [ 'SwimClub\\DB\\EquipmentOrders', 'close_overdue_pending' ] );
 
         // Auto-link a Parent account to any member with a matching email,

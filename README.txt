@@ -21,6 +21,7 @@ It is made for small and medium clubs where the same few people coach, collect t
 * **Members in one place.** Contact details, parent or guardian, group, photo, fees, attendance, orders and results of each swimmer, on one screen with tabs.
 * **Attendance in a minute.** The dashboard lists today's trainings. Open one, mark who is present, absent or excused, and save. Attendance rates are worked out for you.
 * **Know who has paid.** See at a glance whose fee for the month is paid, pending or waived, with lower fees for a second and third child.
+* **Payment slips by email.** If you switch it on, every active member gets a Croatian payment slip (HUB 3A) at the start of the month. Parents scan the barcode with their banking app and pay. The club gets a short report, with the names of anyone who was missed.
 * **Schedules that are always current.** Groups with days, times, pool, coach and number of places. Change it once, and the website shows it straight away.
 * **Competitions and personal bests.** Keep the season's calendar, entries, parents' consents and entry fees. Type in the times, and each swimmer gets a table of personal bests by year and by pool length.
 * **Club equipment.** Show T-shirts, caps and goggles with prices and sizes. Parents order for their own child, and you follow every order until it is delivered.
@@ -29,9 +30,10 @@ It is made for small and medium clubs where the same few people coach, collect t
 
 = Everyone sees what they need =
 
-* **Club admins** manage members, groups, attendance, competitions and equipment. Settings are for the website's administrator.
-* **Coaches** manage members, groups and attendance.
-* **Parents** log in and see the record of their own children only.
+* **The website's administrator** can do everything, and is the only one who can change the settings.
+* **Club admins** look after members, groups, attendance, competitions, club equipment and orders.
+* **Coaches** look after members, groups and attendance. On a member's record they can also enter fees, competition entries and equipment orders.
+* **Parents** log in and see only their own children: fees and payment slips, attendance, orders, competition entries and results. They can correct contact details and the photo, and nothing else.
 
 Members and their data are not public. The training schedule can show the first name, last name and year of birth of the swimmers in each group, so that parents can find theirs. If a family does not want that, tick one box and the child is not shown on the website.
 
@@ -90,7 +92,13 @@ Yes. Tick "Do not show this member on the website" on the member's Club Details.
 
 = Does it take online payments? =
 
-No. You record the payments you receive; the plugin does not charge anyone.
+No. Parents pay to the club's bank account, with the payment slip or on their own, and you mark the fee as paid.
+
+= How do the monthly payment slips work? =
+
+Enter the club's name, address and IBAN in **Swim Club → Settings**, choose the months in which you charge a fee, and switch on sending. From the next month on, the plugin records the fee for every active member on the 1st and emails the slip as a PDF. Members who have already paid, or do not pay, are skipped. You can also open or send a single slip from the member's record.
+
+The slip is made on your own website. Emails go out the way your website sends all its email, so first check that those arrive. WordPress does scheduled work when someone visits the site, so on a quiet website the slips can go out a little later.
 
 = What happens when a new season starts? =
 
@@ -100,14 +108,24 @@ On 1 September the plugin switches to the new season by itself. Records from ear
 
 1. The dashboard with today's trainings
 2. All members, with their group, status and this month's fee
-3. Taking attendance
-4. Groups with schedule, pool, coach and free places
-5. Membership fees of one member
-6. Personal bests by year and pool length
-7. Equipment orders
-8. The training schedule on the club's website
-9. A swimmer's attendance and results on the website
-10. Club equipment on the website
+3. Adding a member
+4. Taking attendance
+5. Groups with schedule, pool, coach and free places
+6. Adding a group
+7. The season's competitions
+8. Adding a competition
+9. Membership fees of one member, with payment slips
+10. A payment slip with a barcode for banking apps
+11. Personal bests by year and pool length
+12. Club equipment
+13. Adding equipment
+14. Equipment orders
+15. Settings
+16. What a parent sees: the record of their own child
+17. On the website: the training schedule
+18. On the website: a swimmer's attendance and results
+19. On the website: club equipment
+20. On the website: the registration form
 
 == External services ==
 
@@ -126,6 +144,9 @@ The service publishes no separate terms of use or privacy policy. Swimmers who d
 * Fixed: training times overlapped in the weekly schedule of groups with two trainings a day; times are 24-hour, so the AM and PM marks are gone
 * Fixed: names with č, ć, đ, š and ž are in the right alphabetical order on the website
 * Competition calendar: dates stay on one line and age categories run from youngest to oldest
+* New: payment slips (HUB 3A) with a barcode, as a PDF for each unpaid fee, and by email to all active members at the start of the month if you switch it on in Settings
+* The club's name, address and IBAN can be entered in Settings
+* Links to Settings are shown only to those who can open them
 * Fixed: times on the member's Results tab in the admin no longer break in the middle
 * Results tables keep the year in view and show when there is more to scroll to
 

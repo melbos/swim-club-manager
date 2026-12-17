@@ -13,6 +13,7 @@ class Deactivator {
 
     public static function deactivate(): void {
         wp_clear_scheduled_hook( 'swimclma_close_overdue_orders' );
+        wp_clear_scheduled_hook( 'swimclma_send_slips' );
         flush_rewrite_rules();
     }
 }
