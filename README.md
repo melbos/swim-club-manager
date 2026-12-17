@@ -60,7 +60,7 @@ The admin UI uses a consistent blue-to-green palette across the dashboard, stat 
 |---|---|
 | `[swimclma_groups_schedule group_id="123" season="2025-26"]` | Training groups & weekly schedule (both attributes optional) |
 | `[swimclma_competition_calendar season="2025-26"]` | Upcoming competitions for a season |
-| `[swimclma_equipment_catalog in_stock="1"]` | Club equipment catalog with an "order via email" form |
+| `[swimclma_equipment_catalog in_stock="1"]` | Club equipment catalog; logged-in parents order for their linked members, everyone else gets a link to ask by email |
 | `[swimclma_member_list]` | Member list (visible to logged-in staff only) |
 | `[swimclma_attendance_stats member_id="123"]` | One member's attendance rate |
 | `[swimclma_member_results member_id="123"]` | One member's personal-best times, grouped by pool length, year and discipline |

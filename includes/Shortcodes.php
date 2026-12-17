@@ -28,9 +28,12 @@ class Shortcodes {
         add_shortcode( 'swimclma_attendance_stats',     [ $this, 'attendance_stats' ] );
         add_shortcode( 'swimclma_member_results',       [ $this, 'member_results' ] );
 
-        // Public-facing "order via email" form submits here — logged-in and logged-out.
-        add_action( 'admin_post_swimclma_order_equipment',        [ $this, 'handle_order_equipment' ] );
-        add_action( 'admin_post_nopriv_swimclma_order_equipment', [ $this, 'handle_order_equipment' ] );
+        // Equipment orders: logged-in accounts only. Logged out (an expired session) means logging in first.
+        add_action( 'admin_post_swimclma_order_equipment', [ $this, 'handle_order_equipment' ] );
+        add_action( 'admin_post_nopriv_swimclma_order_equipment', static function () {
+            wp_safe_redirect( wp_login_url( wp_get_referer() ?: home_url( '/' ) ) );
+            exit;
+        } );
     }
 
     // ── Groups schedule ───────────────────────────────────────────────────────
@@ -170,7 +173,7 @@ class Shortcodes {
         return ob_get_clean();
     }
 
-    // ── Equipment order via email ─────────────────────────────────────────────
+    // ── Equipment order by a member ───────────────────────────────────────────
 
     public function handle_order_equipment(): void {
         $back = wp_get_referer() ?: home_url( '/' );
@@ -181,31 +184,30 @@ class Shortcodes {
             exit;
         }
 
-        // Honeypot — real visitors never fill this hidden field.
-        if ( ! empty( $_POST['swimclma_website'] ) ) {
-            wp_safe_redirect( add_query_arg( 'swimclma_order', 'sent', $back ) );
+        // The account may order only for members linked to it, whatever the form says.
+        $members   = EquipmentOrdering::members();
+        $member_id = absint( $_POST['swimclma_member'] ?? 0 );
+        if ( ! isset( $members[ $member_id ] ) ) {
+            wp_safe_redirect( add_query_arg( 'swimclma_order', 'error', $back ) );
             exit;
         }
 
         $equipment_id = absint( $_POST['equipment_id'] ?? 0 );
         $equipment    = get_post( $equipment_id );
 
-        if ( ! $equipment || 'swimclma_equipment' !== $equipment->post_type || 'publish' !== $equipment->post_status ) {
+        if ( ! $equipment || 'swimclma_equipment' !== $equipment->post_type || 'publish' !== $equipment->post_status
+            || 'inactive' === get_post_meta( $equipment_id, '_swimclma_status', true ) ) {
             wp_safe_redirect( add_query_arg( 'swimclma_order', 'error', $back ) );
             exit;
         }
 
-        $name     = sanitize_text_field( wp_unslash( $_POST['swimclma_name']  ?? '' ) );
-        $email    = sanitize_email( wp_unslash( $_POST['swimclma_email'] ?? '' ) );
-        $phone    = sanitize_text_field( wp_unslash( $_POST['swimclma_phone'] ?? '' ) );
+        $user     = wp_get_current_user();
+        $name     = $user->display_name;
+        $email    = $user->user_email;
+        $phone    = (string) get_post_meta( $member_id, '_swimclma_phone', true );
         $quantity = max( 1, absint( $_POST['swimclma_quantity'] ?? 1 ) );
         $notes    = sanitize_textarea_field( wp_unslash( $_POST['swimclma_notes'] ?? '' ) );
         $size_key = sanitize_key( wp_unslash( $_POST['swimclma_size'] ?? '' ) );
-
-        if ( ! $name || ! is_email( $email ) ) {
-            wp_safe_redirect( add_query_arg( 'swimclma_order', 'error', $back ) );
-            exit;
-        }
 
         // If the item tracks per-size stock, a valid size must be chosen.
         $size_type  = get_post_meta( $equipment_id, '_swimclma_size_type', true );
@@ -220,71 +222,61 @@ class Shortcodes {
             $size_label = \SwimClub\PostTypes\Equipment::size_label( $size_type, $size_key );
         }
 
-        // Match the requester to an existing member by email so their order shows on
-        // the member's admin edit page — email is the identifying key, not a login.
-        $member_ids = get_posts( [
-            'post_type'      => 'swimclma_member',
-            'post_status'    => 'publish',
-            'posts_per_page' => 1,
-            'meta_key'       => '_swimclma_email',
-            'meta_value'     => $email,
-            'fields'         => 'ids',
-        ] );
-        $member_id = $member_ids ? (int) $member_ids[0] : 0;
-
-        if ( $member_id ) {
-            $order_notes_parts = [];
-            if ( $size_label ) {
-                $order_notes_parts[] = sprintf(
-                    /* translators: %s: size label, e.g. "M" or "10y" */
-                    __( 'Size: %s', 'swim-club-manager' ), $size_label
-                );
-            }
-            if ( $phone ) {
-                $order_notes_parts[] = sprintf(
-                    /* translators: %s: phone number */
-                    __( 'Phone: %s', 'swim-club-manager' ), $phone
-                );
-            }
-            if ( $notes ) {
-                $order_notes_parts[] = $notes;
-            }
-
-            \SwimClub\DB\EquipmentOrders::save( [
-                'member_id'     => $member_id,
-                'equipment_id'  => $equipment_id,
-                'quantity'      => $quantity,
-                'purchase_date' => current_time( 'Y-m-d' ),
-                'price'         => get_post_meta( $equipment_id, '_swimclma_price', true ),
-                'notes'         => implode( ' — ', $order_notes_parts ),
-                'created_by'    => 0,
-            ] );
+        $available = EquipmentOrdering::available( $equipment_id, $size_key );
+        if ( null !== $available && $quantity > $available ) {
+            wp_safe_redirect( add_query_arg( 'swimclma_order', 'stock', $back ) );
+            exit;
         }
 
-        $to = get_option( 'swimclma_club_email' ) ?: get_option( 'admin_email' );
+        $order_notes_parts = [];
+        if ( $size_label ) {
+            $order_notes_parts[] = sprintf(
+                /* translators: %s: size label, e.g. "M" or "10y" */
+                __( 'Size: %s', 'swim-club-manager' ), $size_label
+            );
+        }
+        if ( $notes ) {
+            $order_notes_parts[] = $notes;
+        }
+
+        $order_id = \SwimClub\DB\EquipmentOrders::save( [
+            'member_id'     => $member_id,
+            'equipment_id'  => $equipment_id,
+            'quantity'      => $quantity,
+            'purchase_date' => current_time( 'Y-m-d' ),
+            'price'         => get_post_meta( $equipment_id, '_swimclma_price', true ),
+            'notes'         => implode( ' — ', $order_notes_parts ),
+            'created_by'    => $user->ID,
+        ] );
+        if ( ! $order_id ) {
+            wp_safe_redirect( add_query_arg( 'swimclma_order', 'error', $back ) );
+            exit;
+        }
+
+        $to = EquipmentOrdering::club_email();
 
         $subject = sprintf(
             /* translators: %s: equipment item name */
-            __( 'Club equipment order request: %s', 'swim-club-manager' ),
+            __( 'Club equipment order: %s', 'swim-club-manager' ),
             $equipment->post_title
         );
 
         $body = sprintf(
             "%s\n\n%s: %s\n%s: %s\n%s: %d\n\n%s: %s\n%s: %s\n%s: %s\n%s: %s\n\n%s:\n%s\n",
-            __( 'A new club equipment order request was submitted from the website.', 'swim-club-manager' ),
+            __( 'A member\'s new club equipment order from the website. It is listed under Swim Club → Orders.', 'swim-club-manager' ),
             __( 'Item',     'swim-club-manager' ), $equipment->post_title,
             __( 'Size',     'swim-club-manager' ), $size_label ?: '—',
             __( 'Quantity', 'swim-club-manager' ), $quantity,
-            __( 'Name',     'swim-club-manager' ), $name,
+            __( 'Member',   'swim-club-manager' ), $members[ $member_id ],
+            __( 'Ordered by', 'swim-club-manager' ), $name,
             __( 'Email',    'swim-club-manager' ), $email,
             __( 'Phone',    'swim-club-manager' ), $phone ?: '—',
-            __( 'Matched member', 'swim-club-manager' ), $member_id ? get_the_title( $member_id ) : __( 'no match — not a registered member', 'swim-club-manager' ),
             __( 'Notes',    'swim-club-manager' ), $notes ?: '—'
         );
 
         $headers = [ 'Reply-To: ' . $name . ' <' . $email . '>' ];
 
-        $sent = wp_mail( $to, $subject, $body, $headers );
+        wp_mail( $to, $subject, $body, $headers );
 
         // Confirm the order with the person who placed it, and let them know the payment
         // deadline — the order auto-closes if unpaid after PAYMENT_WINDOW_DAYS.
@@ -306,9 +298,10 @@ class Shortcodes {
         );
 
         $confirmation_body = sprintf(
-            "%s %s,\n\n%s\n\n%s: %s\n%s: %s\n%s: %d\n\n%s\n\n%s\n\n%s,\n%s\n",
+            "%s %s,\n\n%s\n\n%s: %s\n%s: %s\n%s: %s\n%s: %d\n\n%s\n\n%s\n\n%s,\n%s\n",
             __( 'Hi', 'swim-club-manager' ), $name,
             __( 'Thanks for your order — here are the details:', 'swim-club-manager' ),
+            __( 'Member',   'swim-club-manager' ), $members[ $member_id ],
             __( 'Item',     'swim-club-manager' ), $equipment->post_title,
             __( 'Size',     'swim-club-manager' ), $size_label ?: '—',
             __( 'Quantity', 'swim-club-manager' ), $quantity,
@@ -319,7 +312,8 @@ class Shortcodes {
 
         wp_mail( $email, $confirmation_subject, $confirmation_body, [ 'Reply-To: ' . $to ] );
 
-        wp_safe_redirect( add_query_arg( 'swimclma_order', $sent ? 'sent' : 'error', $back ) );
+        // The order is saved at this point, even if an email could not be sent.
+        wp_safe_redirect( add_query_arg( 'swimclma_order', 'sent', $back ) );
         exit;
     }
 

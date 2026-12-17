@@ -80,6 +80,7 @@ return array(
     'SwimClub\\DB\\EquipmentOrders' => $baseDir . '/includes/DB/EquipmentOrders.php',
     'SwimClub\\DB\\Fees' => $baseDir . '/includes/DB/Fees.php',
     'SwimClub\\Deactivator' => $baseDir . '/includes/Deactivator.php',
+    'SwimClub\\EquipmentOrdering' => $baseDir . '/includes/EquipmentOrdering.php',
     'SwimClub\\Loader' => $baseDir . '/includes/Loader.php',
     'SwimClub\\Disciplines' => $baseDir . '/includes/Disciplines.php',
     'SwimClub\\Names' => $baseDir . '/includes/Names.php',

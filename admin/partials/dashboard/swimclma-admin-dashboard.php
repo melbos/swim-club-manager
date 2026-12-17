@@ -312,7 +312,7 @@ if ( $has_groups && $has_members ) {
                         ],
                         [
                             'code' => '[swimclma_equipment_catalog in_stock="1"]',
-                            'desc' => __( 'Club equipment catalog with an "order via email" form.', 'swim-club-manager' ),
+                            'desc' => __( 'Club equipment catalog. Logged-in parents order for their linked members; everyone else gets a link to ask by email.', 'swim-club-manager' ),
                         ],
                         [
                             'code' => '[swimclma_member_list]',

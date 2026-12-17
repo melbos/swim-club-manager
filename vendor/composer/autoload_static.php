@@ -113,6 +113,7 @@ class ComposerStaticInite194a0d8b9ac67989330e1f41bc70053
         'SwimClub\\DB\\EquipmentOrders' => __DIR__ . '/../..' . '/includes/DB/EquipmentOrders.php',
         'SwimClub\\DB\\Fees' => __DIR__ . '/../..' . '/includes/DB/Fees.php',
         'SwimClub\\Deactivator' => __DIR__ . '/../..' . '/includes/Deactivator.php',
+        'SwimClub\\EquipmentOrdering' => __DIR__ . '/../..' . '/includes/EquipmentOrdering.php',
         'SwimClub\\Loader' => __DIR__ . '/../..' . '/includes/Loader.php',
         'SwimClub\\Disciplines' => __DIR__ . '/../..' . '/includes/Disciplines.php',
         'SwimClub\\Names' => __DIR__ . '/../..' . '/includes/Names.php',

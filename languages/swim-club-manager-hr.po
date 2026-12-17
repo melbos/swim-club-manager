@@ -322,6 +322,10 @@ msgstr "Svi odsutni"
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:145
 #: admin/partials/orders/swimclma-admin-orders.php:121
 #: includes/PostTypes/Member.php:100
+#: includes/Shortcodes.php:270
+#: includes/Shortcodes.php:304
+#: public/partials/swimclma-public-equipment-catalog.php:127
+#: public/partials/swimclma-public-equipment-catalog.php:130
 #: public/partials/swimclma-public-registration.php:24
 msgid "Member"
 msgstr "Član"
@@ -445,7 +449,6 @@ msgstr "Podaci o natjecanju"
 #: admin/partials/equipment/swimclma-admin-equipment.php:150
 #: admin/partials/equipment/swimclma-admin-equipment.php:471
 #: admin/partials/members/_member-list.php:204
-#: includes/Shortcodes.php:278
 #: public/partials/swimclma-public-member-list.php:48
 #: public/partials/swimclma-public-member-list.php:80
 msgid "Name"
@@ -478,7 +481,8 @@ msgstr "Vrsta"
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:208
 #: admin/partials/members/_member-competition-section.php:233
 #: admin/partials/members/_member-equipment-section.php:148
-#: public/partials/swimclma-public-equipment-catalog.php:129
+#: public/partials/swimclma-public-equipment-catalog.php:132
+#: public/partials/swimclma-public-equipment-catalog.php:143
 msgid "— Select —"
 msgstr "— Odaberite —"
 
@@ -587,7 +591,7 @@ msgstr "Koristi se umjesto pune startnine kad je gore odabrano „Obavezno natje
 #: admin/partials/members/_member-form.php:341
 #: admin/partials/members/_member-form.php:408
 #: admin/partials/orders/swimclma-admin-orders.php:126
-#: includes/Shortcodes.php:282
+#: includes/Shortcodes.php:274
 msgid "Notes"
 msgstr "Napomene"
 
@@ -843,10 +847,6 @@ msgstr "Grupe i tjedni raspored treninga (oba atributa su neobavezna)."
 msgid "Upcoming competitions for a season."
 msgstr "Nadolazeća natjecanja u sezoni."
 
-#: admin/partials/dashboard/swimclma-admin-dashboard.php:315
-msgid "Club equipment catalog with an \"order via email\" form."
-msgstr "Katalog klupske opreme s obrascem za narudžbu e-poštom."
-
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:319
 msgid "Member list — visible to logged-in staff only."
 msgstr "Popis članova — vidi ga samo prijavljeno osoblje."
@@ -996,9 +996,9 @@ msgstr "Zaliha"
 
 #: admin/partials/equipment/swimclma-admin-equipment.php:233
 #: admin/partials/equipment/swimclma-admin-equipment.php:473
-#: includes/Shortcodes.php:276
-#: includes/Shortcodes.php:313
-#: public/partials/swimclma-public-equipment-catalog.php:127
+#: includes/Shortcodes.php:268
+#: includes/Shortcodes.php:306
+#: public/partials/swimclma-public-equipment-catalog.php:141
 msgid "Size"
 msgstr "Veličina"
 
@@ -1006,9 +1006,9 @@ msgstr "Veličina"
 #: admin/partials/equipment/swimclma-admin-equipment.php:259
 #: admin/partials/equipment/swimclma-admin-equipment.php:475
 #: admin/partials/members/_member-equipment-section.php:158
-#: includes/Shortcodes.php:277
-#: includes/Shortcodes.php:314
-#: public/partials/swimclma-public-equipment-catalog.php:147
+#: includes/Shortcodes.php:269
+#: includes/Shortcodes.php:307
+#: public/partials/swimclma-public-equipment-catalog.php:161
 msgid "Quantity"
 msgstr "Količina"
 
@@ -1656,8 +1656,8 @@ msgstr "Dovršeno"
 
 #: admin/partials/members/_member-equipment-section.php:69
 #: admin/partials/orders/swimclma-admin-orders.php:122
-#: includes/Shortcodes.php:275
-#: includes/Shortcodes.php:312
+#: includes/Shortcodes.php:267
+#: includes/Shortcodes.php:305
 msgid "Item"
 msgstr "Artikl"
 
@@ -1814,8 +1814,7 @@ msgid "Date of Birth"
 msgstr "Datum rođenja"
 
 #: admin/partials/members/_member-form.php:188
-#: includes/Shortcodes.php:279
-#: public/partials/swimclma-public-equipment-catalog.php:118
+#: includes/Shortcodes.php:272
 #: public/partials/swimclma-public-registration.php:34
 msgid "Email"
 msgstr "E-pošta"
@@ -2378,7 +2377,6 @@ msgstr "E-pošta: %s"
 
 #. translators: %s: phone number
 #: includes/Registration.php:265
-#: includes/Shortcodes.php:246
 #, php-format
 msgid "Phone: %s"
 msgstr "Telefon: %s"
@@ -2409,72 +2407,54 @@ msgstr "Ako niste poslali prijavu, odgovorite na ovu poruku i izbrisat ćemo je.
 msgid "Registration received: %s"
 msgstr "Prijava je primljena: %s"
 
-#: includes/Shortcodes.php:78
+#: includes/Shortcodes.php:81
 msgid "No training groups available."
 msgstr "Nema grupa za trening."
 
-#: includes/Shortcodes.php:109
+#: includes/Shortcodes.php:112
 msgid "No competitions scheduled."
 msgstr "Nema zakazanih natjecanja."
 
-#: includes/Shortcodes.php:164
+#: includes/Shortcodes.php:167
 msgid "No club equipment items found."
 msgstr "Nema klupske opreme."
 
 #. translators: %s: size label, e.g. "M" or "10y"
-#: includes/Shortcodes.php:240
+#: includes/Shortcodes.php:235
 #, php-format
 msgid "Size: %s"
 msgstr "Veličina: %s"
 
-#. translators: %s: equipment item name
-#: includes/Shortcodes.php:268
-#, php-format
-msgid "Club equipment order request: %s"
-msgstr "Narudžba klupske opreme: %s"
-
-#: includes/Shortcodes.php:274
-msgid "A new club equipment order request was submitted from the website."
-msgstr "S web-stranice je poslana nova narudžba klupske opreme."
-
-#: includes/Shortcodes.php:280
+#: includes/Shortcodes.php:273
 #: public/partials/swimclma-public-registration.php:35
 msgid "Phone"
 msgstr "Telefon"
 
-#: includes/Shortcodes.php:281
-msgid "Matched member"
-msgstr "Pronađeni član"
-
-#: includes/Shortcodes.php:281
-msgid "no match — not a registered member"
-msgstr "nije pronađen — nije registrirani član"
-
 #. translators: %s: equipment item name
-#: includes/Shortcodes.php:297
+#: includes/Shortcodes.php:289
 #, php-format
 msgid "Your order: %s"
 msgstr "Vaša narudžba: %s"
 
 #. translators: 1: number of days to pay, 2: payment due date
-#: includes/Shortcodes.php:303
+#: includes/Shortcodes.php:295
 #, php-format
 msgid "Please arrange payment within %1$d days of your order — by %2$s. If payment isn't received by then, this order will automatically be closed."
 msgstr "Molimo vas da narudžbu platite u roku od %1$d dana, do %2$s. Ako uplata do tada ne stigne, narudžba će se automatski zatvoriti."
 
-#: includes/Shortcodes.php:310
+#: includes/Shortcodes.php:302
 msgid "Hi"
 msgstr "Pozdrav"
 
-#: includes/Shortcodes.php:311
+#: includes/Shortcodes.php:303
 msgid "Thanks for your order — here are the details:"
 msgstr "Hvala na narudžbi — ovo su podaci:"
 
-#: includes/Shortcodes.php:316
+#: includes/Shortcodes.php:309
 msgid "If you have any questions, just reply to this email."
 msgstr "Ako imate pitanja, odgovorite na ovu poruku."
 
-#: includes/Shortcodes.php:317
+#: includes/Shortcodes.php:310
 msgid "Thanks"
 msgstr "Hvala"
 
@@ -2592,49 +2572,25 @@ msgstr "Postotak dolazaka"
 msgid "Mandatory — club co-funded"
 msgstr "Obavezno — klub sufinancira"
 
-#: public/partials/swimclma-public-equipment-catalog.php:41
-msgid "Thanks! Your order request has been sent — we'll be in touch by email."
-msgstr "Hvala! Vaša narudžba je poslana — javit ćemo vam se e-poštom."
-
-#: public/partials/swimclma-public-equipment-catalog.php:45
-msgid "Something went wrong sending your request. Please check the form and try again."
-msgstr "Slanje nije uspjelo. Provjerite obrazac i pokušajte ponovno."
-
-#: public/partials/swimclma-public-equipment-catalog.php:87
+#: public/partials/swimclma-public-equipment-catalog.php:103
 msgid "Out of stock"
 msgstr "Nije na zalihi"
 
-#: public/partials/swimclma-public-equipment-catalog.php:97
-msgid "Order via email"
-msgstr "Naruči e-poštom"
-
-#: public/partials/swimclma-public-equipment-catalog.php:114
-msgid "Your name"
-msgstr "Vaše ime"
-
-#: public/partials/swimclma-public-equipment-catalog.php:122
-msgid "Phone (optional)"
-msgstr "Telefon (neobavezno)"
-
 #. translators: 1: size label, 2: number available in this size
-#: public/partials/swimclma-public-equipment-catalog.php:135
+#: public/partials/swimclma-public-equipment-catalog.php:149
 #, php-format
 msgid "%1$s (%2$d available)"
 msgstr "%1$s (dostupno: %2$d)"
 
 #. translators: %s: size label
-#: public/partials/swimclma-public-equipment-catalog.php:137
+#: public/partials/swimclma-public-equipment-catalog.php:151
 #, php-format
 msgid "%s — out of stock"
 msgstr "%s — nije na zalihi"
 
-#: public/partials/swimclma-public-equipment-catalog.php:151
+#: public/partials/swimclma-public-equipment-catalog.php:165
 msgid "Notes (optional)"
 msgstr "Napomene (neobavezno)"
-
-#: public/partials/swimclma-public-equipment-catalog.php:155
-msgid "Send order request"
-msgstr "Pošalji narudžbu"
 
 #: public/partials/swimclma-public-groups-schedule.php:125
 msgid "Schedule not yet published."
@@ -2837,3 +2793,63 @@ msgstr "Mješovito"
 #, php-format
 msgid "Includes results from the Croatian Swimming Federation (croswimspace.org), fetched on %s."
 msgstr "Uključuje rezultate Hrvatskog plivačkog saveza (croswimspace.org), dohvaćene %s."
+
+#: admin/partials/dashboard/swimclma-admin-dashboard.php:315
+msgid "Club equipment catalog. Logged-in parents order for their linked members; everyone else gets a link to ask by email."
+msgstr "Katalog klupske opreme. Prijavljeni roditelji naručuju za povezane članove, a svi ostali dobivaju poveznicu za upit e-poštom."
+
+#. translators: %s: equipment item name
+#: includes/EquipmentOrdering.php:55
+#, php-format
+msgid "Question about club equipment: %s"
+msgstr "Upit o klupskoj opremi: %s"
+
+#. translators: %s: equipment item name
+#: includes/Shortcodes.php:260
+#, php-format
+msgid "Club equipment order: %s"
+msgstr "Narudžba klupske opreme: %s"
+
+#: includes/Shortcodes.php:266
+msgid "A member's new club equipment order from the website. It is listed under Swim Club → Orders."
+msgstr "Nova narudžba klupske opreme s web stranice. Nalazi se u izborniku Plivački klub → Narudžbe."
+
+#: includes/Shortcodes.php:271
+msgid "Ordered by"
+msgstr "Naručitelj"
+
+#: public/partials/swimclma-public-equipment-catalog.php:42
+msgid "Thanks! Your order has been received. The details are in your email."
+msgstr "Hvala! Vaša je narudžba zaprimljena. Pojedinosti su u Vašoj e-pošti."
+
+#: public/partials/swimclma-public-equipment-catalog.php:46
+msgid "Your order was not saved. Please check the form and try again."
+msgstr "Narudžba nije spremljena. Provjerite obrazac i pokušajte ponovno."
+
+#: public/partials/swimclma-public-equipment-catalog.php:50
+msgid "Your order was not saved, because there are not that many in stock."
+msgstr "Narudžba nije spremljena jer nema toliko komada na zalihi."
+
+#: public/partials/swimclma-public-equipment-catalog.php:57
+msgid "Your account is not linked to a club member, so it cannot place orders. Please contact the club, or send a question by email."
+msgstr "Vaš račun nije povezan s članom kluba pa se njime ne može naručivati. Obratite se klubu ili pošaljite upit e-poštom."
+
+#: public/partials/swimclma-public-equipment-catalog.php:59
+msgid "Club members order with their account. Everyone else can send a question by email."
+msgstr "Članovi kluba naručuju putem svog računa. Svi ostali mogu poslati upit e-poštom."
+
+#: public/partials/swimclma-public-equipment-catalog.php:60
+msgid "Log in"
+msgstr "Prijavite se"
+
+#: public/partials/swimclma-public-equipment-catalog.php:112
+msgid "Ask by email"
+msgstr "Pošalji upit"
+
+#: public/partials/swimclma-public-equipment-catalog.php:116
+msgid "Order"
+msgstr "Naruči"
+
+#: public/partials/swimclma-public-equipment-catalog.php:169
+msgid "Place order"
+msgstr "Pošalji narudžbu"

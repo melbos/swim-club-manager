@@ -27,7 +27,7 @@ All data is managed through the WordPress admin. Shortcodes are available for fr
 
 * `[swimclma_groups_schedule group_id="123" season="2025-26"]` — training groups & weekly schedule (both attributes optional)
 * `[swimclma_competition_calendar season="2025-26"]` — upcoming competitions for a season
-* `[swimclma_equipment_catalog in_stock="1"]` — club equipment catalog with an "order via email" form
+* `[swimclma_equipment_catalog in_stock="1"]` — club equipment catalog; logged-in parents order for their linked members, everyone else gets a link to ask by email
 * `[swimclma_member_list]` — member list (visible to logged-in staff only)
 * `[swimclma_attendance_stats member_id="123"]` — one member's attendance rate
 * `[swimclma_member_results member_id="123"]` — one member's personal-best times, grouped by pool length, year and discipline
@@ -85,6 +85,7 @@ Sub-namespaces map to subdirectories one-to-one, and the filename must match the
 = 1.4.0 =
 * New: fetch a swimmer's official results from croswimspace.org, the results database of the Croatian Swimming Federation, on the member's Results tab
 * New: individual medley disciplines (100, 200 and 400 m)
+* Changed: club equipment is ordered with an account linked to a member, and the order is saved for that member. The public order form, which could be used for spam, is gone; other visitors get a link that opens their email program
 * Fixed: training times overlapped in the weekly schedule of groups with two trainings a day; times are 24-hour, so the AM and PM marks are gone
 * Fixed: names with č, ć, đ, š and ž are in the right alphabetical order on the website
 * Competition calendar: dates stay on one line and age categories run from youngest to oldest

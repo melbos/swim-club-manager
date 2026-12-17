@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T16:34:33+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:46:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swim-club-manager\n"
@@ -342,6 +342,10 @@ msgstr ""
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:145
 #: admin/partials/orders/swimclma-admin-orders.php:121
 #: includes/PostTypes/Member.php:100
+#: includes/Shortcodes.php:270
+#: includes/Shortcodes.php:304
+#: public/partials/swimclma-public-equipment-catalog.php:127
+#: public/partials/swimclma-public-equipment-catalog.php:130
 #: public/partials/swimclma-public-registration.php:24
 msgid "Member"
 msgstr ""
@@ -465,7 +469,6 @@ msgstr ""
 #: admin/partials/equipment/swimclma-admin-equipment.php:150
 #: admin/partials/equipment/swimclma-admin-equipment.php:471
 #: admin/partials/members/_member-list.php:204
-#: includes/Shortcodes.php:278
 #: public/partials/swimclma-public-member-list.php:48
 #: public/partials/swimclma-public-member-list.php:80
 msgid "Name"
@@ -498,7 +501,8 @@ msgstr ""
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:208
 #: admin/partials/members/_member-competition-section.php:233
 #: admin/partials/members/_member-equipment-section.php:148
-#: public/partials/swimclma-public-equipment-catalog.php:129
+#: public/partials/swimclma-public-equipment-catalog.php:132
+#: public/partials/swimclma-public-equipment-catalog.php:143
 msgid "— Select —"
 msgstr ""
 
@@ -607,7 +611,7 @@ msgstr ""
 #: admin/partials/members/_member-form.php:341
 #: admin/partials/members/_member-form.php:408
 #: admin/partials/orders/swimclma-admin-orders.php:126
-#: includes/Shortcodes.php:282
+#: includes/Shortcodes.php:274
 msgid "Notes"
 msgstr ""
 
@@ -863,7 +867,7 @@ msgid "Upcoming competitions for a season."
 msgstr ""
 
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:315
-msgid "Club equipment catalog with an \"order via email\" form."
+msgid "Club equipment catalog. Logged-in parents order for their linked members; everyone else gets a link to ask by email."
 msgstr ""
 
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:319
@@ -1015,9 +1019,9 @@ msgstr ""
 
 #: admin/partials/equipment/swimclma-admin-equipment.php:233
 #: admin/partials/equipment/swimclma-admin-equipment.php:473
-#: includes/Shortcodes.php:276
-#: includes/Shortcodes.php:313
-#: public/partials/swimclma-public-equipment-catalog.php:127
+#: includes/Shortcodes.php:268
+#: includes/Shortcodes.php:306
+#: public/partials/swimclma-public-equipment-catalog.php:141
 msgid "Size"
 msgstr ""
 
@@ -1025,9 +1029,9 @@ msgstr ""
 #: admin/partials/equipment/swimclma-admin-equipment.php:259
 #: admin/partials/equipment/swimclma-admin-equipment.php:475
 #: admin/partials/members/_member-equipment-section.php:158
-#: includes/Shortcodes.php:277
-#: includes/Shortcodes.php:314
-#: public/partials/swimclma-public-equipment-catalog.php:147
+#: includes/Shortcodes.php:269
+#: includes/Shortcodes.php:307
+#: public/partials/swimclma-public-equipment-catalog.php:161
 msgid "Quantity"
 msgstr ""
 
@@ -1704,8 +1708,8 @@ msgstr ""
 
 #: admin/partials/members/_member-equipment-section.php:69
 #: admin/partials/orders/swimclma-admin-orders.php:122
-#: includes/Shortcodes.php:275
-#: includes/Shortcodes.php:312
+#: includes/Shortcodes.php:267
+#: includes/Shortcodes.php:305
 msgid "Item"
 msgstr ""
 
@@ -1862,8 +1866,7 @@ msgid "Date of Birth"
 msgstr ""
 
 #: admin/partials/members/_member-form.php:188
-#: includes/Shortcodes.php:279
-#: public/partials/swimclma-public-equipment-catalog.php:118
+#: includes/Shortcodes.php:272
 #: public/partials/swimclma-public-registration.php:34
 msgid "Email"
 msgstr ""
@@ -2276,6 +2279,12 @@ msgstr ""
 msgid "Butterfly"
 msgstr ""
 
+#. translators: %s: equipment item name
+#: includes/EquipmentOrdering.php:55
+#, php-format
+msgid "Question about club equipment: %s"
+msgstr ""
+
 #: includes/Pagination.php:56
 msgid "‹ Previous"
 msgstr ""
@@ -2447,7 +2456,6 @@ msgstr ""
 
 #. translators: %s: phone number
 #: includes/Registration.php:265
-#: includes/Shortcodes.php:246
 #, php-format
 msgid "Phone: %s"
 msgstr ""
@@ -2478,72 +2486,68 @@ msgstr ""
 msgid "Registration received: %s"
 msgstr ""
 
-#: includes/Shortcodes.php:78
+#: includes/Shortcodes.php:81
 msgid "No training groups available."
 msgstr ""
 
-#: includes/Shortcodes.php:109
+#: includes/Shortcodes.php:112
 msgid "No competitions scheduled."
 msgstr ""
 
-#: includes/Shortcodes.php:164
+#: includes/Shortcodes.php:167
 msgid "No club equipment items found."
 msgstr ""
 
 #. translators: %s: size label, e.g. "M" or "10y"
-#: includes/Shortcodes.php:240
+#: includes/Shortcodes.php:235
 #, php-format
 msgid "Size: %s"
 msgstr ""
 
 #. translators: %s: equipment item name
-#: includes/Shortcodes.php:268
+#: includes/Shortcodes.php:260
 #, php-format
-msgid "Club equipment order request: %s"
+msgid "Club equipment order: %s"
 msgstr ""
 
-#: includes/Shortcodes.php:274
-msgid "A new club equipment order request was submitted from the website."
+#: includes/Shortcodes.php:266
+msgid "A member's new club equipment order from the website. It is listed under Swim Club → Orders."
 msgstr ""
 
-#: includes/Shortcodes.php:280
+#: includes/Shortcodes.php:271
+msgid "Ordered by"
+msgstr ""
+
+#: includes/Shortcodes.php:273
 #: public/partials/swimclma-public-registration.php:35
 msgid "Phone"
 msgstr ""
 
-#: includes/Shortcodes.php:281
-msgid "Matched member"
-msgstr ""
-
-#: includes/Shortcodes.php:281
-msgid "no match — not a registered member"
-msgstr ""
-
 #. translators: %s: equipment item name
-#: includes/Shortcodes.php:297
+#: includes/Shortcodes.php:289
 #, php-format
 msgid "Your order: %s"
 msgstr ""
 
 #. translators: 1: number of days to pay, 2: payment due date
-#: includes/Shortcodes.php:303
+#: includes/Shortcodes.php:295
 #, php-format
 msgid "Please arrange payment within %1$d days of your order — by %2$s. If payment isn't received by then, this order will automatically be closed."
 msgstr ""
 
-#: includes/Shortcodes.php:310
+#: includes/Shortcodes.php:302
 msgid "Hi"
 msgstr ""
 
-#: includes/Shortcodes.php:311
+#: includes/Shortcodes.php:303
 msgid "Thanks for your order — here are the details:"
 msgstr ""
 
-#: includes/Shortcodes.php:316
+#: includes/Shortcodes.php:309
 msgid "If you have any questions, just reply to this email."
 msgstr ""
 
-#: includes/Shortcodes.php:317
+#: includes/Shortcodes.php:310
 msgid "Thanks"
 msgstr ""
 
@@ -2661,48 +2665,60 @@ msgstr ""
 msgid "Mandatory — club co-funded"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:41
-msgid "Thanks! Your order request has been sent — we'll be in touch by email."
+#: public/partials/swimclma-public-equipment-catalog.php:42
+msgid "Thanks! Your order has been received. The details are in your email."
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:45
-msgid "Something went wrong sending your request. Please check the form and try again."
+#: public/partials/swimclma-public-equipment-catalog.php:46
+msgid "Your order was not saved. Please check the form and try again."
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:87
+#: public/partials/swimclma-public-equipment-catalog.php:50
+msgid "Your order was not saved, because there are not that many in stock."
+msgstr ""
+
+#: public/partials/swimclma-public-equipment-catalog.php:57
+msgid "Your account is not linked to a club member, so it cannot place orders. Please contact the club, or send a question by email."
+msgstr ""
+
+#: public/partials/swimclma-public-equipment-catalog.php:59
+msgid "Club members order with their account. Everyone else can send a question by email."
+msgstr ""
+
+#: public/partials/swimclma-public-equipment-catalog.php:60
+msgid "Log in"
+msgstr ""
+
+#: public/partials/swimclma-public-equipment-catalog.php:103
 msgid "Out of stock"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:97
-msgid "Order via email"
+#: public/partials/swimclma-public-equipment-catalog.php:112
+msgid "Ask by email"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:114
-msgid "Your name"
-msgstr ""
-
-#: public/partials/swimclma-public-equipment-catalog.php:122
-msgid "Phone (optional)"
+#: public/partials/swimclma-public-equipment-catalog.php:116
+msgid "Order"
 msgstr ""
 
 #. translators: 1: size label, 2: number available in this size
-#: public/partials/swimclma-public-equipment-catalog.php:135
+#: public/partials/swimclma-public-equipment-catalog.php:149
 #, php-format
 msgid "%1$s (%2$d available)"
 msgstr ""
 
 #. translators: %s: size label
-#: public/partials/swimclma-public-equipment-catalog.php:137
+#: public/partials/swimclma-public-equipment-catalog.php:151
 #, php-format
 msgid "%s — out of stock"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:151
+#: public/partials/swimclma-public-equipment-catalog.php:165
 msgid "Notes (optional)"
 msgstr ""
 
-#: public/partials/swimclma-public-equipment-catalog.php:155
-msgid "Send order request"
+#: public/partials/swimclma-public-equipment-catalog.php:169
+msgid "Place order"
 msgstr ""
 
 #: public/partials/swimclma-public-groups-schedule.php:125
