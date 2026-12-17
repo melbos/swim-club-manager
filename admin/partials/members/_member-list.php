@@ -59,8 +59,8 @@
         $is_filtered = $search || $filter_group || $filter_status;
 
         // ── Membership fee check: season + month picker ─────────────────────────
-        $all_seasons = get_terms( [ 'taxonomy' => 'swimclma_season', 'hide_empty' => false ] );
-        $fee_season  = isset( $_GET['fee_season'] ) ? sanitize_key( $_GET['fee_season'] ) : get_option( 'swimclma_active_season', '' );
+        $all_seasons = get_terms( [ 'taxonomy' => 'swimclma_season', 'hide_empty' => false, 'orderby' => 'slug', 'order' => 'DESC' ] );
+        $fee_season  = isset( $_GET['fee_season'] ) ? sanitize_key( $_GET['fee_season'] ) : \SwimClub\Season::active();
 
         // Build the 12 (year, month) periods spanning the selected season, e.g. "2025-26" → Sep 2025..Aug 2026.
         $season_periods = [];
@@ -87,6 +87,19 @@
 
         $fee_lookup = ( $fee_year && $fee_month ) ? \SwimClub\DB\Fees::get_for_month( $fee_year, $fee_month ) : [];
     ?>
+
+    <?php $pending_registrations = \SwimClub\Registration::pending_count(); ?>
+    <?php if ( $pending_registrations ) : ?>
+        <div class="notice notice-info inline">
+            <p>
+                <?php
+                /* translators: %d: number of registrations */
+                echo esc_html( sprintf( _n( '%d online registration is waiting for review.', '%d online registrations are waiting for review.', $pending_registrations, 'swim-club-manager' ), $pending_registrations ) );
+                ?>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members&filter_status=pending' ) ); ?>"><?php esc_html_e( 'Show pending members', 'swim-club-manager' ); ?></a>
+            </p>
+        </div>
+    <?php endif; ?>
 
     <?php /* ── Filter bar ─────────────────────────────────────────────────── */ ?>
     <form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>"

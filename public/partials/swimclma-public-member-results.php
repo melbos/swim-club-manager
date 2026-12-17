@@ -227,4 +227,3 @@ $relays_pagination = \SwimClub\Pagination::slice(
 </div>
     <?php
 }
-swim_club_manager_render_member_results( $member_id, $results, $results_base_url );

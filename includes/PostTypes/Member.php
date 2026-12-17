@@ -28,6 +28,7 @@ class Member {
         '_swimclma_group_id'        => 'absint',               // swimclma_group post ID
         '_swimclma_status'          => 'sanitize_key',         // active | inactive | pending
         '_swimclma_is_contestant'   => 'absint',               // 0 | 1
+        '_swimclma_hide_public'     => 'absint',               // 0 | 1 — keep this member off the public website
         '_swimclma_pristupnica_id'  => 'absint',               // attachment ID — HPS membership PDF
         '_swimclma_notes'           => 'wp_kses_post',
         '_swimclma_fee_tier'        => 'sanitize_key',         // standard | second_child | third_child
@@ -59,7 +60,7 @@ class Member {
             'public'       => false,
             'show_ui'      => true,
             'show_in_menu' => false, // added manually under top-level SC menu
-            'show_in_rest' => true,
+            'show_in_rest' => false, // would list every member's name to anyone at /wp-json/wp/v2/
             'supports'     => [ 'title', 'revisions' ],
             'rewrite'      => false,
             'capabilities' => [
@@ -164,6 +165,7 @@ class Member {
      * Active members assigned to a given group, for public rosters — sorted
      * by last name then first name. Members saved before the status field
      * existed have no _swimclma_status row and default to active.
+     * Members marked "Do not show on the website" are left out.
      *
      * @param int $group_id swimclma_group post ID.
      * @return \WP_Post[]
@@ -187,6 +189,8 @@ class Member {
                 ],
             ],
         ] );
+
+        $members = array_filter( $members, static fn( $m ) => ! get_post_meta( $m->ID, '_swimclma_hide_public', true ) );
 
         usort( $members, function ( $a, $b ) {
             $last_cmp = strcasecmp(
@@ -299,7 +303,7 @@ class Member {
         global $wpdb;
 
         if ( ! $season ) {
-            $season = get_option( 'swimclma_active_season', '2025-26' );
+            $season = \SwimClub\Season::active();
         }
 
         [ $y1 ] = explode( '-', $season );

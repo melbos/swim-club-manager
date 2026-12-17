@@ -113,4 +113,3 @@ $attendance_month_label = date_i18n( 'F Y', strtotime( $attendance_month . '-01'
 </div>
 <?php
 }
-swim_club_manager_render_member_list( $members, $pagination, $list_base_url );

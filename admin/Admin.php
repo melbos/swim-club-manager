@@ -51,7 +51,7 @@ class Admin {
             'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
             'restUrl'  => rest_url( 'swimclma/v1/' ),
             'nonce'    => wp_create_nonce( 'swimclma_admin_nonce' ),
-            'season'   => get_option( 'swimclma_active_season', '2025-26' ),
+            'season'   => \SwimClub\Season::active(),
             'equipmentSizes' => [
                 'adult' => \SwimClub\PostTypes\Equipment::ADULT_SIZES,
                 'kids'  => \SwimClub\PostTypes\Equipment::KIDS_SIZES,

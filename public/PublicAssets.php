@@ -20,6 +20,7 @@ class PublicAssets {
         'swimclma_member_list',
         'swimclma_attendance_stats',
         'swimclma_member_results',
+        'swimclma_registration',
     ];
 
     /**
@@ -27,7 +28,7 @@ class PublicAssets {
      * contains one of our shortcodes — most pages on the site won't.
      */
     public function enqueue_styles(): void {
-        wp_register_style( 'swimclma-public', SWIM_CLUB_MANAGER_PLUGIN_URL . 'public/css/public.css', [], SWIM_CLUB_MANAGER_VERSION );
+        wp_register_style( 'swimclma-public', SWIM_CLUB_MANAGER_PLUGIN_URL . 'public/css/public.css', [ 'dashicons' ], SWIM_CLUB_MANAGER_VERSION );
 
         $post = get_post();
         if ( ! $post ) {

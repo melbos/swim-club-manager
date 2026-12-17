@@ -67,7 +67,7 @@ if ( 'edit' === $action && $comp_id ) {
 }
 
 // ── Shared data ───────────────────────────────────────────────────────────────
-$all_seasons = get_terms( [ 'taxonomy' => 'swimclma_season', 'hide_empty' => false ] );
+$all_seasons = get_terms( [ 'taxonomy' => 'swimclma_season', 'hide_empty' => false, 'orderby' => 'slug', 'order' => 'DESC' ] );
 
 $type_labels = [
     'local'         => __( 'Local',         'swim-club-manager' ),
@@ -144,7 +144,7 @@ if ( is_wp_error( $all_age_categories ) ) {
 
         // Default season to active season when adding new.
         if ( ! $is_edit && ! $current_season ) {
-            $active_slug = get_option( 'swimclma_active_season', '2025-26' );
+            $active_slug = \SwimClub\Season::active();
             foreach ( $all_seasons as $t ) {
                 if ( $t->slug === $active_slug ) {
                     $current_season = $t->term_id;
@@ -365,7 +365,7 @@ if ( is_wp_error( $all_age_categories ) ) {
 
         // Default to active season when no filter chosen.
         if ( ! $filter_season && ! $search && ! $filter_type && ! $filter_obligation && ! isset( $_GET['show_all'] ) ) {
-            $active_slug = get_option( 'swimclma_active_season', '2025-26' );
+            $active_slug = \SwimClub\Season::active();
             foreach ( $all_seasons as $t ) {
                 if ( $t->slug === $active_slug ) {
                     $filter_season = $t->term_id;

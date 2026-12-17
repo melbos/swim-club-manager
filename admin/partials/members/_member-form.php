@@ -30,6 +30,10 @@
         $is_edit             = ( 'edit' === $action && $member instanceof \WP_Post );
         $can_manage_members  = current_user_can( 'manage_swimclma_members' );
         $is_contestant = (int) ( $meta['_swimclma_is_contestant'] ?? 0 );
+        $hide_public   = (int) ( $meta['_swimclma_hide_public'] ?? 0 );
+        $registered_at = $member_id ? (string) get_post_meta( $member_id, \SwimClub\Registration::META_DATE, true ) : '';
+        $same_oib_id   = $member_id ? (int) get_post_meta( $member_id, \SwimClub\Registration::META_SAME_OIB, true ) : 0;
+        $oib_optional  = $registered_at && empty( $meta['_swimclma_oib'] );
         $cur_status    = ( $meta['_swimclma_status'] ?? '' ) ?: 'active';
         $cur_group_id  = (int) ( $meta['_swimclma_group_id'] ?? 0 );
 
@@ -162,13 +166,13 @@
                 <th scope="row">
                     <label for="swimclma_oib">
                         <?php esc_html_e( 'OIB', 'swim-club-manager' ); ?>
-                        <span aria-hidden="true" style="color:#b32d2e;">*</span>
+                        <?php if ( ! $oib_optional ) : ?><span aria-hidden="true" style="color:#b32d2e;">*</span><?php endif; ?>
                     </label>
                 </th>
                 <td>
                     <input type="text" id="swimclma_oib" name="_swimclma_oib"
                            value="<?php echo esc_attr( $meta['_swimclma_oib'] ?? '' ); ?>"
-                           class="regular-text" inputmode="numeric" pattern="\d{11}" maxlength="11" required>
+                           class="regular-text" inputmode="numeric" pattern="\d{11}" maxlength="11" <?php echo $oib_optional ? '' : 'required'; ?>>
                     <p class="description"><?php esc_html_e( 'Personal identification number, 11 digits.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
@@ -237,6 +241,23 @@
         <?php if ( $can_manage_members ) : ?>
 
         <table class="form-table" role="presentation">
+            <?php if ( $registered_at ) : ?>
+            <tr>
+                <th scope="row"><?php esc_html_e( 'Online registration', 'swim-club-manager' ); ?></th>
+                <td>
+                    <?php
+                    /* translators: %s: date and time */
+                    echo esc_html( sprintf( __( 'Sent on %s, with consent to process the registration.', 'swim-club-manager' ), mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $registered_at ) ) );
+                    ?>
+                    <?php if ( $same_oib_id && get_post( $same_oib_id ) ) : ?>
+                        <p class="description">
+                            <?php esc_html_e( 'The OIB entered already belongs to another member, so it was not saved here:', 'swim-club-manager' ); ?>
+                            <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-members&action=edit&id=' . $same_oib_id ) ); ?>"><?php echo esc_html( get_the_title( $same_oib_id ) ); ?></a>
+                        </p>
+                    <?php endif; ?>
+                </td>
+            </tr>
+            <?php endif; ?>
             <tr>
                 <th scope="row"><label for="swimclma_group_id"><?php esc_html_e( 'Group', 'swim-club-manager' ); ?></label></th>
                 <td>
@@ -271,6 +292,19 @@
                                <?php checked( $is_contestant, 1 ); ?>>
                         <?php esc_html_e( 'This member competes in competitions', 'swim-club-manager' ); ?>
                     </label>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php esc_html_e( 'Website', 'swim-club-manager' ); ?></th>
+                <td>
+                    <label>
+                        <input type="checkbox" name="_swimclma_hide_public" value="1"
+                               <?php checked( $hide_public, 1 ); ?>>
+                        <?php esc_html_e( 'Do not show this member on the website', 'swim-club-manager' ); ?>
+                    </label>
+                    <p class="description">
+                        <?php esc_html_e( 'For example, when a parent does not want the child listed. Hides the member from the public group list, attendance, and results. Club staff still see everything here.', 'swim-club-manager' ); ?>
+                    </p>
                 </td>
             </tr>
             <tr>
@@ -357,6 +391,10 @@
             <tr>
                 <th scope="row"><?php esc_html_e( 'Contestant', 'swim-club-manager' ); ?></th>
                 <td><?php echo $is_contestant ? esc_html__( 'Yes', 'swim-club-manager' ) : esc_html__( 'No', 'swim-club-manager' ); ?></td>
+            </tr>
+            <tr>
+                <th scope="row"><?php esc_html_e( 'Shown on the website', 'swim-club-manager' ); ?></th>
+                <td><?php echo $hide_public ? esc_html__( 'No', 'swim-club-manager' ) : esc_html__( 'Yes', 'swim-club-manager' ); ?></td>
             </tr>
             <tr>
                 <th scope="row"><?php esc_html_e( 'Membership Fee Tier', 'swim-club-manager' ); ?></th>

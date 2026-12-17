@@ -105,4 +105,3 @@ $today = current_time( 'Y-m-d' );
 </div>
     <?php
 }
-swim_club_manager_render_competition_calendar( $competitions );

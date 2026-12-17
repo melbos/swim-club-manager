@@ -74,6 +74,12 @@ final class Plugin {
                 }
             }
 
+            // One-time repair of records filed under the season that was stuck before 1.3.0.
+            if ( ! get_option( 'swimclma_seasons_synced' ) ) {
+                Season::repair_records();
+                update_option( 'swimclma_seasons_synced', 1 );
+            }
+
             // Seed any missing age-category terms (idempotent).
             foreach ( Taxonomies\Age_Category::CATEGORIES as $slug => $data ) {
                 if ( ! term_exists( $slug, 'swimclma_age_category' ) ) {
@@ -166,6 +172,7 @@ final class Plugin {
     private function register_shortcodes(): void {
         $sc = new Shortcodes();
         add_action( 'init', [ $sc, 'register' ] );
+        add_action( 'init', [ new Registration(), 'register' ] );
     }
 
     // ── REST API ──────────────────────────────────────────────────────────────

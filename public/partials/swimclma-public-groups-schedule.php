@@ -174,4 +174,3 @@ $days_map = [
 </div>
     <?php
 }
-swim_club_manager_render_groups_schedule_public( $groups );

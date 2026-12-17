@@ -13,24 +13,6 @@ class Group {
 
     const POST_TYPE = 'swimclma_group';
 
-    /** Default groups seeded on activation (slug => display name). */
-    const DEFAULT_GROUPS = [
-        'obuka-neplivaca-2'   => 'OBUKA NEPLIVAČA 2',
-        'obuka-neplivaca-4'   => 'OBUKA NEPLIVAČA 4',
-        'obuka-neplivaca-5'   => 'OBUKA NEPLIVAČA 5',
-        'obuka-neplivaca-6'   => 'OBUKA NEPLIVAČA 6',
-        'obuka-neplivaca-7'   => 'OBUKA NEPLIVAČA 7',
-        'skola-plivanja-1'    => 'ŠKOLA PLIVANJA 1',
-        'skola-plivanja-2-mb' => 'ŠKOLA PLIVANJA 2 - MB',
-        'skola-plivanja-3-mb' => 'ŠKOLA PLIVANJA 3 - MB',
-        'skola-plivanja-4-mb' => 'ŠKOLA PLIVANJA 4 - MB',
-        'skola-plivanja-5-mb' => 'ŠKOLA PLIVANJA 5 - MB',
-        'nat-1'               => 'NAT 1',
-        'nat-2'               => 'NAT 2',
-        'nat-3'               => 'NAT 3',
-        'nat-5'               => 'NAT 5',
-    ];
-
     const META_FIELDS = [
         '_swimclma_trainer'    => 'sanitize_text_field',
         '_swimclma_days'       => 'sanitize_text_field',  // comma-separated: mon,tue,wed

@@ -15,7 +15,6 @@ class Activator {
     public static function activate(): void {
         self::create_tables();
         self::seed_taxonomies();
-        self::seed_groups();
         self::set_default_options();
         self::schedule_cron_events();
         Capabilities::install();
@@ -124,20 +123,6 @@ class Activator {
     // ── Seed taxonomy terms ───────────────────────────────────────────────────
 
     private static function seed_taxonomies(): void {
-        $programs = [
-            'beginner'         => __( 'Beginners',          'swim-club-manager' ),
-            'swimming-school'  => __( 'Swimming School',    'swim-club-manager' ),
-            'advanced'         => __( 'Advanced',           'swim-club-manager' ),
-            'advanced-adults'  => __( 'Advanced – Adults',  'swim-club-manager' ),
-            'competitive'      => __( 'Competitive',        'swim-club-manager' ),
-        ];
-
-        foreach ( $programs as $slug => $name ) {
-            if ( ! term_exists( $slug, 'swimclma_program' ) ) {
-                wp_insert_term( $name, 'swimclma_program', [ 'slug' => $slug ] );
-            }
-        }
-
         foreach ( self::seasons() as $slug => $name ) {
             if ( ! term_exists( $slug, 'swimclma_season' ) ) {
                 wp_insert_term( $name, 'swimclma_season', [ 'slug' => $slug ] );
@@ -151,47 +136,16 @@ class Activator {
         }
     }
 
-    // ── Seed default groups ───────────────────────────────────────────────────
-
-    private static function seed_groups(): void {
-        foreach ( PostTypes\Group::DEFAULT_GROUPS as $slug => $name ) {
-            $existing = get_posts( [
-                'post_type'      => PostTypes\Group::POST_TYPE,
-                'name'           => $slug,
-                'post_status'    => 'publish',
-                'posts_per_page' => 1,
-                'fields'         => 'ids',
-            ] );
-
-            if ( empty( $existing ) ) {
-                wp_insert_post( [
-                    'post_type'   => PostTypes\Group::POST_TYPE,
-                    'post_title'  => $name,
-                    'post_name'   => $slug,
-                    'post_status' => 'publish',
-                ] );
-            }
-        }
-    }
-
     // ── Season list ───────────────────────────────────────────────────────────
 
     public static function seasons(): array {
-        return [
-            '2019-20' => '2019/20',
-            '2020-21' => '2020/21',
-            '2021-22' => '2021/22',
-            '2022-23' => '2022/23',
-            '2023-24' => '2023/24',
-            '2024-25' => '2024/25',
-            '2025-26' => '2025/26',
-        ];
+        return Season::all();
     }
 
     // ── Default options ───────────────────────────────────────────────────────
 
     private static function set_default_options(): void {
-        add_option( 'swimclma_active_season',    '2025-26' );
+        add_option( 'swimclma_active_season',    Season::AUTO );
         add_option( 'swimclma_club_name',        '' );
         add_option( 'swimclma_club_email',       '' );
         add_option( 'swimclma_currency',         'EUR' );
