@@ -77,6 +77,25 @@ $fee_third_child   = get_option( 'swimclma_membership_fee_3rd_child', '' );
             </tr>
         </table>
 
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Members', 'swim-club-manager' ); ?></h3>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row"><?php esc_html_e( 'OIB', 'swim-club-manager' ); ?></th>
+                <td>
+                    <label>
+                        <input type="checkbox" name="swimclma_require_oib" value="1" <?php checked( '0' !== get_option( \SwimClub\OibRule::OPTION, '1' ) ); ?>>
+                        <?php esc_html_e( 'Require an OIB for every member added by hand', 'swim-club-manager' ); ?>
+                    </label>
+                    <p class="description">
+                        <?php esc_html_e( 'Untick if your club is outside Croatia or adds members whose OIB is not known yet. An OIB that is entered is always checked.', 'swim-club-manager' ); ?>
+                    </p>
+                    <?php if ( has_filter( 'swimclma_require_oib' ) ) : ?>
+                        <p class="description"><?php esc_html_e( 'Note: code on this site changes this setting with the swimclma_require_oib filter.', 'swim-club-manager' ); ?></p>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        </table>
+
         <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Membership Fees', 'swim-club-manager' ); ?></h3>
         <table class="form-table" role="presentation">
             <tr>

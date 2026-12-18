@@ -34,7 +34,7 @@
         $registered_at = $member_id ? (string) get_post_meta( $member_id, \SwimClub\Registration::META_DATE, true ) : '';
         $same_oib_id   = $member_id ? (int) get_post_meta( $member_id, \SwimClub\Registration::META_SAME_OIB, true ) : 0;
         $oib_optional  = empty( $meta['_swimclma_oib'] )
-            && ( $registered_at || ( $member_id && get_post_meta( $member_id, \SwimClub\MemberImport::META_DATE, true ) ) );
+            && ( ! \SwimClub\OibRule::required() || $registered_at || ( $member_id && get_post_meta( $member_id, \SwimClub\MemberImport::META_DATE, true ) ) );
         $cur_status    = ( $meta['_swimclma_status'] ?? '' ) ?: 'active';
         $cur_group_id  = (int) ( $meta['_swimclma_group_id'] ?? 0 );
 

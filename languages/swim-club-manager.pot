@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Swim Club Manager 1.4.0\n"
+"Project-Id-Version: Swim Club Manager 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/swim-club-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T18:07:35+00:00\n"
+"POT-Creation-Date: 2026-12-18T19:43:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swim-club-manager\n"
@@ -85,6 +85,7 @@ msgstr ""
 #: admin/partials/dashboard/swimclma-admin-dashboard.php:283
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:459
 #: admin/partials/members/swimclma-admin-members-list.php:105
+#: admin/partials/settings/swimclma-admin-settings.php:80
 #: includes/PostTypes/Member.php:99
 #: public/partials/swimclma-public-groups-schedule.php:142
 msgid "Members"
@@ -254,15 +255,15 @@ msgstr ""
 msgid "First name and last name are required."
 msgstr ""
 
-#: admin/Controllers/MemberController.php:54
+#: admin/Controllers/MemberController.php:56
 msgid "A valid 11-digit OIB is required."
 msgstr ""
 
-#: admin/Controllers/MemberController.php:74
+#: admin/Controllers/MemberController.php:76
 msgid "This OIB is already assigned to another member."
 msgstr ""
 
-#: admin/Controllers/MemberController.php:81
+#: admin/Controllers/MemberController.php:83
 msgid "Failed to save member."
 msgstr ""
 
@@ -1951,6 +1952,7 @@ msgid "Last Name"
 msgstr ""
 
 #: admin/partials/members/_member-form.php:169
+#: admin/partials/settings/swimclma-admin-settings.php:83
 #: includes/MemberImport.php:58
 #: public/partials/swimclma-public-registration.php:28
 msgid "OIB"
@@ -2364,109 +2366,121 @@ msgstr ""
 msgid "Automatic switches to the new season every 1 September. Choose a season only to keep working in it."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:80
+#: admin/partials/settings/swimclma-admin-settings.php:87
+msgid "Require an OIB for every member added by hand"
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:90
+msgid "Untick if your club is outside Croatia or adds members whose OIB is not known yet. An OIB that is entered is always checked."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:93
+msgid "Note: code on this site changes this setting with the swimclma_require_oib filter."
+msgstr ""
+
+#: admin/partials/settings/swimclma-admin-settings.php:99
 msgid "Membership Fees"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:83
+#: admin/partials/settings/swimclma-admin-settings.php:102
 msgid "Monthly Membership Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:89
+#: admin/partials/settings/swimclma-admin-settings.php:108
 msgid "Standard monthly fee each member pays."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:94
+#: admin/partials/settings/swimclma-admin-settings.php:113
 msgid "2nd Child Monthly Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:100
+#: admin/partials/settings/swimclma-admin-settings.php:119
 msgid "Discounted monthly fee for a family's 2nd enrolled child."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:105
+#: admin/partials/settings/swimclma-admin-settings.php:124
 msgid "3rd Child Monthly Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:111
+#: admin/partials/settings/swimclma-admin-settings.php:130
 msgid "Discounted monthly fee for a family's 3rd enrolled child (and beyond)."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:117
+#: admin/partials/settings/swimclma-admin-settings.php:136
 msgid "Payment Slips"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:120
+#: admin/partials/settings/swimclma-admin-settings.php:139
 msgid "Club Name"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:124
+#: admin/partials/settings/swimclma-admin-settings.php:143
 msgid "Shown on payment slips, in emails and on the dashboard."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:128
+#: admin/partials/settings/swimclma-admin-settings.php:147
 msgid "Street and Number"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:135
+#: admin/partials/settings/swimclma-admin-settings.php:154
 msgid "Postcode and City"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:142
+#: admin/partials/settings/swimclma-admin-settings.php:161
 msgid "Club IBAN"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:146
+#: admin/partials/settings/swimclma-admin-settings.php:165
 msgid "The account members pay their fees to."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:150
+#: admin/partials/settings/swimclma-admin-settings.php:169
 msgid "Payment Due"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:154
+#: admin/partials/settings/swimclma-admin-settings.php:173
 msgid "Day of the month."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:158
+#: admin/partials/settings/swimclma-admin-settings.php:177
 msgid "Send Every Month"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:162
+#: admin/partials/settings/swimclma-admin-settings.php:181
 msgid "On the 1st of the month, record the fee for every active member and email them a payment slip"
 msgstr ""
 
 #. translators: %s: month and year, e.g. 01.2027.
-#: admin/partials/settings/swimclma-admin-settings.php:169
+#: admin/partials/settings/swimclma-admin-settings.php:188
 #, php-format
 msgid "Switched on, starting with %s"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:171
+#: admin/partials/settings/swimclma-admin-settings.php:190
 msgid "Sending starts with the next month, never right away. Members whose fee is already paid or waived are skipped."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:178
+#: admin/partials/settings/swimclma-admin-settings.php:197
 msgid "Months With a Fee"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:187
+#: admin/partials/settings/swimclma-admin-settings.php:206
 msgid "Untick the months in which the club does not charge a fee. No slips are sent then."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:192
+#: admin/partials/settings/swimclma-admin-settings.php:211
 msgid "Website Forms"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:195
+#: admin/partials/settings/swimclma-admin-settings.php:214
 msgid "Club Email"
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:201
+#: admin/partials/settings/swimclma-admin-settings.php:220
 msgid "Club equipment orders and membership registrations submitted from the website are sent here. Leave blank to use the site admin email."
 msgstr ""
 
-#: admin/partials/settings/swimclma-admin-settings.php:207
+#: admin/partials/settings/swimclma-admin-settings.php:226
 msgid "Save Settings"
 msgstr ""
 

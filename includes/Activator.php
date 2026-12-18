@@ -153,5 +153,6 @@ class Activator {
         add_option( 'swimclma_membership_fee',            '' );
         add_option( 'swimclma_membership_fee_2nd_child',  '' );
         add_option( 'swimclma_membership_fee_3rd_child',  '' );
+        add_option( OibRule::OPTION,                      '1' );
     }
 }
