@@ -98,6 +98,7 @@ return array(
     'SwimClub\\PostTypes\\Group' => $baseDir . '/includes/PostTypes/Group.php',
     'SwimClub\\PostTypes\\Member' => $baseDir . '/includes/PostTypes/Member.php',
     'SwimClub\\Public\\PublicAssets' => $baseDir . '/public/PublicAssets.php',
+    'SwimClub\\OibRule' => $baseDir . '/includes/OibRule.php',
     'SwimClub\\Registration' => $baseDir . '/includes/Registration.php',
     'SwimClub\\Season' => $baseDir . '/includes/Season.php',
     'SwimClub\\Shortcodes' => $baseDir . '/includes/Shortcodes.php',

@@ -4,7 +4,7 @@ Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.4.0
+Stable tag:         1.4.1
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,7 +47,7 @@ Members and their data are not public. The training schedule can show the first 
 
 The plugin was made for clubs in Croatia and comes in English and Croatian. Please note before you install it:
 
-* a valid Croatian personal identification number (OIB) is needed for each member you add by hand; members from an imported list can get it later
+* a valid Croatian personal identification number (OIB) is needed for each member you add by hand, unless you switch this off in Settings; members from an imported list or the website form can get it later
 * age categories are those of the Croatian Swimming Federation
 * prices are in euros
 
@@ -146,6 +146,10 @@ Nothing is sent until a staff member presses **Fetch results** or **Refresh resu
 The service publishes no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
 
 == Changelog ==
+
+= 1.4.1 =
+* New: clubs outside Croatia can switch off the required OIB in Settings → Members; an OIB that is entered is still checked
+* For developers: the `swimclma_require_oib` filter does the same in code
 
 = 1.4.0 =
 * New: import members from Excel (.xlsx) or CSV; columns are recognised by their headings, and nothing is saved before you check the preview

@@ -17,6 +17,8 @@ class SettingsController extends Controller {
         }
         $this->require_cap_or_die( 'manage_options' );
 
+        update_option( \SwimClub\OibRule::OPTION, empty( $_POST['swimclma_require_oib'] ) ? '0' : '1' );
+
         $orders_email = sanitize_email( wp_unslash( $_POST['swimclma_club_email'] ?? '' ) );
         update_option( 'swimclma_club_email', $orders_email );
 
