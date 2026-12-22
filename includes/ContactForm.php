@@ -170,7 +170,7 @@ class ContactForm {
         if ( ! $v['consent'] ) {
             $errors[] = __( 'Please tick the consent box.', 'swim-club-manager' );
         }
-        $limit_key = 'swimclma_contact_' . substr( wp_hash( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) ), 0, 20 );
+        $limit_key = 'swimclma_contact_' . substr( wp_hash( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) ) ), 0, 20 );
         $count     = (int) get_transient( $limit_key );
         if ( ! $errors && $count >= self::LIMIT ) {
             $errors[] = __( 'Too many messages from this connection. Please try again later or write to the club directly.', 'swim-club-manager' );

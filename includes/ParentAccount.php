@@ -237,33 +237,40 @@ class ParentAccount {
 
     // ── Form handlers ─────────────────────────────────────────────────────────
 
-    /** The member the form is about, if it belongs to the signed-in user; dies otherwise. */
-    private static function own_member( string $action ): int {
-        $member_id = absint( $_POST['member_id'] ?? 0 );
-        if ( ! is_user_logged_in()
-            || ! wp_verify_nonce( sanitize_key( $_POST['_wpnonce'] ?? '' ), $action . '_' . $member_id )
-            || ! in_array( $member_id, Member::linked_member_ids( get_current_user_id() ), true ) ) {
+    /**
+     * The member the form is about, if it belongs to the signed-in user; dies otherwise.
+     * The handlers check the nonce first, so the form fields they read are covered.
+     */
+    private static function own_member( int $member_id ): int {
+        if ( ! is_user_logged_in() || ! in_array( $member_id, Member::linked_member_ids( get_current_user_id() ), true ) ) {
             wp_die( esc_html__( 'Security check failed.', 'swim-club-manager' ), '', [ 'response' => 403, 'back_link' => true ] );
         }
         return $member_id;
     }
 
-    private static function back( int $member_id ): void {
-        $back = wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['back'] ?? '' ) ), home_url( '/' ) );
+    /** The member id a form is about. It is part of the form's nonce action, so it is read before the nonce check. */
+    private static function form_member_id(): int {
+        return isset( $_POST['member_id'] ) ? absint( $_POST['member_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked by the caller's check_admin_referer().
+    }
+
+    /** Back to the account page the form was on ($back: the form's "back" field). */
+    private static function back( int $member_id, string $back ): void {
+        $back = wp_validate_redirect( esc_url_raw( $back ), home_url( '/' ) );
         wp_safe_redirect( add_query_arg( [ 'member' => $member_id, 'swimclma_saved' => 1 ], $back ) . '#swimclma-account' );
         exit;
     }
 
     /** "Coming" or "not coming" to a competition the coach proposed. */
     public function answer_entry(): void {
-        $member_id = self::own_member( 'swimclma_entry_answer' );
+        check_admin_referer( 'swimclma_entry_answer_' . self::form_member_id() );
+        $member_id = self::own_member( absint( $_POST['member_id'] ?? 0 ) );
         $entry_id  = absint( $_POST['entry_id'] ?? 0 );
-        $coming    = 'yes' === sanitize_key( $_POST['answer'] ?? '' );
+        $coming    = 'yes' === sanitize_key( wp_unslash( $_POST['answer'] ?? '' ) );
 
         foreach ( self::upcoming_entries( $member_id ) as $entry ) {
             if ( (int) $entry['id'] === $entry_id ) {
                 CompetitionEntries::set_consent( $entry_id, $coming ? 1 : self::CONSENT_DECLINED );
-                self::back( $member_id );
+                self::back( $member_id, sanitize_url( wp_unslash( $_POST['back'] ?? '' ) ) );
             }
         }
         wp_die( esc_html__( 'This competition can no longer be answered here. Please write to the club.', 'swim-club-manager' ), '', [ 'back_link' => true ] );
@@ -271,7 +278,8 @@ class ParentAccount {
 
     /** Consents and contact details the parent may change. */
     public function save_details(): void {
-        $member_id = self::own_member( 'swimclma_parent_details' );
+        check_admin_referer( 'swimclma_parent_details_' . self::form_member_id() );
+        $member_id = self::own_member( absint( $_POST['member_id'] ?? 0 ) );
 
         update_post_meta( $member_id, '_swimclma_hide_public', empty( $_POST['show_public'] ) ? 1 : 0 );
         update_post_meta( $member_id, '_swimclma_photo_consent', empty( $_POST['photos'] ) ? 0 : 1 );
@@ -280,6 +288,6 @@ class ParentAccount {
                 update_post_meta( $member_id, '_swimclma_' . $field, mb_substr( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ), 0, 120 ) );
             }
         }
-        self::back( $member_id );
+        self::back( $member_id, sanitize_url( wp_unslash( $_POST['back'] ?? '' ) ) );
     }
 }

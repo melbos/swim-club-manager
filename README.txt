@@ -4,7 +4,7 @@ Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.4.1
+Stable tag:         1.5.0
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,8 +19,8 @@ It is made for small and medium clubs where the same few people coach, collect t
 = What saves you the most time =
 
 * **Payment slips that send themselves.** At the start of the month every active member gets a Croatian payment slip (HUB 3A) by email. Parents scan the barcode with their banking app and pay. The club gets a short report, with the names of anyone who was missed.
-* **Official results in one click.** Fetch a swimmer's results from the database of the Croatian Swimming Federation. Personal bests by year and by pool length are put together for you.
-* **Parents find the answers themselves.** With their own account they see their child's fees, attendance, competition entries and results.
+* **Results without typing.** Upload the result file of a meet, as SPLASH Meet Manager (LENEX) or Hy-Tek Meet Manager (SDIF) exports it, and your swimmers' times are added after you check them. Croatian clubs can also fetch a swimmer's results from the database of the Croatian Swimming Federation in one click. Personal bests by year and by pool length are put together for you.
+* **Parents find the answers themselves.** With their own account they see their child's fees with payment slips, the next training, attendance and competition entries, and answer "coming" or "not coming" to a competition.
 * **Attendance in a minute.** The dashboard lists today's trainings. Open one, mark who is present, absent or excused, and save.
 
 = Everything in one place =
@@ -152,7 +152,7 @@ The service publishes no separate terms of use or privacy policy. Swimmers who d
 
 == Changelog ==
 
-= Unreleased =
+= 1.5.0 =
 * New: `[swimclma_parent_account]` — parents see their child's fees with payment slips, the next training, attendance this season and by month, answer "coming" or "not coming" to competitions the coach proposed, and change consents and contact details. A parent with several children switches between them. Parents go to this page after signing in, without the admin bar
 * New: `[swimclma_contact_form]` and `[swimclma_event_form]` — forms that email the club; nothing is stored on the site
 * New: the registration form comes in four steps (member, parent, programme, consents) and asks whether the child can swim and which programme; without JavaScript it is one page as before
