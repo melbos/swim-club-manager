@@ -162,23 +162,44 @@ class SlipMailer {
      * @return string Empty if sent, otherwise the problem.
      */
     public static function send( array $fee ): string {
-        $to = self::recipient( (int) $fee['member_id'] );
+        $slip = PaymentSlip::data( $fee );
+        return self::mail_slip(
+            (int) $fee['member_id'],
+            $slip,
+            /* translators: 1: month and year, 2: club name */
+            sprintf( __( 'Membership fee %1$s – %2$s', 'swim-club-manager' ), $slip['period'], $slip['club'] ),
+            /* translators: 1: month and year, 2: member name */
+            sprintf( __( 'Attached is the payment slip for the membership fee for %1$s (%2$s).', 'swim-club-manager' ), $slip['period'], $slip['member'] )
+        );
+    }
+
+    /**
+     * Email a payment slip as a PDF to the member's address.
+     *
+     * @param array<string,string> $slip  From PaymentSlip::data(), ::competition() or ::enrolment().
+     * @param string               $intro First line: what the slip is for.
+     * @return string Empty if sent, otherwise the problem.
+     */
+    public static function mail_slip( int $member_id, array $slip, string $subject, string $intro ): string {
+        $to = self::recipient( $member_id );
         if ( '' === $to ) {
             return __( 'no email address', 'swim-club-manager' );
         }
 
-        $slip = PaymentSlip::data( $fee );
         $body = [
             __( 'Hello,', 'swim-club-manager' ),
             '',
-            /* translators: 1: month and year, 2: member name */
-            sprintf( __( 'Attached is the payment slip for the membership fee for %1$s (%2$s).', 'swim-club-manager' ), $slip['period'], $slip['member'] ),
+            $intro,
             __( 'The easiest way to pay is to scan the barcode on the slip with your banking app.', 'swim-club-manager' ),
             '',
             /* translators: %s: amount */
             sprintf( __( 'Amount: %s EUR', 'swim-club-manager' ), number_format_i18n( (float) $slip['amount'], 2 ) ),
+        ];
+        if ( '' !== $slip['due'] ) {
             /* translators: %s: date */
-            sprintf( __( 'Due: %s', 'swim-club-manager' ), $slip['due'] ),
+            $body[] = sprintf( __( 'Due: %s', 'swim-club-manager' ), $slip['due'] );
+        }
+        $body = array_merge( $body, [
             /* translators: %s: club name and address */
             sprintf( __( 'Recipient: %s', 'swim-club-manager' ), implode( ', ', array_filter( [ $slip['club'], $slip['club_street'], $slip['club_city'] ] ) ) ),
             'IBAN: ' . $slip['iban'],
@@ -191,24 +212,32 @@ class SlipMailer {
             __( 'If you have already paid, you can ignore this message.', 'swim-club-manager' ),
             '',
             $slip['club'],
-        ];
+        ] );
 
-        // wp_mail() attaches files only, so the slip spends a moment in the temporary folder.
+        return self::mail_with_pdf( $to, $subject, implode( "\n", $body ), [ self::file_name( $slip ) => PaymentSlip::pdf( $slip ) ] );
+    }
+
+    /**
+     * Send an email with PDF attachments.
+     *
+     * @param array<string,string> $pdfs File name => PDF contents.
+     * @return string Empty if sent, otherwise the problem.
+     */
+    public static function mail_with_pdf( string $to, string $subject, string $body, array $pdfs ): string {
+        // wp_mail() attaches files only, so each PDF spends a moment in the temporary folder.
         require_once ABSPATH . 'wp-admin/includes/file.php';
-        $file = wp_tempnam( 'slip' );
-        if ( ! $file || false === file_put_contents( $file, PaymentSlip::pdf( $slip ) ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary file, deleted below.
-            return __( 'the slip could not be made', 'swim-club-manager' );
+        $files = [];
+        foreach ( $pdfs as $name => $pdf ) {
+            $file = wp_tempnam( 'swimclma' );
+            if ( ! $file || false === file_put_contents( $file, $pdf ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary file, deleted below.
+                array_map( 'wp_delete_file', $files );
+                return __( 'the slip could not be made', 'swim-club-manager' );
+            }
+            $files[ $name ] = $file;
         }
 
-        $sent = wp_mail(
-            $to,
-            /* translators: 1: month and year, 2: club name */
-            sprintf( __( 'Membership fee %1$s – %2$s', 'swim-club-manager' ), $slip['period'], $slip['club'] ),
-            implode( "\n", $body ),
-            [ 'Reply-To: ' . self::club_email() ],
-            [ self::file_name( $slip ) => $file ]
-        );
-        wp_delete_file( $file );
+        $sent = wp_mail( $to, $subject, $body, [ 'Reply-To: ' . self::club_email() ], $files );
+        array_map( 'wp_delete_file', $files );
 
         return $sent ? '' : __( 'the email could not be sent', 'swim-club-manager' );
     }
@@ -218,7 +247,7 @@ class SlipMailer {
         return sanitize_file_name( remove_accents( $slip['description'] ) ) . '.pdf';
     }
 
-    private static function club_email(): string {
+    public static function club_email(): string {
         return (string) ( get_option( 'swimclma_club_email' ) ?: get_option( 'admin_email' ) );
     }
 

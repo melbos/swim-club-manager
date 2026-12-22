@@ -104,6 +104,8 @@ class MemberController extends Controller {
             }
         }
 
+        $old_status = (string) get_post_meta( $member_id, '_swimclma_status', true );
+
         // Save scalar meta fields (file fields are handled above).
         $this->save_meta_fields(
             'swimclma_member_nonce',
@@ -133,7 +135,14 @@ class MemberController extends Controller {
             get_post_meta( $member_id, '_swimclma_email', true )
         );
 
-        wp_safe_redirect( admin_url( 'admin.php?page=swimclma-members&saved=1' ) );
+        // Approving an online registration sends the parent the application
+        // form to sign, with the enrolment fee slip if the club charges one.
+        $approved = '';
+        if ( $can_manage && 'pending' === $old_status && 'active' === get_post_meta( $member_id, '_swimclma_status', true ) ) {
+            $approved = '' === \SwimClub\ClubFees::send_approval( $member_id ) ? '&application_sent=1' : '&application_failed=1';
+        }
+
+        wp_safe_redirect( admin_url( 'admin.php?page=swimclma-members&saved=1' . $approved ) );
         exit;
     }
 

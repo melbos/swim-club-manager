@@ -47,6 +47,7 @@ final class Plugin {
         $results_import      = new Admin\Controllers\ResultsImportController();
         $member_import       = new Admin\Controllers\MemberImportController();
         $payment_slips       = new Admin\Controllers\PaymentSlipController();
+        $club_fees           = new Admin\Controllers\ClubFeeController();
 
         add_action( 'admin_init', static function () {
             $role         = get_role( 'administrator' );
@@ -71,6 +72,7 @@ final class Plugin {
             // that were already active before this feature existed.
             Activator::schedule_cron_events();
             SlipMailer::sync_schedule();
+            CroswimSync::sync_schedule();
 
             // Seed any missing season terms (idempotent).
             foreach ( Activator::seasons() as $slug => $name ) {
@@ -149,7 +151,17 @@ final class Plugin {
 
         add_action( 'admin_post_swimclma_slip_pdf',               [ $payment_slips, 'pdf' ] );
         add_action( 'admin_post_swimclma_slip_send',              [ $payment_slips, 'send' ] );
+        add_action( 'admin_post_swimclma_application_pdf',        [ $club_fees, 'application_pdf' ] );
+        add_action( 'admin_post_swimclma_application_send',       [ $club_fees, 'application_send' ] );
+        add_action( 'admin_post_swimclma_enrolment_pdf',          [ $club_fees, 'enrolment_pdf' ] );
+        add_action( 'admin_post_swimclma_enrolment_send',         [ $club_fees, 'enrolment_send' ] );
+        add_action( 'admin_post_swimclma_enrolment_status',       [ $club_fees, 'enrolment_status' ] );
+        add_action( 'admin_post_swimclma_enrolment_send_all',     [ $club_fees, 'enrolment_send_all' ] );
+        add_action( 'admin_post_swimclma_entry_slip_pdf',         [ $club_fees, 'entry_pdf' ] );
+        add_action( 'admin_post_swimclma_entry_slip_send',        [ $club_fees, 'entry_send' ] );
+        add_action( 'admin_post_swimclma_competition_slips_send', [ $club_fees, 'competition_send' ] );
         add_action( SlipMailer::HOOK, static function () { SlipMailer::run(); } );
+        add_action( CroswimSync::HOOK, static function () { CroswimSync::run(); } );
         add_action( 'swimclma_close_overdue_orders', [ 'SwimClub\\DB\\EquipmentOrders', 'close_overdue_pending' ] );
 
         // Auto-link a Parent account to any member with a matching email,
@@ -193,6 +205,7 @@ final class Plugin {
         add_action( 'init', [ new ParentAccount(), 'register' ] );
         add_action( 'init', [ new ContactForm(), 'register' ] );
         add_action( 'init', [ new CalendarFeed(), 'register' ] );
+        add_action( 'init', [ new SwimmerProfile(), 'register' ] );
     }
 
     // ── REST API ──────────────────────────────────────────────────────────────

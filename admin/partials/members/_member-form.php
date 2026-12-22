@@ -186,6 +186,18 @@
                 </td>
             </tr>
             <tr>
+                <th scope="row"><?php esc_html_e( 'Gender', 'swim-club-manager' ); ?></th>
+                <td>
+                    <?php foreach ( [ 'f' => __( 'Female', 'swim-club-manager' ), 'm' => __( 'Male', 'swim-club-manager' ) ] as $gender_key => $gender_label ) : ?>
+                        <label style="margin-right:16px;">
+                            <input type="radio" name="_swimclma_gender" value="<?php echo esc_attr( $gender_key ); ?>" <?php checked( $meta['_swimclma_gender'] ?? '', $gender_key ); ?>>
+                            <?php echo esc_html( $gender_label ); ?>
+                        </label>
+                    <?php endforeach; ?>
+                    <p class="description"><?php esc_html_e( 'Used to compare results with the norms of the right category.', 'swim-club-manager' ); ?></p>
+                </td>
+            </tr>
+            <tr>
                 <th scope="row"><label for="swimclma_email"><?php esc_html_e( 'Email', 'swim-club-manager' ); ?></label></th>
                 <td>
                     <input type="email" id="swimclma_email" name="_swimclma_email"
@@ -283,6 +295,9 @@
                             <?php echo esc_html( $label ); ?>
                         </label>
                     <?php endforeach; ?>
+                    <?php if ( 'pending' === $cur_status && $member_id ) : ?>
+                        <p class="description"><?php esc_html_e( 'When you set the status to Active and save, the parent gets an email with the application form to sign, and the enrolment fee slip if the club charges one.', 'swim-club-manager' ); ?></p>
+                    <?php endif; ?>
                 </td>
             </tr>
             <tr>
@@ -323,6 +338,16 @@
                     </p>
                 </td>
             </tr>
+            <?php if ( $member_id ) : ?>
+                <tr>
+                    <th scope="row"><?php esc_html_e( 'Application Form', 'swim-club-manager' ); ?></th>
+                    <td>
+                        <a class="button" target="_blank" rel="noopener" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=swimclma_application_pdf&member_id=' . $member_id ), 'swimclma_application_' . $member_id ) ); ?>"><?php esc_html_e( 'Open PDF', 'swim-club-manager' ); ?></a>
+                        <a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=swimclma_application_send&member_id=' . $member_id ), 'swimclma_application_' . $member_id ) ); ?>"><?php esc_html_e( 'Email to parent', 'swim-club-manager' ); ?></a>
+                        <p class="description"><?php esc_html_e( 'The club\'s membership application, filled in from this record, to print and sign. Change the declaration text in Settings.', 'swim-club-manager' ); ?></p>
+                    </td>
+                </tr>
+            <?php endif; ?>
             <tr id="sc-pristupnica-row"<?php echo $is_contestant ? '' : ' style="display:none"'; ?>>
                 <th scope="row">
                     <label for="swimclma_pristupnica"><?php esc_html_e( 'Pristupnica (PDF)', 'swim-club-manager' ); ?></label>

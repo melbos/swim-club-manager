@@ -74,6 +74,49 @@ class CompetitionEntries {
     }
 
     /**
+     * Return everyone entered for one competition, joined with its title and date.
+     *
+     * @return array<int, array<string,mixed>> Same shape as get_for_member().
+     */
+    public static function get_for_competition( int $competition_id ): array {
+        global $wpdb;
+
+        $cache_key = "get_for_competition_{$competition_id}_v" . self::cache_version();
+        $cached    = wp_cache_get( $cache_key, self::CACHE_GROUP );
+        if ( false !== $cached ) {
+            return $cached;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- swimclma_competition_entries is a custom table with no WP_Query equivalent; result is cached below.
+        $rows = $wpdb->get_results( $wpdb->prepare(
+            "SELECT e.*, p.post_title AS competition_title, pm.meta_value AS competition_date
+             FROM %i e
+             LEFT JOIN {$wpdb->posts} p ON p.ID = e.competition_id
+             LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = e.competition_id AND pm.meta_key = '_swimclma_date_start'
+             WHERE e.competition_id = %d
+             ORDER BY e.id",
+            self::table(), $competition_id
+        ), ARRAY_A );
+
+        $result = array_map( [ self::class, 'hydrate' ], $rows );
+
+        wp_cache_set( $cache_key, $result, self::CACHE_GROUP );
+        return $result;
+    }
+
+    /**
+     * Every competition the member swam, from all sources: the club's own
+     * entries, croswimspace.org and imported results files, without doubles.
+     *
+     * @return array<int, array<string,mixed>> Same shape as get_for_member().
+     */
+    public static function swims( int $member_id ): array {
+        $entries = self::get_for_member( $member_id );
+        $entries = array_merge( $entries, \SwimClub\Croswim::as_entries( $member_id, $entries ) );
+        return array_merge( $entries, \SwimClub\ResultsFile::as_entries( $member_id, $entries ) );
+    }
+
+    /**
      * Build a personal-bests matrix for a member: the best time per
      * (pool length, year, discipline), an all-time-best per pool length,
      * and a flat list of relay swims — a relay time belongs to the whole
@@ -89,9 +132,7 @@ class CompetitionEntries {
      * }
      */
     public static function get_personal_bests( int $member_id ): array {
-        $entries = self::get_for_member( $member_id );
-        $entries = array_merge( $entries, \SwimClub\Croswim::as_entries( $member_id, $entries ) );
-        $entries = array_merge( $entries, \SwimClub\ResultsFile::as_entries( $member_id, $entries ) );
+        $entries = self::swims( $member_id );
 
         $pool_lengths = [];
         foreach ( self::POOL_LENGTHS as $pl ) {
@@ -200,7 +241,7 @@ class CompetitionEntries {
      * recognisable time format — such entries are still displayed, just not
      * compared against others.
      */
-    private static function time_to_seconds( string $time ): ?float {
+    public static function time_to_seconds( string $time ): ?float {
         $time = trim( str_replace( ',', '.', $time ) );
         if ( '' === $time || ! preg_match( '/^(?:(\d+):)?(\d{1,2}(?:\.\d+)?)$/', $time, $m ) ) {
             return null;

@@ -124,6 +124,16 @@ $fee_status_badge = [
         </div>
     <?php endif; ?>
 
+    <?php if ( isset( $_GET['application_sent'] ) ) : ?>
+        <div class="notice notice-success is-dismissible">
+            <p><?php esc_html_e( 'The application form was emailed to the parent.', 'swim-club-manager' ); ?></p>
+        </div>
+    <?php elseif ( isset( $_GET['application_failed'] ) ) : ?>
+        <div class="notice notice-warning is-dismissible">
+            <p><?php esc_html_e( 'The member was approved, but the application form could not be emailed. Check the email address, then send it from the member\'s page.', 'swim-club-manager' ); ?></p>
+        </div>
+    <?php endif; ?>
+
     <?php if ( isset( $_GET['deleted'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
             <p><?php esc_html_e( 'Member deleted.', 'swim-club-manager' ); ?></p>

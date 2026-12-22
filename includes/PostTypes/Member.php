@@ -20,6 +20,7 @@ class Member {
         '_swimclma_last_name'       => 'sanitize_text_field',
         '_swimclma_oib'             => 'SwimClub\PostTypes\Member::sanitize_oib', // 11-digit Croatian personal ID number
         '_swimclma_date_of_birth'   => 'sanitize_text_field',  // Y-m-d
+        '_swimclma_gender'          => 'SwimClub\\PostTypes\\Member::sanitize_gender', // f | m | ''
         '_swimclma_email'           => 'sanitize_email',
         '_swimclma_street'          => 'sanitize_text_field',
         '_swimclma_city'            => 'sanitize_text_field',
@@ -48,6 +49,7 @@ class Member {
         '_swimclma_last_name',
         '_swimclma_oib',
         '_swimclma_date_of_birth',
+        '_swimclma_gender',
         '_swimclma_email',
         '_swimclma_street',
         '_swimclma_city',
@@ -115,6 +117,11 @@ class Member {
     /**
      * Sanitize an OIB submission down to its digits, e.g. "12345678901".
      */
+    public static function sanitize_gender( $value ): string {
+        $value = sanitize_key( (string) $value );
+        return in_array( $value, [ 'f', 'm' ], true ) ? $value : '';
+    }
+
     public static function sanitize_oib( $value ): string {
         return substr( preg_replace( '/\D+/', '', (string) $value ), 0, 11 );
     }

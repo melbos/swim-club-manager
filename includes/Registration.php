@@ -304,6 +304,7 @@ class Registration {
             __( 'Hello,', 'swim-club-manager' ),
             '',
             __( 'We received your membership registration. The club will review it and contact you about the next steps.', 'swim-club-manager' ),
+            __( 'When the registration is approved, you will get the membership application form to print and sign.', 'swim-club-manager' ),
             '',
             __( 'If you did not send a registration, reply to this email and we will delete it.', 'swim-club-manager' ),
             '',

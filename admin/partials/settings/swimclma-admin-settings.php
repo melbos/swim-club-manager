@@ -37,6 +37,23 @@ $fee_third_child   = get_option( 'swimclma_membership_fee_3rd_child', '' );
         </div>
     <?php endif; ?>
 
+    <?php require __DIR__ . '/../_fee-run-notice.php'; ?>
+
+    <?php
+    $norm_errors = get_transient( 'swimclma_norm_errors_' . get_current_user_id() );
+    delete_transient( 'swimclma_norm_errors_' . get_current_user_id() );
+    if ( is_array( $norm_errors ) && $norm_errors ) :
+        ?>
+        <div class="notice notice-warning is-dismissible">
+            <p><?php esc_html_e( 'Some norm lines were left out:', 'swim-club-manager' ); ?></p>
+            <ul style="list-style:disc;margin-left:20px;">
+                <?php foreach ( array_slice( $norm_errors, 0, 10 ) as $norm_error ) : ?>
+                    <li><?php echo esc_html( $norm_error ); ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+
     <?php $problem = sanitize_key( $_GET['problem'] ?? '' ); ?>
     <?php if ( $problem ) : ?>
         <div class="notice notice-error">
@@ -206,6 +223,60 @@ $fee_third_child   = get_option( 'swimclma_membership_fee_3rd_child', '' );
                     <p class="description"><?php esc_html_e( 'Untick the months in which the club does not charge a fee. No slips are sent then.', 'swim-club-manager' ); ?></p>
                 </td>
             </tr>
+            <tr>
+                <th scope="row"><label for="swimclma_enrolment_fee"><?php esc_html_e( 'Enrolment Fee', 'swim-club-manager' ); ?></label></th>
+                <td>
+                    <input type="text" id="swimclma_enrolment_fee" name="swimclma_enrolment_fee" class="small-text" inputmode="decimal"
+                           value="<?php echo esc_attr( get_option( \SwimClub\ClubFees::OPTION_ENROLMENT, '' ) ); ?>"> €
+                    <p class="description"><?php esc_html_e( 'Paid once a season. A new member gets the slip with the approval email; you can send it to everyone from the box below. Leave empty if the club has none.', 'swim-club-manager' ); ?></p>
+                </td>
+            </tr>
+        </table>
+
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Membership Application Form', 'swim-club-manager' ); ?></h3>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row"><label for="swimclma_application_text"><?php esc_html_e( 'Declaration', 'swim-club-manager' ); ?></label></th>
+                <td>
+                    <textarea id="swimclma_application_text" name="swimclma_application_text" rows="6" class="large-text"
+                              placeholder="<?php echo esc_attr( \SwimClub\ApplicationForm::default_text() ); ?>"><?php echo esc_textarea( get_option( \SwimClub\ApplicationForm::OPTION_TEXT, '' ) ); ?></textarea>
+                    <p class="description"><?php esc_html_e( 'The text above the signature on the application form, for example the wording from the club\'s statute. Leave empty to use the text shown in grey.', 'swim-club-manager' ); ?></p>
+                </td>
+            </tr>
+        </table>
+
+        <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Results and Norms', 'swim-club-manager' ); ?></h3>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row"><?php esc_html_e( 'Federation Results', 'swim-club-manager' ); ?></th>
+                <td>
+                    <label>
+                        <input type="checkbox" name="swimclma_croswim_auto" value="1" <?php checked( \SwimClub\CroswimSync::is_on() ); ?>>
+                        <?php esc_html_e( 'Update competitors\' results from croswimspace.org every day', 'swim-club-manager' ); ?>
+                    </label>
+                    <p class="description"><?php esc_html_e( 'A competitor who is not linked yet is linked when exactly one swimmer in the federation\'s database has the same name and year of birth. Only the name and year of birth are sent to croswimspace.org.', 'swim-club-manager' ); ?></p>
+                    <?php
+                    $croswim_last = get_option( \SwimClub\CroswimSync::LAST );
+                    if ( is_array( $croswim_last ) && ! empty( $croswim_last['time'] ) ) :
+                        ?>
+                        <p class="description">
+                            <?php
+                            /* translators: 1: date and time, 2: updated, 3: newly linked, 4: problems */
+                            echo esc_html( sprintf( __( 'Last run %1$s: %2$d updated, %3$d newly linked, %4$d could not be read.', 'swim-club-manager' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $croswim_last['time'] ), (int) $croswim_last['updated'], (int) $croswim_last['linked'], (int) $croswim_last['problems'] ) );
+                            ?>
+                        </p>
+                    <?php endif; ?>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="swimclma_norms"><?php esc_html_e( 'Norms', 'swim-club-manager' ); ?></label></th>
+                <td>
+                    <textarea id="swimclma_norms" name="swimclma_norms" rows="8" class="large-text code"
+                              placeholder="<?php echo esc_attr( "DP kadeti; Ž; 2012; 2013; 25; sve; 450 bodova\nDP juniori; M; 2008; 2009; 50; 100 leđno; 1:02.50" ); ?>"><?php echo esc_textarea( \SwimClub\Norms::as_text() ); ?></textarea>
+                    <p class="description"><?php esc_html_e( 'One per line: name; gender (M, Ž or -); born from; born to; pool (25 or 50); event; time. For a points standard write "sve" as the event and the points as the time; the time for every event is then worked out from the World Aquatics base times. You can paste lines from a spreadsheet.', 'swim-club-manager' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Competitors and parents then see, next to each personal best, how much is left to the nearest norm.', 'swim-club-manager' ); ?></p>
+                </td>
+            </tr>
         </table>
 
         <h3 style="border-bottom:1px solid #dcdcde;padding-bottom:8px;"><?php esc_html_e( 'Website Forms', 'swim-club-manager' ); ?></h3>
@@ -225,6 +296,24 @@ $fee_third_child   = get_option( 'swimclma_membership_fee_3rd_child', '' );
 
         <?php submit_button( __( 'Save Settings', 'swim-club-manager' ) ); ?>
     </form>
+
+    <?php if ( \SwimClub\ClubFees::enrolment_amount() > 0 && \SwimClub\PaymentSlip::is_ready() ) :
+        $enrol_season = \SwimClub\Season::active();
+        ?>
+        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:760px;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;">
+            <h3 style="margin-top:0;"><?php esc_html_e( 'Enrolment Fee Slips', 'swim-club-manager' ); ?></h3>
+            <p>
+                <?php
+                /* translators: 1: season, 2: number of members */
+                echo esc_html( sprintf( __( 'Season %1$s: %2$d active members have not paid the enrolment fee yet.', 'swim-club-manager' ), str_replace( '-', '/', $enrol_season ), \SwimClub\ClubFees::enrolment_unpaid_count( $enrol_season ) ) );
+                ?>
+            </p>
+            <input type="hidden" name="action" value="swimclma_enrolment_send_all">
+            <input type="hidden" name="season" value="<?php echo esc_attr( $enrol_season ); ?>">
+            <?php wp_nonce_field( 'swimclma_enrolment_all' ); ?>
+            <?php submit_button( __( 'Email the slip to all of them', 'swim-club-manager' ), 'secondary', 'submit', false ); ?>
+        </form>
+    <?php endif; ?>
 </div>
     <?php
 }

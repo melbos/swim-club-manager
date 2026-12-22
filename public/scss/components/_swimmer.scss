@@ -1,0 +1,56 @@
+// [swimclma_swimmer_profile], [swimclma_competitors], and the personal-bests
+// table shared with the parent account. Colours follow the theme where it sets
+// them (currentColor, inherited fonts); the rest are neutral greys.
+
+.swimclma-swimmer {
+  .sc-sw-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .sc-sw-name { margin: 0; font-size: 1.8em; line-height: 1.1; }
+  .sc-sw-meta { margin: 4px 0 0; color: #50575e; }
+  .sc-sw-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .sc-sw-tile { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff;
+    span { font-size: 13px; color: #50575e; }
+    b { font-size: 1.5em; line-height: 1.1; }
+  }
+  .sc-sw-layout { display: grid; gap: 24px;
+    @media (min-width: 900px) { grid-template-columns: 2fr 1fr; align-items: start; }
+  }
+  h3 { margin: 0 0 10px; }
+  .sc-sw-main h3:not(:first-child) { margin-top: 28px; }
+  .sc-sw-bars { display: grid; gap: 8px; }
+  .sc-sw-bar { display: grid; grid-template-columns: 5em 1fr 5em; align-items: center; gap: 12px;
+    i { display: block; height: 10px; border-radius: 99px; background: #f0f0f1; overflow: hidden; }
+    em { display: block; height: 100%; background: #135e96; }
+    b { text-align: right; font-variant-numeric: tabular-nums; }
+  }
+  .sc-sw-card { padding: 18px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff;
+    ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    li { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f1; }
+    li:last-child { border-bottom: 0; padding-bottom: 0; }
+    span { font-size: 13px; color: #50575e; }
+  }
+}
+
+.sc-sw-avatar { display: inline-grid; place-items: center; flex: none; width: 3em; height: 3em; border-radius: 50%; background: #dce9f7; color: #135e96; font-weight: 700; }
+.sc-sw-note { font-size: 13px; color: #50575e; }
+
+.sc-sw-table-wrap { overflow-x: auto; }
+.sc-sw-table { width: 100%; border-collapse: collapse; font-size: 14px;
+  th, td { padding: 8px 6px; border-bottom: 1px solid #f0f0f1; text-align: left; vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #50575e; font-weight: 600; }
+  td b { font-variant-numeric: tabular-nums; }
+}
+.sc-sw-norm small { display: block; margin-top: 2px; font-size: 12px; color: #50575e; }
+.sc-sw-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #fff3cd; color: #856404; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sc-sw-pill--ok { background: #d4edda; color: #155724; }
+.sc-sw-dash { color: #c3c4c7; }
+
+.swimclma-competitors {
+  .sc-cp-group { margin: 24px 0 10px; }
+  .sc-cp-group:first-child { margin-top: 0; }
+  .sc-cp-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .sc-cp-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff;
+    > span:last-child { display: grid; }
+    a, b { font-weight: 600; }
+    small { color: #50575e; font-size: 13px; }
+  }
+}

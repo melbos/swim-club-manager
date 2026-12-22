@@ -145,6 +145,8 @@ if ( is_wp_error( $all_age_categories ) ) {
         </div>
     <?php endif; ?>
 
+    <?php require __DIR__ . '/../_fee-run-notice.php'; ?>
+
     <?php if ( $is_form ) : ?>
     <?php /* ════════════════════════════════════════════════════ FORM ══ */ ?>
 
@@ -597,6 +599,15 @@ if ( is_wp_error( $all_age_categories ) ) {
                                     <?php esc_html_e( 'Edit', 'swim-club-manager' ); ?>
                                 </a> |
                             </span>
+                            <?php if ( ! $is_past && \SwimClub\PaymentSlip::is_ready() && current_user_can( 'manage_swimclma_members' ) ) : ?>
+                                <span class="slips">
+                                    <a href="<?php echo esc_url( wp_nonce_url( admin_url( "admin-post.php?action=swimclma_competition_slips_send&id={$c->ID}" ), 'swimclma_competition_slips_' . $c->ID ) ); ?>"
+                                       class="sc-delete-confirm"
+                                       data-confirm="<?php esc_attr_e( 'Email the entry fee slip to every parent who has not paid it for this competition?', 'swim-club-manager' ); ?>">
+                                        <?php esc_html_e( 'Send entry fee slips', 'swim-club-manager' ); ?>
+                                    </a> |
+                                </span>
+                            <?php endif; ?>
                             <span class="delete">
                                 <a href="<?php echo esc_url( $del_url ); ?>"
                                    class="sc-delete-confirm"
