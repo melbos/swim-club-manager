@@ -334,6 +334,18 @@ if ( $has_groups && $has_members ) {
                             'code' => '[swimclma_registration]',
                             'desc' => __( 'Membership registration form. New registrations appear in Members as Pending.', 'swim-club-manager' ),
                         ],
+                        [
+                            'code' => '[swimclma_parent_account]',
+                            'desc' => __( 'The parent account: fees and payment slips, next training, attendance, competition answers and consents. Parents land here after signing in.', 'swim-club-manager' ),
+                        ],
+                        [
+                            'code' => '[swimclma_contact_form]',
+                            'desc' => __( 'Contact form. Messages go to the club email in Settings.', 'swim-club-manager' ),
+                        ],
+                        [
+                            'code' => '[swimclma_event_form event="Mini marathon" options="400 m|1.5 km|3 km"]',
+                            'desc' => __( 'Entry form for a club event. Entries go to the club email in Settings.', 'swim-club-manager' ),
+                        ],
                     ];
                     ?>
                     <?php foreach ( $shortcodes as $sc ) : ?>

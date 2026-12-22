@@ -84,6 +84,8 @@ class Registration {
             'notes'         => self::limit( sanitize_textarea_field( wp_unslash( $_POST['swimclma_notes'] ?? '' ) ), self::MAX_NOTES_LENGTH ),
             'show_public'   => isset( $_POST['swimclma_show_public'] ) ? '1' : '',
             'consent'       => isset( $_POST['swimclma_consent'] ) ? '1' : '',
+            'swim_level'    => array_key_exists( sanitize_key( $_POST['swimclma_swim_level'] ?? '' ), self::swim_levels() ) ? sanitize_key( $_POST['swimclma_swim_level'] ) : '',
+            'program'       => (string) absint( $_POST['swimclma_program'] ?? 0 ),
         ];
 
         // A page cache can serve a form older than its nonce, so this is not
@@ -193,6 +195,21 @@ class Registration {
     }
 
     /** @param array<string,string> $v */
+    /** Answers to "Can the member swim?", stored at the top of the member's notes. */
+    public static function swim_levels(): array {
+        return [
+            'none'   => __( 'No, cannot swim yet', 'swim-club-manager' ),
+            'floats' => __( 'Can stay afloat', 'swim-club-manager' ),
+            'stroke' => __( 'Swims at least one stroke', 'swim-club-manager' ),
+        ];
+    }
+
+    /** Programmes the form offers: the club's Programme terms, in menu order. */
+    public static function programs(): array {
+        $terms = get_terms( [ 'taxonomy' => Taxonomies\Program::TAXONOMY, 'hide_empty' => false, 'orderby' => 'term_order' ] );
+        return is_array( $terms ) ? wp_list_pluck( $terms, 'name', 'term_id' ) : [];
+    }
+
     private static function create_member( array $v ): int {
         $member_id = wp_insert_post( wp_slash( [
             'post_type'   => Member::POST_TYPE,
@@ -213,7 +230,7 @@ class Registration {
             '_swimclma_guardian_name' => $v['guardian_name'],
             '_swimclma_email'         => $v['email'],
             '_swimclma_phone'         => $v['phone'],
-            '_swimclma_notes'         => $v['notes'],
+            '_swimclma_notes'         => trim( ( $v['swim_level'] ? __( 'Can swim?', 'swim-club-manager' ) . ' ' . self::swim_levels()[ $v['swim_level'] ] . "\n" : '' ) . $v['notes'] ),
             '_swimclma_hide_public'   => '1' === $v['show_public'] ? 0 : 1,
             self::META_DATE           => current_time( 'mysql' ),
         ];
@@ -241,6 +258,11 @@ class Registration {
             update_post_meta( $member_id, $key, wp_slash( $value ) );
         }
 
+        $program = (int) $v['program'];
+        if ( $program && isset( self::programs()[ $program ] ) ) {
+            wp_set_object_terms( $member_id, [ $program ], Taxonomies\Program::TAXONOMY );
+        }
+
         return $member_id;
     }
 
@@ -263,6 +285,8 @@ class Registration {
             sprintf( __( 'Email: %s', 'swim-club-manager' ), $parent ),
             /* translators: %s: phone number */
             sprintf( __( 'Phone: %s', 'swim-club-manager' ), $v['phone'] ),
+            /* translators: %s: programme name */
+            sprintf( __( 'Programme: %s', 'swim-club-manager' ), self::programs()[ (int) $v['program'] ] ?? '—' ),
             '',
             __( 'Review it, choose a group, and set the status to Active:', 'swim-club-manager' ),
             admin_url( 'admin.php?page=swimclma-members&action=edit&id=' . $member_id ),

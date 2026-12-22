@@ -36,7 +36,12 @@
 | `[swimclma_member_list]` | Member list (visible to logged-in staff only) |
 | `[swimclma_attendance_stats member_id="123"]` | One member's attendance rate |
 | `[swimclma_member_results member_id="123"]` | One member's personal-best times, grouped by pool length, year and discipline |
-| `[swimclma_registration]` | Membership registration form; new registrations appear in Members as Pending |
+| `[swimclma_registration]` | Membership registration form in four steps; new registrations appear in Members as Pending |
+| `[swimclma_parent_account heading="h1"]` | Parent account: fees and payment slips, next training, attendance, competition answers, consents (`heading` optional) |
+| `[swimclma_contact_form subject=""]` | Contact form that emails the club |
+| `[swimclma_event_form event="" options="a\|b" label=""]` | Entry form for a club event, emailed to the club |
+| `[swimclma_groups_schedule layout="week"]` | The club's week, one column per day |
+| `[swimclma_competition_calendar layout="list" limit="5"]` | Competitions as a list with a date box |
 
 ## 📦 Installation
 

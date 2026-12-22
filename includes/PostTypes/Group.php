@@ -85,4 +85,30 @@ class Group {
             'not_found_in_trash' => __( 'No groups in trash.', 'swim-club-manager' ),
         ];
     }
+
+    /**
+     * A group's sessions for each weekday, as [ start, end ] pairs in 24-hour time.
+     * Double-training days have a morning session and their own afternoon one;
+     * Saturday has its own times. Same rules as the public schedule table.
+     *
+     * @return array<string, array<int, array{0:string, 1:string}>> mon … sun
+     */
+    public static function sessions( int $group_id ): array {
+        $meta     = static fn( string $key ): string => (string) get_post_meta( $group_id, '_swimclma_' . $key, true );
+        $days     = array_filter( explode( ',', $meta( 'days' ) ) );
+        $days_am  = array_filter( explode( ',', $meta( 'days_am' ) ) );
+        $morning  = (bool) $meta( 'has_morning' );
+        $pair     = static fn( string $from, string $to ): array => $from && $to ? [ [ $from, $to ] ] : [];
+        $sessions = [];
+        foreach ( [ 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun' ] as $day ) {
+            if ( $morning && in_array( $day, $days_am, true ) ) {
+                $sessions[ $day ] = array_merge( $pair( $meta( 'time_am_start' ), $meta( 'time_am_end' ) ), $pair( $meta( 'time_am_pm_start' ), $meta( 'time_am_pm_end' ) ) );
+            } elseif ( in_array( $day, $days, true ) ) {
+                $sessions[ $day ] = 'sat' === $day ? $pair( $meta( 'time_sat_start' ), $meta( 'time_sat_end' ) ) : $pair( $meta( 'time_start' ), $meta( 'time_end' ) );
+            } else {
+                $sessions[ $day ] = [];
+            }
+        }
+        return $sessions;
+    }
 }

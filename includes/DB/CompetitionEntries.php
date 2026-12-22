@@ -91,6 +91,7 @@ class CompetitionEntries {
     public static function get_personal_bests( int $member_id ): array {
         $entries = self::get_for_member( $member_id );
         $entries = array_merge( $entries, \SwimClub\Croswim::as_entries( $member_id, $entries ) );
+        $entries = array_merge( $entries, \SwimClub\ResultsFile::as_entries( $member_id, $entries ) );
 
         $pool_lengths = [];
         foreach ( self::POOL_LENGTHS as $pl ) {
@@ -225,7 +226,8 @@ class CompetitionEntries {
             'member_id'      => $member_id,
             'competition_id' => $competition_id,
             'pool_length'    => $pool_length,
-            'consent'        => ! empty( $data['consent'] ) ? 1 : 0,
+            // 1 = coming, 2 = the parent said "not coming" (ParentAccount), 0 = no answer.
+            'consent'        => in_array( (int) ( $data['consent'] ?? 0 ), [ 0, 1, 2 ], true ) ? (int) $data['consent'] : 0,
             'consent_date'   => $data['consent_date'] ?: null,
             'disciplines'    => wp_json_encode( array_values( $data['disciplines'] ?? [] ) ),
             'results'        => wp_json_encode( (object) ( $data['results'] ?? [] ) ),
@@ -261,6 +263,23 @@ class CompetitionEntries {
 
         wp_cache_delete( 'v', self::CACHE_GROUP );
         return $inserted ? (int) $wpdb->insert_id : false;
+    }
+
+    /**
+     * Record a parent's answer: 1 coming, 2 not coming. Dated today.
+     */
+    public static function set_consent( int $id, int $consent ): bool {
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- custom table; the cache version is bumped below.
+        $updated = false !== $wpdb->update(
+            self::table(),
+            [ 'consent' => in_array( $consent, [ 1, 2 ], true ) ? $consent : 0, 'consent_date' => wp_date( 'Y-m-d' ) ],
+            [ 'id' => $id ],
+            [ '%d', '%s' ],
+            [ '%d' ]
+        );
+        wp_cache_delete( 'v', self::CACHE_GROUP );
+        return $updated;
     }
 
     public static function delete( int $id ): bool {

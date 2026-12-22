@@ -97,7 +97,7 @@
                     $entry_json = wp_json_encode( [
                         'competition_id' => $entry['competition_id'],
                         'pool_length'    => $entry['pool_length'] ?? '',
-                        'consent'        => $entry['consent'],
+                        'consent'        => 1 === $entry['consent'] ? 1 : 0,
                         'consent_date'   => $entry['consent_date'],
                         'fee_amount'     => $entry['fee_amount'],
                         'fee_status'     => $e_fee_status,
@@ -128,7 +128,9 @@
                         <?php endif; ?>
                     </td>
                     <td style="vertical-align:middle;">
-                        <?php if ( $entry['consent'] ) : ?>
+                        <?php if ( \SwimClub\ParentAccount::CONSENT_DECLINED === $entry['consent'] ) : ?>
+                            <span class="sc-badge sc-badge--inactive"><?php esc_html_e( 'Not coming', 'swim-club-manager' ); ?></span>
+                        <?php elseif ( $entry['consent'] ) : ?>
                             <span class="sc-badge sc-badge--active"><?php esc_html_e( 'Yes', 'swim-club-manager' ); ?></span>
                             <?php if ( $entry['consent_date'] ) : ?>
                                 <br><span style="color:#8c8f94;font-size:11px;">

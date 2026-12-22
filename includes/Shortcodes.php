@@ -44,6 +44,7 @@ class Shortcodes {
         $atts = shortcode_atts( [
             'group_id' => 0,
             'season'   => \SwimClub\Season::active(),
+            'layout'   => 'groups', // groups: a card per group | week: a column per weekday
         ], $atts, 'swimclma_groups_schedule' );
 
         $args = [
@@ -81,6 +82,13 @@ class Shortcodes {
             return '<p>' . esc_html__( 'No training groups available.', 'swim-club-manager' ) . '</p>';
         }
 
+        if ( 'week' === $atts['layout'] ) {
+            ob_start();
+            require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-week.php';
+            swim_club_manager_render_week( $groups );
+            return ob_get_clean();
+        }
+
         ob_start();
         require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-groups-schedule.php';
         swim_club_manager_render_groups_schedule_public( $groups );
@@ -92,6 +100,10 @@ class Shortcodes {
     public function competition_calendar( array $atts ): string {
         $atts = shortcode_atts( [
             'season' => \SwimClub\Season::active(),
+            'layout'  => 'table', // table | list: a date box and one line per competition
+            'limit'   => 0,       // list: at most this many upcoming competitions
+            'filters' => '',      // list: 1 shows All / Entries open / 25 m / 50 m
+            'ical'    => '',      // list: 1 adds the "add to your phone calendar" link
         ], $atts, 'swimclma_competition_calendar' );
 
         $competitions = get_posts( [
@@ -110,6 +122,13 @@ class Shortcodes {
 
         if ( empty( $competitions ) ) {
             return '<p>' . esc_html__( 'No competitions scheduled.', 'swim-club-manager' ) . '</p>';
+        }
+
+        if ( 'list' === $atts['layout'] ) {
+            ob_start();
+            require_once SWIM_CLUB_MANAGER_PLUGIN_DIR . 'public/partials/swimclma-public-competition-list.php';
+            swim_club_manager_render_competition_list( $competitions, $atts );
+            return ob_get_clean();
         }
 
         ob_start();

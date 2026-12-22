@@ -130,10 +130,15 @@ class Croswim {
      */
     public static function as_entries( int $member_id, array $entries ): array {
         $data = self::stored( $member_id );
-        if ( ! $data ) {
-            return [];
-        }
+        return $data ? self::meets_as_entries( $data['meets'], $entries ) : [];
+    }
 
+    /**
+     * Imported meets ([ 'date', 'name', 'pool', 'times' ]) as CompetitionEntries
+     * rows, leaving out swims that are already among $entries. Also used for
+     * results from files (ResultsFile).
+     */
+    public static function meets_as_entries( array $meets, array $entries ): array {
         $own = [];
         foreach ( $entries as $entry ) {
             foreach ( $entry['results'] as $slug => $time ) {
@@ -144,7 +149,7 @@ class Croswim {
         }
 
         $imported = [];
-        foreach ( $data['meets'] as $meet ) {
+        foreach ( $meets as $meet ) {
             $day   = strtotime( $meet['date'] );
             $times = array_filter( $meet['times'], static function ( $time, $slug ) use ( $own, $meet, $day ) {
                 foreach ( $own[ $meet['pool'] . $slug . self::seconds( $time ) ] ?? [] as $own_day ) {
@@ -293,7 +298,7 @@ class Croswim {
     }
 
     /** "1:02,34" and "01:02.34" are the same swim. */
-    private static function seconds( string $time ): string {
+    public static function seconds( string $time ): string {
         $parts = explode( ':', str_replace( ',', '.', trim( $time ) ) );
         $last  = (float) array_pop( $parts );
         return number_format( 60 * (int) ( $parts ? end( $parts ) : 0 ) + $last, 2, '.', '' );

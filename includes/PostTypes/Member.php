@@ -29,6 +29,7 @@ class Member {
         '_swimclma_status'          => 'sanitize_key',         // active | inactive | pending
         '_swimclma_is_contestant'   => 'absint',               // 0 | 1
         '_swimclma_hide_public'     => 'absint',               // 0 | 1 — keep this member off the public website
+        '_swimclma_photo_consent'   => 'absint',               // 0 | 1 — photos from competitions may be published (set by the parent)
         '_swimclma_pristupnica_id'  => 'absint',               // attachment ID — HPS membership PDF
         '_swimclma_notes'           => 'wp_kses_post',
         '_swimclma_fee_tier'        => 'sanitize_key',         // standard | second_child | third_child

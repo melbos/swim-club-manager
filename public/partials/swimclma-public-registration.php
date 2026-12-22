@@ -19,22 +19,28 @@ function swim_club_manager_render_registration( bool $sent, array $errors, array
     $uid     = wp_unique_id( 'swimclma-reg-' );
     $privacy = get_privacy_policy_url();
 
+    // The form comes in four steps. Without JavaScript all four show at once;
+    // with it, one at a time (public/js/swimclma-public.js).
     // name => [ label, type, required, autocomplete, hint ]
     $sections = [
         __( 'Member', 'swim-club-manager' ) => [
             'first_name'    => [ __( 'First name', 'swim-club-manager' ), 'text', true, 'off', '' ],
             'last_name'     => [ __( 'Last name', 'swim-club-manager' ), 'text', true, 'off', '' ],
             'date_of_birth' => [ __( 'Date of birth', 'swim-club-manager' ), 'date', true, 'off', '' ],
-            'oib'           => [ __( 'OIB', 'swim-club-manager' ), 'text', false, 'off', __( '11 digits. You can also give it to the club later.', 'swim-club-manager' ) ],
-            'street'        => [ __( 'Street and number', 'swim-club-manager' ), 'text', false, 'street-address', '' ],
-            'city'          => [ __( 'City', 'swim-club-manager' ), 'text', false, 'address-level2', '' ],
+            'oib'           => [ __( 'OIB', 'swim-club-manager' ), 'text', false, 'off', __( '11 digits. Needed for the federation and payment slips; you can also give it to the club later.', 'swim-club-manager' ) ],
         ],
-        __( 'Contact', 'swim-club-manager' ) => [
+        __( 'Parent', 'swim-club-manager' ) => [
             'guardian_name' => [ __( 'Parent or guardian', 'swim-club-manager' ), 'text', false, 'name', __( 'Required for members under 18.', 'swim-club-manager' ) ],
             'email'         => [ __( 'Email', 'swim-club-manager' ), 'email', true, 'email', '' ],
             'phone'         => [ __( 'Phone', 'swim-club-manager' ), 'tel', true, 'tel', '' ],
+            'street'        => [ __( 'Street and number', 'swim-club-manager' ), 'text', false, 'street-address', '' ],
+            'city'          => [ __( 'City', 'swim-club-manager' ), 'text', false, 'address-level2', '' ],
         ],
+        __( 'Programme', 'swim-club-manager' ) => [],
+        __( 'Consents', 'swim-club-manager' )  => [],
     ];
+    $steps    = array_keys( $sections );
+    $programs = \SwimClub\Registration::programs();
     ?>
 <div class="swimclma-registration" id="swimclma-registration">
 
@@ -69,11 +75,40 @@ function swim_club_manager_render_registration( bool $sent, array $errors, array
             </label>
         </p>
 
+        <ol class="sc-reg-steps" aria-hidden="true">
+            <?php foreach ( $steps as $i => $step ) : ?>
+                <li<?php echo 0 === $i ? ' class="is-current"' : ''; ?>><?php echo esc_html( ( $i + 1 ) . '. ' . $step ); ?></li>
+            <?php endforeach; ?>
+        </ol>
+
         <p class="sc-reg-hint"><?php esc_html_e( 'Fields marked * are required.', 'swim-club-manager' ); ?></p>
 
-        <?php foreach ( $sections as $legend => $fields ) : ?>
-        <fieldset>
+        <?php $step = 0; foreach ( $sections as $legend => $fields ) : ++$step; ?>
+        <fieldset class="sc-reg-step" data-step="<?php echo esc_attr( (string) $step ); ?>">
             <legend><?php echo esc_html( $legend ); ?></legend>
+            <?php if ( 3 === $step ) : ?>
+                <div class="sc-reg-radios" role="radiogroup" aria-labelledby="<?php echo esc_attr( $uid . '-level' ); ?>">
+                    <p class="sc-reg-label" id="<?php echo esc_attr( $uid . '-level' ); ?>"><?php esc_html_e( 'Can the member swim?', 'swim-club-manager' ); ?></p>
+                    <?php foreach ( \SwimClub\Registration::swim_levels() as $key => $label ) : ?>
+                        <label class="sc-reg-radio"><input type="radio" name="swimclma_swim_level" value="<?php echo esc_attr( $key ); ?>" <?php checked( $values['swim_level'] ?? '', $key ); ?>> <?php echo esc_html( $label ); ?></label>
+                    <?php endforeach; ?>
+                </div>
+                <?php if ( $programs ) : ?>
+                    <p>
+                        <label for="<?php echo esc_attr( $uid . '-program' ); ?>"><?php esc_html_e( 'Programme', 'swim-club-manager' ); ?></label>
+                        <select id="<?php echo esc_attr( $uid . '-program' ); ?>" name="swimclma_program">
+                            <option value=""><?php esc_html_e( 'Not sure, the coach will suggest one', 'swim-club-manager' ); ?></option>
+                            <?php foreach ( $programs as $term_id => $name ) : ?>
+                                <option value="<?php echo esc_attr( (string) $term_id ); ?>" <?php selected( (string) ( $values['program'] ?? '' ), (string) $term_id ); ?>><?php echo esc_html( $name ); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </p>
+                <?php endif; ?>
+                <?php swim_club_manager_registration_notes( $uid, $values ); ?>
+            <?php elseif ( 4 === $step ) : ?>
+                <?php swim_club_manager_registration_consents( $values, $privacy ); ?>
+            <?php endif; ?>
+            <?php if ( $fields ) : ?>
             <div class="sc-reg-grid">
                 <?php foreach ( $fields as $name => [ $label, $type, $required, $autocomplete, $hint ] ) :
                     $id = $uid . '-' . $name;
@@ -95,9 +130,39 @@ function swim_club_manager_render_registration( bool $sent, array $errors, array
                 </p>
                 <?php endforeach; ?>
             </div>
+            <?php endif; ?>
+            <div class="sc-reg-nav">
+                <?php if ( $step > 1 ) : ?>
+                    <button type="button" class="button sc-reg-back" hidden><?php esc_html_e( 'Back', 'swim-club-manager' ); ?></button>
+                <?php endif; ?>
+                <?php if ( $step < count( $steps ) ) : ?>
+                    <span class="sc-reg-count" hidden>
+                        <?php
+                        /* translators: 1: step number, 2: number of steps */
+                        echo esc_html( sprintf( __( 'Step %1$d of %2$d', 'swim-club-manager' ), $step, count( $steps ) ) );
+                        ?>
+                    </span>
+                    <button type="button" class="button wp-element-button sc-reg-next" hidden>
+                        <?php
+                        /* translators: %s: name of the next step */
+                        echo esc_html( sprintf( __( 'Next: %s', 'swim-club-manager' ), mb_strtolower( $steps[ $step ] ) ) );
+                        ?>
+                    </button>
+                <?php else : ?>
+                    <button type="submit" class="button wp-element-button"><?php esc_html_e( 'Send registration', 'swim-club-manager' ); ?></button>
+                <?php endif; ?>
+            </div>
         </fieldset>
         <?php endforeach; ?>
 
+    </form>
+</div>
+    <?php
+}
+
+/** The free-text note to the club, in step 3. */
+function swim_club_manager_registration_notes( string $uid, array $values ): void {
+    ?>
         <p>
             <label for="<?php echo esc_attr( $uid . '-notes' ); ?>"><?php esc_html_e( 'Note for the club', 'swim-club-manager' ); ?></label>
             <textarea id="<?php echo esc_attr( $uid . '-notes' ); ?>" name="swimclma_notes" rows="3"
@@ -108,6 +173,12 @@ function swim_club_manager_render_registration( bool $sent, array $errors, array
             </span>
         </p>
 
+    <?php
+}
+
+/** The two consents, in step 4. */
+function swim_club_manager_registration_consents( array $values, string $privacy ): void {
+    ?>
         <p class="sc-reg-check">
             <label>
                 <input type="checkbox" name="swimclma_show_public" value="1" <?php checked( $values['show_public'] ?? '', '1' ); ?>>
@@ -124,8 +195,5 @@ function swim_club_manager_render_registration( bool $sent, array $errors, array
             <?php endif; ?>
         </p>
 
-        <p><button type="submit" class="button wp-element-button"><?php esc_html_e( 'Send registration', 'swim-club-manager' ); ?></button></p>
-    </form>
-</div>
     <?php
 }

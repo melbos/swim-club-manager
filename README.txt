@@ -4,7 +4,7 @@ Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.4.1
+Stable tag:         1.5.0
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,8 +19,8 @@ It is made for small and medium clubs where the same few people coach, collect t
 = What saves you the most time =
 
 * **Payment slips that send themselves.** At the start of the month every active member gets a Croatian payment slip (HUB 3A) by email. Parents scan the barcode with their banking app and pay. The club gets a short report, with the names of anyone who was missed.
-* **Official results in one click.** Fetch a swimmer's results from the database of the Croatian Swimming Federation. Personal bests by year and by pool length are put together for you.
-* **Parents find the answers themselves.** With their own account they see their child's fees, attendance, competition entries and results.
+* **Results without typing.** Upload the result file of a meet, as SPLASH Meet Manager (LENEX) or Hy-Tek Meet Manager (SDIF) exports it, and your swimmers' times are added after you check them. Croatian clubs can also fetch a swimmer's results from the database of the Croatian Swimming Federation in one click. Personal bests by year and by pool length are put together for you.
+* **Parents find the answers themselves.** With their own account they see their child's fees with payment slips, the next training, attendance and competition entries, and answer "coming" or "not coming" to a competition.
 * **Attendance in a minute.** The dashboard lists today's trainings. Open one, mark who is present, absent or excused, and save.
 
 = Everything in one place =
@@ -60,7 +60,12 @@ Put any of these on a page. The Dashboard has the same list, ready to copy.
 * `[swimclma_groups_schedule]` — training groups and the weekly schedule
 * `[swimclma_competition_calendar]` — competitions of the season
 * `[swimclma_equipment_catalog]` — club equipment, with ordering for logged-in parents
-* `[swimclma_registration]` — registration form for new members
+* `[swimclma_registration]` — registration form for new members, in four steps
+* `[swimclma_parent_account]` — the parent account: fees and payment slips, next training, attendance, competition answers and consents
+* `[swimclma_contact_form]` — contact form that emails the club
+* `[swimclma_event_form event="…" options="…|…"]` — entry form for a club event
+* `[swimclma_groups_schedule layout="week"]` — the club's week, one column per day
+* `[swimclma_competition_calendar layout="list" limit="5"]` — upcoming competitions as a list
 * `[swimclma_member_results member_id="123"]` — personal bests of one swimmer
 * `[swimclma_attendance_stats member_id="123"]` — attendance rate of one swimmer
 * `[swimclma_member_list]` — list of members, visible only to logged-in staff
@@ -146,6 +151,16 @@ Nothing is sent until a staff member presses **Fetch results** or **Refresh resu
 The service publishes no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
 
 == Changelog ==
+
+= 1.5.0 =
+* New: `[swimclma_parent_account]` — parents see their child's fees with payment slips, the next training, attendance this season and by month, answer "coming" or "not coming" to competitions the coach proposed, and change consents and contact details. A parent with several children switches between them. Parents go to this page after signing in, without the admin bar
+* New: `[swimclma_contact_form]` and `[swimclma_event_form]` — forms that email the club; nothing is stored on the site
+* New: the registration form comes in four steps (member, parent, programme, consents) and asks whether the child can swim and which programme; without JavaScript it is one page as before
+* New: `layout="week"` for `[swimclma_groups_schedule]` and `layout="list"` for `[swimclma_competition_calendar]`
+* Members: "Not coming" is shown in a member's competitions when the parent declined
+* New: Competitions → Import results reads a meet's result file in the international formats, LENEX (.lef, .lxf; SPLASH Meet Manager) and SDIF (.sd3, .cl2; Hy-Tek Meet Manager), finds your swimmers by name and year of birth, and adds their times to results and personal bests after you check them. Nothing is fetched from anywhere
+* The croswimspace.org results box is shown on Croatian sites, and on members already linked to it
+* New: `[swimclma_competition_calendar]` takes `filters="1"` and `ical="1"`; the calendar can be added to a phone or Google Calendar
 
 = 1.4.1 =
 * New: clubs outside Croatia can switch off the required OIB in Settings → Members; an OIB that is entered is still checked
