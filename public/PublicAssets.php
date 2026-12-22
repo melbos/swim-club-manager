@@ -21,6 +21,9 @@ class PublicAssets {
         'swimclma_attendance_stats',
         'swimclma_member_results',
         'swimclma_registration',
+        'swimclma_parent_account',
+        'swimclma_contact_form',
+        'swimclma_event_form',
     ];
 
     /**

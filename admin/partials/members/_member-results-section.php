@@ -20,8 +20,14 @@
     </p>
 
     <?php
-        require_once __DIR__ . '/_member-croswim.php';
-        swim_club_manager_render_member_croswim( $member_id );
+        // croswimspace.org holds Croatian swimmers only, so it is offered on Croatian sites
+        // or once a member is linked; result files work for any country.
+        if ( str_starts_with( get_locale(), 'hr' ) || get_post_meta( $member_id, \SwimClub\Croswim::META_ID, true ) ) {
+            require_once __DIR__ . '/_member-croswim.php';
+            swim_club_manager_render_member_croswim( $member_id );
+        }
+        require_once __DIR__ . '/_member-results-file.php';
+        swim_club_manager_render_member_results_file( $member_id );
 
         $results             = \SwimClub\DB\CompetitionEntries::get_personal_bests( $member_id );
         $results_base_url    = admin_url( "admin.php?page=swimclma-members&action=edit&id={$member_id}&tab=results" );

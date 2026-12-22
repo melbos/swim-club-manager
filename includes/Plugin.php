@@ -44,6 +44,7 @@ final class Plugin {
         $competition_entries = new Admin\Controllers\CompetitionEntryController();
         $settings            = new Admin\Controllers\SettingsController();
         $croswim             = new Admin\Controllers\CroswimController();
+        $results_import      = new Admin\Controllers\ResultsImportController();
         $member_import       = new Admin\Controllers\MemberImportController();
         $payment_slips       = new Admin\Controllers\PaymentSlipController();
 
@@ -139,6 +140,10 @@ final class Plugin {
         add_action( 'admin_post_swimclma_delete_competition_entry', [ $competition_entries, 'delete' ] );
         add_action( 'admin_post_swimclma_croswim_fetch',          [ $croswim, 'fetch' ] );
         add_action( 'admin_post_swimclma_croswim_forget',         [ $croswim, 'forget' ] );
+        add_action( 'admin_post_swimclma_results_read',           [ $results_import, 'read' ] );
+        add_action( 'admin_post_swimclma_results_run',            [ $results_import, 'run' ] );
+        add_action( 'admin_post_swimclma_results_cancel',         [ $results_import, 'cancel' ] );
+        add_action( 'admin_post_swimclma_results_forget',         [ $results_import, 'forget' ] );
         add_action( 'admin_post_swimclma_save_settings',          [ $settings, 'save' ] );
         add_filter( 'plugin_action_links_' . SWIM_CLUB_MANAGER_PLUGIN_BASE, [ $admin, 'add_action_links' ] );
 
@@ -185,6 +190,9 @@ final class Plugin {
         $sc = new Shortcodes();
         add_action( 'init', [ $sc, 'register' ] );
         add_action( 'init', [ new Registration(), 'register' ] );
+        add_action( 'init', [ new ParentAccount(), 'register' ] );
+        add_action( 'init', [ new ContactForm(), 'register' ] );
+        add_action( 'init', [ new CalendarFeed(), 'register' ] );
     }
 
     // ── REST API ──────────────────────────────────────────────────────────────

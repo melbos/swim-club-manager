@@ -1,0 +1,109 @@
+@use '../abstracts/variables' as *;
+
+// [swimclma_parent_account] — plain defaults; a theme can restyle every part.
+.swimclma-account {
+  .sc-acc-hello { font-size: 1.5em; font-weight: 700; margin: 0 0 12px; }
+  .sc-acc-children { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+
+  .sc-acc-chip {
+    padding: 6px 14px;
+    border: 1px solid $color-border;
+    border-radius: 999px;
+    text-decoration: none;
+
+    &.is-current { background: $color-brand; border-color: $color-brand; color: #fff; }
+  }
+
+  .sc-acc-notice { padding: 10px 14px; border-radius: 4px; background: $color-success-bg; color: $color-success-text; }
+
+  .sc-acc-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .sc-acc-card, .sc-acc-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 18px;
+    border: 1px solid $color-border;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .sc-acc-card--due { background: $color-warning-bg; }
+  .sc-acc-label, .sc-acc-muted { color: $color-text-muted; font-size: 14px; }
+  .sc-acc-value { font-size: 1.4em; font-weight: 700; line-height: 1.2; }
+
+  .sc-acc-bar {
+    display: block;
+    width: 100%;
+    height: 8px;
+    border-radius: 99px;
+    background: $color-border-light;
+    overflow: hidden;
+
+    i { display: block; height: 100%; background: $color-brand; }
+  }
+
+  .sc-acc-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+
+    &--ok { background: $color-success-bg; color: $color-success-text; }
+    &--warn { background: $color-warning-bg; color: $color-warning-text; }
+    &--info { background: $color-brand-tint-bg; color: $color-brand; }
+  }
+
+  .sc-acc-layout { display: grid; gap: 24px; }
+
+  @media (min-width: 900px) {
+    .sc-acc-layout { grid-template-columns: 2fr 1fr; align-items: start; }
+  }
+
+  .sc-acc-main { padding: 20px; border: 1px solid $color-border; border-radius: 8px; background: #fff; }
+  .sc-acc-title { font-size: 1.25em; margin: 0 0 12px; }
+  .sc-acc-title:not(:first-child) { margin-top: 28px; }
+  .sc-acc-side { display: grid; gap: 16px; }
+  .sc-acc-box__title { font-size: 1.05em; margin: 0; }
+
+  .sc-acc-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    td { padding: 10px 6px; border-bottom: 1px solid $color-border-light; }
+    td:last-child { text-align: right; }
+  }
+
+  .sc-acc-bars__row {
+    display: grid;
+    grid-template-columns: 6.5em 1fr 3.5em;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+
+    b { text-align: right; }
+  }
+
+  .sc-acc-entry { width: 100%; padding-top: 8px; border-top: 1px solid $color-border-light; }
+  .sc-acc-entry p { margin: 4px 0 8px; }
+  .sc-acc-answer { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sc-acc-ghost { background: transparent; border: 1px solid currentColor; }
+  .is-chosen { outline: 2px solid currentColor; outline-offset: 2px; }
+  .sc-acc-check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+  .sc-acc-contact summary { cursor: pointer; }
+
+  .sc-acc-contact input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid $color-text-muted-light;
+    border-radius: 4px;
+  }
+}

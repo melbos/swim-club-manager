@@ -76,3 +76,53 @@
     }
   }
 }
+
+// Steps — the list shows which step is open; JavaScript adds .is-stepped.
+.swimclma-registration {
+  .sc-reg-steps {
+    display: none;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+    gap: 6px;
+    flex-wrap: wrap;
+
+    li {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: $color-border-light;
+      color: $color-text-muted;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .is-current { background: $color-brand; color: #fff; }
+    .is-done { background: $color-brand-tint-bg; color: $color-brand; }
+  }
+
+  .is-stepped .sc-reg-steps { display: flex; }
+
+  .sc-reg-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .sc-reg-next, .sc-reg-nav [type=submit] { margin-left: auto; }
+  .sc-reg-count { color: $color-text-muted; font-size: 13px; }
+  form:not(.is-stepped) .sc-reg-nav:not(:has([type=submit])) { display: none; }
+  .sc-reg-label { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+  .sc-reg-radios { margin-bottom: 14px; }
+  .sc-reg-radio { display: block; font-weight: 400; margin-bottom: 4px; }
+
+  select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid $color-text-muted-light;
+    border-radius: 4px;
+    font: inherit;
+  }
+}

@@ -1,0 +1,26 @@
+@use '../abstracts/variables' as *;
+
+// [swimclma_contact_form] and [swimclma_event_form]; notices reuse the registration ones.
+.swimclma-contact {
+  max-width: 640px;
+
+  .sc-contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+  .sc-contact-field--message { grid-column: 1 / -1; }
+  p { margin: 0 0 14px; }
+  label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+  .sc-reg-check label { font-weight: 400; }
+
+  input:not([type=checkbox]), select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid $color-text-muted-light;
+    border-radius: 4px;
+    font: inherit;
+  }
+
+  .sc-reg-notice { margin-bottom: 16px; padding: 10px 14px; border-radius: 4px; font-size: 14px; }
+  .sc-reg-notice ul { margin: 0; padding-left: 18px; }
+  .sc-reg-notice--success { background: $color-success-bg; color: $color-success-text; }
+  .sc-reg-notice--error { background: $color-danger-bg; color: $color-danger-text; }
+}

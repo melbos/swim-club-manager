@@ -116,9 +116,22 @@ if ( is_wp_error( $all_age_categories ) ) {
            class="page-title-action">
             <?php esc_html_e( 'Add Competition', 'swim-club-manager' ); ?>
         </a>
+        <?php if ( 'results' !== $action && current_user_can( 'manage_swimclma_members' ) ) : ?>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-competitions&action=results' ) ); ?>" class="page-title-action">
+                <?php esc_html_e( 'Import results', 'swim-club-manager' ); ?>
+            </a>
+        <?php endif; ?>
     <?php endif; ?>
 
     <hr class="wp-header-end">
+
+    <?php
+    if ( 'results' === $action && current_user_can( 'manage_swimclma_members' ) ) {
+        require __DIR__ . '/_results-import.php';
+        echo '</div>';
+        return;
+    }
+    ?>
 
     <?php if ( isset( $_GET['saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
