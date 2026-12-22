@@ -32,6 +32,9 @@ class SettingsController extends Controller {
         $iban       = sanitize_text_field( wp_unslash( $_POST['swimclma_club_iban'] ?? '' ) );
         $valid_iban = \SwimClub\PaymentSlip::sanitize_iban( $iban );
         update_option( 'swimclma_club_iban', $valid_iban );
+        $enrolment = str_replace( ',', '.', sanitize_text_field( wp_unslash( $_POST['swimclma_enrolment_fee'] ?? '' ) ) );
+        update_option( \SwimClub\ClubFees::OPTION_ENROLMENT, is_numeric( $enrolment ) && (float) $enrolment > 0 ? number_format( (float) $enrolment, 2, '.', '' ) : '' );
+        update_option( \SwimClub\ApplicationForm::OPTION_TEXT, sanitize_textarea_field( wp_unslash( $_POST['swimclma_application_text'] ?? '' ) ) );
         update_option( 'swimclma_slip_due_day', min( 28, max( 1, absint( $_POST['swimclma_slip_due_day'] ?? 15 ) ) ) );
         update_option(
             \SwimClub\SlipMailer::OPTION_MONTHS,
@@ -45,6 +48,13 @@ class SettingsController extends Controller {
             \SwimClub\Season::OPTION,
             \SwimClub\Season::is_valid( $season ) ? $season : \SwimClub\Season::AUTO
         );
+
+        \SwimClub\CroswimSync::switch_to( ! empty( $_POST['swimclma_croswim_auto'] ) );
+        $norms = \SwimClub\Norms::parse( sanitize_textarea_field( wp_unslash( $_POST['swimclma_norms'] ?? '' ) ) );
+        update_option( \SwimClub\Norms::OPTION, $norms['norms'], false );
+        if ( $norms['errors'] ) {
+            set_transient( 'swimclma_norm_errors_' . get_current_user_id(), $norms['errors'], 10 * MINUTE_IN_SECONDS );
+        }
 
         $problem = '';
         if ( '' !== $iban && '' === $valid_iban ) {

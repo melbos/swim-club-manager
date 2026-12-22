@@ -13,12 +13,10 @@ namespace SwimClub;
 
 defined( 'ABSPATH' ) || exit;
 
-class PaymentSlip {
+class PaymentSlip extends PdfCanvas {
 
     public const MODEL = 'HR00';
 
-    private const PAGE_WIDTH  = 210.0; // mm
-    private const PAGE_HEIGHT = 102.0;
     private const MODULE      = 0.254; // Width of the narrowest bar; a row is three times as high.
 
     private const LINE   = '0.91 0.31 0.11';
@@ -26,13 +24,9 @@ class PaymentSlip {
     private const SHADE  = '0.98 0.87 0.81';
     private const GROUND = '0.99 0.94 0.91';
 
-    private string $out = '';
-
-    /** @var array<string,array{0:int,1:string}> */
-    private array $glyphs = [];
-
-    /** @var array<string,int> Character => code in the PDF font. */
-    private array $used = [];
+    public function __construct() {
+        parent::__construct( 210.0, 102.0, self::LINE );
+    }
 
     // ── Club details ──────────────────────────────────────────────────────────
 
@@ -67,13 +61,69 @@ class PaymentSlip {
      */
     public static function data( array $fee ): array {
         $member_id = (int) $fee['member_id'];
-        $name      = get_post_field( 'post_title', $member_id, 'raw' );
-        $meta      = static fn( string $key ): string => trim( (string) get_post_meta( $member_id, $key, true ) );
-        $option    = static fn( string $key ): string => trim( wp_specialchars_decode( (string) get_option( $key, '' ), ENT_QUOTES ) );
         $period    = sprintf( '%02d.%d.', $fee['month'], $fee['year'] );
+        return self::make(
+            $member_id,
+            (string) $fee['amount'],
+            self::reference( $member_id, (int) $fee['year'], (int) $fee['month'] ),
+            // The month comes first: the barcode keeps only 35 characters.
+            /* translators: 1: month and year, 2: member name */
+            sprintf( __( 'Membership fee %1$s %2$s', 'swim-club-manager' ), $period, get_post_field( 'post_title', $member_id, 'raw' ) ),
+            self::due_date( (int) $fee['year'], (int) $fee['month'] ),
+            $period
+        );
+    }
+
+    /**
+     * The entry fee for a competition. Reference: member-entry-00, so it never
+     * looks like a monthly fee (member-month-year).
+     *
+     * @param array{id:int, member_id:int, fee_amount:mixed, competition_title:string, competition_date:?string} $entry
+     * @return array<string,string>
+     */
+    public static function competition( array $entry ): array {
+        $member_id = (int) $entry['member_id'];
+        $date      = $entry['competition_date'] ? strtotime( $entry['competition_date'] ) : 0;
+        return self::make(
+            $member_id,
+            (string) $entry['fee_amount'],
+            sprintf( '%d-%d-00', $member_id, (int) $entry['id'] ),
+            /* translators: 1: competition name, 2: member name */
+            sprintf( __( 'Entry fee %1$s %2$s', 'swim-club-manager' ), $entry['competition_title'], get_post_field( 'post_title', $member_id, 'raw' ) ),
+            // Paid before the team leaves.
+            $date ? gmdate( 'd.m.Y.', $date - DAY_IN_SECONDS ) : '',
+            $entry['competition_title']
+        );
+    }
+
+    /**
+     * The enrolment fee for a season ("2026-27"). Reference: member-year.
+     *
+     * @return array<string,string>
+     */
+    public static function enrolment( int $member_id, string $season, string $amount ): array {
+        $label = str_replace( '-', '/', $season );
+        $start = (int) substr( $season, 0, 4 );
+        return self::make(
+            $member_id,
+            $amount,
+            sprintf( '%d-%d', $member_id, $start ),
+            /* translators: 1: season, 2: member name */
+            sprintf( __( 'Enrolment fee %1$s %2$s', 'swim-club-manager' ), $label, get_post_field( 'post_title', $member_id, 'raw' ) ),
+            // Two weeks from today.
+            wp_date( 'd.m.Y.', time() + 14 * DAY_IN_SECONDS ),
+            $label
+        );
+    }
+
+    /** @return array<string,string> */
+    private static function make( int $member_id, string $amount, string $reference, string $description, string $due, string $period ): array {
+        $name   = get_post_field( 'post_title', $member_id, 'raw' );
+        $meta   = static fn( string $key ): string => trim( (string) get_post_meta( $member_id, $key, true ) );
+        $option = static fn( string $key ): string => trim( wp_specialchars_decode( (string) get_option( $key, '' ), ENT_QUOTES ) );
 
         return [
-            'amount'       => number_format( (float) $fee['amount'], 2, '.', '' ),
+            'amount'       => number_format( (float) $amount, 2, '.', '' ),
             'payer'        => $meta( '_swimclma_guardian_name' ) ?: $name,
             'payer_street' => $meta( '_swimclma_street' ),
             'payer_city'   => $meta( '_swimclma_city' ),
@@ -81,11 +131,9 @@ class PaymentSlip {
             'club_street'  => $option( 'swimclma_club_street' ),
             'club_city'    => $option( 'swimclma_club_city' ),
             'iban'         => self::sanitize_iban( $option( 'swimclma_club_iban' ) ),
-            'reference'    => self::reference( $member_id, (int) $fee['year'], (int) $fee['month'] ),
-            // The month comes first: the barcode keeps only 35 characters.
-            /* translators: 1: month and year, 2: member name */
-            'description'  => sprintf( __( 'Membership fee %1$s %2$s', 'swim-club-manager' ), $period, $name ),
-            'due'          => self::due_date( (int) $fee['year'], (int) $fee['month'] ),
+            'reference'    => $reference,
+            'description'  => $description,
+            'due'          => $due,
             'member'       => $name,
             'period'       => $period,
         ];
@@ -141,7 +189,6 @@ class PaymentSlip {
 
     /** @param array<string,string> $s */
     private function render( array $s ): string {
-        $this->glyphs = require __DIR__ . '/data/slip-font.php';
         $iban         = $s['iban'];
         $amount       = '=' . number_format( (float) $s['amount'], 2, ',', '' );
 
@@ -209,7 +256,7 @@ class PaymentSlip {
             $this->text( 5.5, 46.5 + $i * 4.6, $value, 10, 41 );
         }
         /* translators: %s: date */
-        $due = sprintf( __( 'Due: %s', 'swim-club-manager' ), $s['due'] );
+        $due = '' === $s['due'] ? '' : sprintf( __( 'Due: %s', 'swim-club-manager' ), $s['due'] );
         $this->text( 86.5, 54, $s['description'], 10, 58 );
         $this->text( 86.5, 60, $due, 10, 58 );
 
@@ -234,27 +281,6 @@ class PaymentSlip {
         return $this->document( $s['description'] );
     }
 
-    private function y( float $y ): float {
-        return self::PAGE_HEIGHT - $y;
-    }
-
-    /** Numbers in a PDF always use a decimal point, whatever the site's locale. */
-    private static function n( float ...$numbers ): string {
-        return implode( ' ', array_map( static fn( $n ) => rtrim( rtrim( number_format( $n, 3, '.', '' ), '0' ), '.' ), $numbers ) );
-    }
-
-    private function path( float $x1, float $y1, float $x2, float $y2 ): string {
-        return self::n( $x1, $this->y( $y1 ) ) . ' m ' . self::n( $x2, $this->y( $y2 ) ) . ' l';
-    }
-
-    private function line( float $x1, float $y1, float $x2, float $y2, float $width = 0.25 ): void {
-        $this->out .= self::LINE . ' RG ' . self::n( $width ) . ' w ' . $this->path( $x1, $y1, $x2, $y2 ) . " S\n";
-    }
-
-    private function box( float $x, float $y, float $w, float $h, string $fill, float $border = 0.25 ): void {
-        $this->out .= $fill . ' rg ' . self::LINE . ' RG ' . self::n( $border ) . ' w ' . self::n( $x, $this->y( $y + $h ), $w, $h ) . " re B\n";
-    }
-
     /** A row of one-character cells, $w mm wide in total where 22 cells take 75 mm. */
     private function cells( float $x, float $y, int $count, float $h, string $value = '' ): void {
         $w = 75 / 22;
@@ -276,33 +302,6 @@ class PaymentSlip {
         $this->text( $x, $y, $text, $size, 200, $align, self::LINE );
     }
 
-    /** Text shrinks to fit $max mm. */
-    private function text( float $x, float $y, string $text, float $size, float $max, string $align = 'left', string $color = '0 0 0' ): void {
-        if ( '' === $text ) {
-            return;
-        }
-        $hex   = '';
-        $units = 0;
-        foreach ( mb_str_split( $text ) as $character ) {
-            if ( ! isset( $this->glyphs[ $character ] ) ) {
-                $character = substr( remove_accents( $character ), 0, 1 );
-                $character = isset( $this->glyphs[ $character ] ) ? $character : ' ';
-            }
-            $this->used[ $character ] ??= count( $this->used ) + 1;
-            $hex   .= sprintf( '%02X', $this->used[ $character ] );
-            $units += $this->glyphs[ $character ][0];
-        }
-        $em    = $size * 25.4 / 72; // Points to millimetres.
-        $width = $units / 1000 * $em;
-        if ( $width > $max ) {
-            $em   *= $max / $width;
-            $width = $max;
-        }
-        $x -= 'right' === $align ? $width : ( 'center' === $align ? $width / 2 : 0 );
-
-        $this->out .= $color . ' rg BT /F1 ' . self::n( $em ) . ' Tf ' . self::n( $x, $this->y( $y ) ) . ' Td <' . $hex . "> Tj ET\n";
-    }
-
     private function barcode( float $x, float $y, string $text ): void {
         $this->out .= "0 0 0 rg\n";
         foreach ( Pdf417::rows( $text ) as $r => $bits ) {
@@ -315,58 +314,4 @@ class PaymentSlip {
         $this->out .= "f\n";
     }
 
-    private function document( string $title ): string {
-        $scale   = 72 / 25.4;
-        $objects = [
-            1 => '<< /Type /Catalog /Pages 2 0 R >>',
-            2 => '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-            3 => '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' . self::n( self::PAGE_WIDTH * $scale, self::PAGE_HEIGHT * $scale ) . '] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
-            4 => self::stream( self::n( $scale, 0, 0, $scale, 0, 0 ) . " cm\n" . $this->out ),
-        ];
-
-        // The letters travel inside the file, so č and ć look the same on every phone.
-        $count  = count( $this->used );
-        $procs  = '';
-        $names  = '';
-        $widths = [];
-        $map    = '';
-        $next   = 8;
-        foreach ( $this->used as $character => $code ) {
-            $character        = (string) $character;
-            [ $width, $path ] = $this->glyphs[ $character ];
-            $objects[ $next ] = self::stream( "$width 0 -200 -400 1400 1200 d1\n" . ( '' === $path ? '' : "$path f" ) );
-            $procs           .= "/g$code $next 0 R ";
-            $names           .= "/g$code ";
-            $widths[]         = $width;
-            $map             .= sprintf( "<%02X> <%s>\n", $code, strtoupper( bin2hex( mb_convert_encoding( $character, 'UTF-16BE', 'UTF-8' ) ) ) );
-            ++$next;
-        }
-        $objects[5] = '<< /Type /Font /Subtype /Type3 /FontBBox [-200 -400 1400 1200] /FontMatrix [0.001 0 0 0.001 0 0] /Resources << >>'
-            . " /FirstChar 1 /LastChar $count /Widths [" . implode( ' ', $widths ) . "] /CharProcs << $procs>> /Encoding << /Type /Encoding /Differences [1 $names] >> /ToUnicode 6 0 R >>";
-
-        $blocks = '';
-        foreach ( array_chunk( explode( "\n", trim( $map ) ), 100 ) as $lines ) {
-            $blocks .= count( $lines ) . " beginbfchar\n" . implode( "\n", $lines ) . "\nendbfchar\n";
-        }
-        $objects[6] = self::stream( "/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /SC def /CMapType 2 def\n1 begincodespacerange <00> <FF> endcodespacerange\n{$blocks}endcmap end end" );
-        $objects[7] = '<< /Title <FEFF' . strtoupper( bin2hex( mb_convert_encoding( $title, 'UTF-16BE', 'UTF-8' ) ) ) . '> >>';
-        ksort( $objects );
-
-        $pdf     = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
-        $offsets = '';
-        foreach ( $objects as $number => $body ) {
-            $offsets .= sprintf( "%010d 00000 n \n", strlen( $pdf ) );
-            $pdf     .= "$number 0 obj\n$body\nendobj\n";
-        }
-        $size = count( $objects ) + 1;
-
-        return $pdf . "xref\n0 $size\n0000000000 65535 f \n$offsets" . "trailer\n<< /Size $size /Root 1 0 R /Info 7 0 R >>\nstartxref\n" . strlen( $pdf ) . "\n%%EOF\n";
-    }
-
-    private static function stream( string $body ): string {
-        $packed = function_exists( 'gzcompress' ) ? gzcompress( $body ) : false;
-        return false === $packed
-            ? '<< /Length ' . strlen( $body ) . " >>\nstream\n$body\nendstream"
-            : '<< /Filter /FlateDecode /Length ' . strlen( $packed ) . " >>\nstream\n$packed\nendstream";
-    }
 }

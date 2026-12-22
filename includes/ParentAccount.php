@@ -137,6 +137,9 @@ class ParentAccount {
             'city'        => (string) get_post_meta( $member_id, '_swimclma_city', true ),
             'catalogue'   => self::page_with( 'swimclma_equipment_catalog' ),
             'slips'       => PaymentSlip::is_ready(),
+            'results'     => SwimmerProfile::data( $member_id ),
+            'profile_url' => SwimmerProfile::url( $member_id ),
+            'enrolment'   => ClubFees::enrolment_due( $member_id, Season::active() ) ? [ 'season' => Season::active(), 'amount' => ClubFees::enrolment_amount() ] : null,
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a flag set by our own redirect.
             'saved'       => isset( $_GET['swimclma_saved'] ),
             'heading'     => in_array( $atts['heading'], [ 'p', 'h1', 'h2' ], true ) ? $atts['heading'] : 'p',

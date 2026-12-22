@@ -66,6 +66,47 @@
         ?>
     </p>
 
+    <?php
+    $enrol_amount = \SwimClub\ClubFees::enrolment_amount();
+    if ( $enrol_amount > 0 ) :
+        $enrol_season = \SwimClub\Season::active();
+        $enrol        = \SwimClub\ClubFees::enrolment( $member_id, $enrol_season );
+        $enrol_url    = static fn( string $action, array $args = [] ): string => wp_nonce_url(
+            add_query_arg( array_merge( [ 'action' => $action, 'member_id' => $member_id, 'season' => $enrol_season ], $args ), admin_url( 'admin-post.php' ) ),
+            'swimclma_enrolment_' . $member_id
+        );
+        ?>
+        <div class="sc-enrolment" style="max-width:1080px;margin:0 0 18px;padding:10px 14px;background:#fff;border:1px solid #c3c4c7;border-left:4px solid <?php echo 'pending' === $enrol['status'] ? '#dba617' : '#00a32a'; ?>;">
+            <?php if ( isset( $_GET['enrolment_sent'] ) ) : ?>
+                <p style="margin:0 0 6px;color:#00a32a;"><?php esc_html_e( 'The enrolment fee slip was sent.', 'swim-club-manager' ); ?></p>
+            <?php endif; ?>
+            <strong>
+                <?php
+                /* translators: 1: season, 2: amount */
+                echo esc_html( sprintf( __( 'Enrolment fee %1$s: %2$s', 'swim-club-manager' ), str_replace( '-', '/', $enrol_season ), number_format_i18n( $enrol_amount, 2 ) . ' €' ) );
+                ?>
+            </strong>
+            <span class="sc-badge <?php echo esc_attr( $fee_status_badge[ $enrol['status'] ] ?? '' ); ?>" style="margin-left:6px;"><?php echo esc_html( $fee_status_labels[ $enrol['status'] ] ?? $enrol['status'] ); ?></span>
+            <?php if ( 'paid' === $enrol['status'] && $enrol['paid_date'] ) : ?>
+                <span style="color:#50575e;"> · <?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $enrol['paid_date'] ) ) ); ?></span>
+            <?php endif; ?>
+            <?php if ( $can_manage_members ) : ?>
+                <span style="margin-left:12px;">
+                    <?php if ( 'pending' === $enrol['status'] ) : ?>
+                        <?php if ( $slips_ready ) : ?>
+                            <a target="_blank" rel="noopener" href="<?php echo esc_url( $enrol_url( 'swimclma_enrolment_pdf' ) ); ?>"><?php esc_html_e( 'Open slip', 'swim-club-manager' ); ?></a> |
+                            <a href="<?php echo esc_url( $enrol_url( 'swimclma_enrolment_send' ) ); ?>"><?php esc_html_e( 'Send slip', 'swim-club-manager' ); ?></a> |
+                        <?php endif; ?>
+                        <a href="<?php echo esc_url( $enrol_url( 'swimclma_enrolment_status', [ 'status' => 'paid' ] ) ); ?>"><?php esc_html_e( 'Mark as paid', 'swim-club-manager' ); ?></a> |
+                        <a href="<?php echo esc_url( $enrol_url( 'swimclma_enrolment_status', [ 'status' => 'waived' ] ) ); ?>"><?php esc_html_e( 'Waive', 'swim-club-manager' ); ?></a>
+                    <?php else : ?>
+                        <a href="<?php echo esc_url( $enrol_url( 'swimclma_enrolment_status', [ 'status' => 'pending' ] ) ); ?>"><?php esc_html_e( 'Mark as not paid', 'swim-club-manager' ); ?></a>
+                    <?php endif; ?>
+                </span>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+
     <?php if ( $membership_fees ) : ?>
         <table class="wp-list-table widefat fixed striped" style="max-width:1080px;">
             <thead>

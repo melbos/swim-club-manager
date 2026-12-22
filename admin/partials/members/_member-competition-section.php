@@ -26,6 +26,11 @@
         <?php esc_html_e( 'Consent to apply to a competition obligates the member to pay the entry fee (reduced when the club co-funds the meet).', 'swim-club-manager' ); ?>
     </p>
 
+    <?php if ( isset( $_GET['entry_slip_sent'] ) ) : ?>
+        <div class="notice notice-success is-dismissible">
+            <p><?php esc_html_e( 'The payment slip was sent.', 'swim-club-manager' ); ?></p>
+        </div>
+    <?php endif; ?>
     <?php if ( isset( $_GET['entry_saved'] ) ) : ?>
         <div class="notice notice-success is-dismissible">
             <p><?php esc_html_e( 'Competition entry saved.', 'swim-club-manager' ); ?></p>
@@ -196,6 +201,14 @@
                                 <?php esc_html_e( 'Edit', 'swim-club-manager' ); ?>
                             </a>
                             |
+                            <?php if ( \SwimClub\ClubFees::entry_due( $entry ) ) :
+                                $slip_args = [ 'member_id' => $member_id, 'id' => $entry['id'] ];
+                                ?>
+                                <a target="_blank" rel="noopener" href="<?php echo esc_url( wp_nonce_url( add_query_arg( [ 'action' => 'swimclma_entry_slip_pdf' ] + $slip_args, admin_url( 'admin-post.php' ) ), 'swimclma_entry_slip_' . $member_id ) ); ?>"><?php esc_html_e( 'Slip', 'swim-club-manager' ); ?></a>
+                                |
+                                <a href="<?php echo esc_url( wp_nonce_url( add_query_arg( [ 'action' => 'swimclma_entry_slip_send' ] + $slip_args, admin_url( 'admin-post.php' ) ), 'swimclma_entry_slip_' . $member_id ) ); ?>"><?php esc_html_e( 'Send slip', 'swim-club-manager' ); ?></a>
+                                |
+                            <?php endif; ?>
                             <a href="<?php echo esc_url( $del_entry_url ); ?>"
                                class="sc-delete-confirm" style="color:#b32d2e;"
                                data-confirm="<?php esc_attr_e( 'Remove this competition entry?', 'swim-club-manager' ); ?>">

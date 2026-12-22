@@ -331,6 +331,14 @@ if ( $has_groups && $has_members ) {
                             'desc' => __( 'One member\'s personal-best times, grouped by pool length, year and discipline.', 'swim-club-manager' ),
                         ],
                         [
+                            'code' => '[swimclma_competitors]',
+                            'desc' => __( 'The club\'s competitors by group, each linking to their own page. Only swimmers whose family allows the public list are shown.', 'swim-club-manager' ),
+                        ],
+                        [
+                            'code' => '[swimclma_swimmer_profile]',
+                            'desc' => __( 'One competitor\'s page: personal bests with World Aquatics points and the gap to the norms, progress by season and recent competitions. Put it on its own page; the competitors list links to it.', 'swim-club-manager' ),
+                        ],
+                        [
                             'code' => '[swimclma_registration]',
                             'desc' => __( 'Membership registration form. New registrations appear in Members as Pending.', 'swim-club-manager' ),
                         ],

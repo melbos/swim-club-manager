@@ -4,7 +4,7 @@ Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.5.0
+Stable tag:         1.6.0
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,8 +19,9 @@ It is made for small and medium clubs where the same few people coach, collect t
 = What saves you the most time =
 
 * **Payment slips that send themselves.** At the start of the month every active member gets a Croatian payment slip (HUB 3A) by email. Parents scan the barcode with their banking app and pay. The club gets a short report, with the names of anyone who was missed.
-* **Results without typing.** Upload the result file of a meet, as SPLASH Meet Manager (LENEX) or Hy-Tek Meet Manager (SDIF) exports it, and your swimmers' times are added after you check them. Croatian clubs can also fetch a swimmer's results from the database of the Croatian Swimming Federation in one click. Personal bests by year and by pool length are put together for you.
+* **Results without typing.** Upload the result file of a meet, as SPLASH Meet Manager (LENEX) or Hy-Tek Meet Manager (SDIF) exports it, and your swimmers' times are added after you check them. Croatian clubs can also fetch results from the database of the Croatian Swimming Federation, in one click or every day by themselves. Personal bests by year and by pool length are put together for you.
 * **Parents find the answers themselves.** With their own account they see their child's fees with payment slips, the next training, attendance and competition entries, and answer "coming" or "not coming" to a competition.
+* **How far to the norm.** Enter the season's qualifying times, or just the points of a points standard, and next to each personal best competitors and parents see how much is left. Times for points standards are worked out from the World Aquatics base times.
 * **Attendance in a minute.** The dashboard lists today's trainings. Open one, mark who is present, absent or excused, and save.
 
 = Everything in one place =
@@ -29,9 +30,10 @@ It is made for small and medium clubs where the same few people coach, collect t
 * **Import.** Bring in the list you already have from Excel, or paste it from Word. You see what will be added before anything is saved, and members who are already in are skipped.
 * **Fees.** See at a glance whose fee for the month is paid, pending or waived, with lower fees for a second and third child.
 * **Groups and schedules.** Days, times, pool, coach and number of places. Change it once, and the website shows it straight away.
-* **Competitions.** The season's calendar, entries, parents' consents and entry fees. You can also type in the times yourself, relays included.
+* **Competitions.** The season's calendar, entries, parents' consents and entry fees, with payment slips for the entry fee. You can also type in the times yourself, relays included.
+* **Swimmer pages.** Every competitor can have a page on the website with personal bests, World Aquatics points, progress by season and recent competitions, if the family agrees.
 * **Club equipment.** Show T-shirts, caps and goggles with prices and sizes. Parents order for their own child, and you follow every order until it is delivered.
-* **Online registration.** Parents fill in a form on your website. You review it before the child becomes a member.
+* **Online registration.** Parents fill in a form on your website. You review it before the child becomes a member, and on approval the parent gets the membership application form as a PDF, with the enrolment fee slip.
 * **Seasons.** Groups, fees, attendance and competitions are kept by season, and the new season starts by itself on 1 September.
 
 = Everyone sees what they need =
@@ -61,7 +63,9 @@ Put any of these on a page. The Dashboard has the same list, ready to copy.
 * `[swimclma_competition_calendar]` — competitions of the season
 * `[swimclma_equipment_catalog]` — club equipment, with ordering for logged-in parents
 * `[swimclma_registration]` — registration form for new members, in four steps
-* `[swimclma_parent_account]` — the parent account: fees and payment slips, next training, attendance, competition answers and consents
+* `[swimclma_parent_account]` — the parent account: fees and payment slips, next training, attendance, results and norms, competition answers and consents
+* `[swimclma_competitors]` — the club's competitors by group, each linking to their own page
+* `[swimclma_swimmer_profile]` — one competitor's page with personal bests, points, norms and progress
 * `[swimclma_contact_form]` — contact form that emails the club
 * `[swimclma_event_form event="…" options="…|…"]` — entry form for a club event
 * `[swimclma_groups_schedule layout="week"]` — the club's week, one column per day
@@ -113,7 +117,7 @@ The slip is made on your own website. Emails go out the way your website sends a
 
 = Where do the official results come from? =
 
-From [croswimspace.org](https://croswimspace.org/), the public results database of the Croatian Swimming Federation. The plugin is not made or endorsed by the Federation. Results are fetched only when staff press the button, one swimmer at a time.
+From [croswimspace.org](https://croswimspace.org/), the public results database of the Croatian Swimming Federation. The plugin is not made or endorsed by the Federation. Results are fetched when staff press the button, or once a day if you switch that on in Settings → Results and Norms.
 
 = What happens when a new season starts? =
 
@@ -146,11 +150,21 @@ On 1 September the plugin switches to the new season by itself. Records from ear
 
 The plugin can fetch a swimmer's results from [croswimspace.org](https://croswimspace.org/), the public results database of the Croatian Swimming Federation (Hrvatski plivački savez). This is optional and useful only to clubs in Croatia.
 
-Nothing is sent until a staff member presses **Fetch results** or **Refresh results** on a member's Results tab. The first time, the member's first and last name are sent to find the swimmer; after that, only the swimmer's code in that database. The request comes from your server, so the service also sees its IP address. The fetched results are stored on your site until you press **Remove fetched results** or delete the member.
+Nothing is sent until a staff member presses **Fetch results** or **Refresh results** on a member's Results tab, or switches on **Update competitors' results from croswimspace.org every day** in Settings → Results and Norms (off by default). With that on, the plugin checks up to 12 active competitors a day. For a competitor who is not linked yet, the first and last name are sent to find the swimmer, and the swimmer is linked only when exactly one result has the same name and year of birth. After that, only the swimmer's code in that database is sent. The request comes from your server, so the service also sees its IP address. The fetched results are stored on your site until you press **Remove fetched results** or delete the member.
 
 The service publishes no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
 
 == Changelog ==
+
+= 1.6.0 =
+* New: competitors' results can be updated from croswimspace.org every day by themselves (Settings → Results and Norms, off by default). A competitor not linked yet is linked when exactly one swimmer has the same name and year of birth
+* New: `[swimclma_competitors]` and `[swimclma_swimmer_profile]` — a page for every competitor with personal bests, World Aquatics points, progress by season and recent competitions. Only swimmers whose family allows the public list are shown, with the year of birth and no photo
+* New: norms. Enter qualifying times, or a points standard such as "all events; 420 points", and the time for every event is worked out from the World Aquatics base times. Next to each personal best it shows how much is left to the nearest norm
+* New: members have a gender, used for the points and for norms
+* New: the parent account shows results, personal bests and the norms, with a link to the public swimmer page
+* New: on approval of a registration the parent gets the membership application form as a PDF, filled in with the child's data, and the enrolment fee slip. The declaration text is set in Settings
+* New: enrolment fee with its own payment slip, sent to one member or to all; entry fee slips for competitions, sent to everyone entered with one click or opened by the parent
+* Payment slips and the application form share one PDF writer
 
 = 1.5.0 =
 * New: `[swimclma_parent_account]` — parents see their child's fees with payment slips, the next training, attendance this season and by month, answer "coming" or "not coming" to competitions the coach proposed, and change consents and contact details. A parent with several children switches between them. Parents go to this page after signing in, without the admin bar

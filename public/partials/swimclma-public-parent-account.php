@@ -176,6 +176,20 @@ function swim_club_manager_render_parent_account( array $v ): void {
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
+
+            <?php if ( $v['results']['bests'] ) : ?>
+                <h2 class="sc-acc-title"><?php esc_html_e( 'Results and personal bests', 'swim-club-manager' ); ?></h2>
+                <?php \SwimClub\SwimmerProfile::bests_table( $member_id, $v['results']['bests'] ); ?>
+                <p class="sc-acc-muted">
+                    <?php
+                    /* translators: 1: number of competitions this season, 2: number of races */
+                    echo esc_html( sprintf( __( 'This season: %1$d competitions. Races in total: %2$d.', 'swim-club-manager' ), $v['results']['season_meets'], $v['results']['starts'] ) );
+                    ?>
+                    <?php if ( $v['profile_url'] ) : ?>
+                        <a href="<?php echo esc_url( $v['profile_url'] ); ?>"><?php esc_html_e( 'Public swimmer page →', 'swim-club-manager' ); ?></a>
+                    <?php endif; ?>
+                </p>
+            <?php endif; ?>
         </div>
 
         <aside class="sc-acc-side">
@@ -197,6 +211,16 @@ function swim_club_manager_render_parent_account( array $v ): void {
                                 ?>
                             </p>
                         <?php endif; ?>
+                        <?php if ( \SwimClub\ClubFees::entry_due( $entry ) && 1 === $entry['consent'] ) : ?>
+                            <p>
+                                <a href="<?php echo esc_url( wp_nonce_url( add_query_arg( [ 'action' => 'swimclma_entry_slip_pdf', 'member_id' => $member_id, 'id' => $entry['id'] ], $post_url ), 'swimclma_entry_slip_' . $member_id ) ); ?>">
+                                    <?php
+                                    /* translators: %s: amount */
+                                    echo esc_html( sprintf( __( 'Entry fee payment slip (%s)', 'swim-club-manager' ), $money( $entry['fee_amount'] ) ) );
+                                    ?>
+                                </a>
+                            </p>
+                        <?php endif; ?>
                         <form method="post" action="<?php echo esc_url( $post_url ); ?>" class="sc-acc-answer">
                             <input type="hidden" name="action" value="swimclma_entry_answer">
                             <input type="hidden" name="member_id" value="<?php echo esc_attr( (string) $member_id ); ?>">
@@ -210,6 +234,24 @@ function swim_club_manager_render_parent_account( array $v ): void {
                         </form>
                     </div>
                 <?php endforeach; ?>
+            </div>
+
+            <div class="sc-acc-box">
+                <h2 class="sc-acc-box__title"><?php esc_html_e( 'Documents', 'swim-club-manager' ); ?></h2>
+                <?php if ( $v['enrolment'] ) : ?>
+                    <p>
+                        <a class="button wp-element-button" href="<?php echo esc_url( wp_nonce_url( add_query_arg( [ 'action' => 'swimclma_enrolment_pdf', 'member_id' => $member_id, 'season' => $v['enrolment']['season'] ], $post_url ), 'swimclma_enrolment_' . $member_id ) ); ?>">
+                            <?php
+                            /* translators: %s: amount */
+                            echo esc_html( sprintf( __( 'Enrolment fee payment slip (%s)', 'swim-club-manager' ), $money( $v['enrolment']['amount'] ) ) );
+                            ?>
+                        </a>
+                    </p>
+                <?php endif; ?>
+                <p>
+                    <a href="<?php echo esc_url( wp_nonce_url( add_query_arg( [ 'action' => 'swimclma_application_pdf', 'member_id' => $member_id ], $post_url ), 'swimclma_application_' . $member_id ) ); ?>"><?php esc_html_e( 'Membership application form (PDF) →', 'swim-club-manager' ); ?></a>
+                </p>
+                <p class="sc-acc-muted"><?php esc_html_e( 'Filled in with your child\'s details, to print and sign.', 'swim-club-manager' ); ?></p>
             </div>
 
             <?php if ( $v['catalogue'] ) : ?>
