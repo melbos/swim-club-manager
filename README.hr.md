@@ -35,7 +35,8 @@ Današnji treninzi čekaju na nadzornoj ploči. Otvorite trening, označite tko 
 ## Još u dodatku
 
 - **Grupe i raspored:** dani, vrijeme, bazen, trener i slobodna mjesta. Promjena se odmah vidi na web stranici.
-- **Natjecanja:** kalendar sezone, prijave, suglasnosti roditelja i kotizacije.
+- **Natjecanja:** kalendar sezone, prijave, suglasnosti roditelja i kotizacije. Natjecanja iz kalendara Hrvatskog plivačkog saveza dodajete jednim klikom.
+- **Norme:** uz svaki osobni rekord piše koliko još nedostaje do norme.
 - **Klupska oprema:** katalog s cijenama i veličinama. Roditelj naručuje za svoje dijete, a klub prati narudžbu do isporuke.
 - **Uvoz popisa:** postojeći popis članova unesete iz Excela ili ga zalijepite iz Worda. Prije spremanja vidite tko će biti dodan.
 - **Upis preko weba:** roditelj ispuni obrazac, a klub ga pregleda prije nego što dijete postane član.
