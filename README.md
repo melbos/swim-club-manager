@@ -1,6 +1,6 @@
 # 🏊 Swim Club Manager
 
-**Run your swimming club from the website you already have.** Free, for WordPress. 🇭🇷 **[Opis na hrvatskom, sa slikama](README.hr.md)**
+**Run your swimming club.** Free, for WordPress. 🇭🇷 **[Opis na hrvatskom, sa slikama](README.hr.md)**
 
 [![Version](https://img.shields.io/badge/version-1.4.0-2e7d32?style=flat-square)](README.txt)
 [![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-75D368?style=flat-square)](https://wordpress.org)
