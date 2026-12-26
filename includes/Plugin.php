@@ -48,6 +48,7 @@ final class Plugin {
         $member_import       = new Admin\Controllers\MemberImportController();
         $payment_slips       = new Admin\Controllers\PaymentSlipController();
         $club_fees           = new Admin\Controllers\ClubFeeController();
+        $federation          = new Admin\Controllers\FederationCalendarController();
 
         add_action( 'admin_init', static function () {
             $role         = get_role( 'administrator' );
@@ -142,6 +143,8 @@ final class Plugin {
         add_action( 'admin_post_swimclma_delete_competition_entry', [ $competition_entries, 'delete' ] );
         add_action( 'admin_post_swimclma_croswim_fetch',          [ $croswim, 'fetch' ] );
         add_action( 'admin_post_swimclma_croswim_forget',         [ $croswim, 'forget' ] );
+        add_action( 'admin_post_swimclma_federation_fetch',       [ $federation, 'fetch' ] );
+        add_action( 'admin_post_swimclma_federation_add',         [ $federation, 'add' ] );
         add_action( 'admin_post_swimclma_results_read',           [ $results_import, 'read' ] );
         add_action( 'admin_post_swimclma_results_run',            [ $results_import, 'run' ] );
         add_action( 'admin_post_swimclma_results_cancel',         [ $results_import, 'cancel' ] );

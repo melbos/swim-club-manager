@@ -4,7 +4,7 @@ Tags:               swimming, sports club, members, attendance, membership
 Requires at least:  6.4
 Tested up to:       7.2
 Requires PHP:       8.1
-Stable tag:         1.6.0
+Stable tag:         1.7.0
 License:            GPL-2.0-or-later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,9 +152,16 @@ The plugin can fetch a swimmer's results from [croswimspace.org](https://croswim
 
 Nothing is sent until a staff member presses **Fetch results** or **Refresh results** on a member's Results tab, or switches on **Update competitors' results from croswimspace.org every day** in Settings → Results and Norms (off by default). With that on, the plugin checks up to 12 active competitors a day. For a competitor who is not linked yet, the first and last name are sent to find the swimmer, and the swimmer is linked only when exactly one result has the same name and year of birth. After that, only the swimmer's code in that database is sent. The request comes from your server, so the service also sees its IP address. The fetched results are stored on your site until you press **Remove fetched results** or delete the member.
 
-The service publishes no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
+The plugin can also fetch the federation's competition calendar from [croswim.org](https://www.croswim.org/), the federation's website. This happens only when a staff member presses **Fetch the calendar** or **Fetch again** in Competitions → Federation calendar. Only the year is sent, nothing about the club or its members. The links to the rules of a competition lead to PDF files on croswimspace.org.
+
+The services publish no separate terms of use or privacy policy. Swimmers who do not want their results published there can write to the address given on its pages; contact details: [hrvatski-plivacki-savez.hr/kontakt](https://hrvatski-plivacki-savez.hr/kontakt).
 
 == Changelog ==
+
+= 1.7.0 =
+* New: Competitions → Federation calendar (Croatian sites). Fetch the competitions of the Croatian Swimming Federation and add the ones your club enters with one click: name, dates, pool, type and age categories are filled in. The same competition can't be added twice
+* Norms: a medley written without "m", such as "200 medley", is read too
+* Norms: when the member's gender is missing, staff and the member's own parent see why there is no norm
 
 = 1.6.0 =
 * New: competitors' results can be updated from croswimspace.org every day by themselves (Settings → Results and Norms, off by default). A competitor not linked yet is linked when exactly one swimmer has the same name and year of birth

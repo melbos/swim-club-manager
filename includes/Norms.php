@@ -134,7 +134,8 @@ class Norms {
         if ( isset( Disciplines::all()[ $value ] ) ) {
             return $value;
         }
-        if ( ! preg_match( '/^(\d+)\s*m?\s*(.+)$/u', $value, $m ) ) {
+        // The "m" for metres is optional, and must not eat the first letter of "mješovito" or "medley".
+        if ( ! preg_match( '/^(\d+)\s*(?:m(?!j|ed))?\s*(.+)$/u', $value, $m ) ) {
             return '';
         }
         $words = trim( $m[2] );

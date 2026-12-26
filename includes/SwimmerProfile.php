@@ -241,14 +241,44 @@ class SwimmerProfile {
         return (string) ob_get_clean();
     }
 
+    /** Whether a norm exists for this event, but can't be picked because the member's gender is not entered. */
+    private static function needs_gender( int $member_id, string $event, string $pool ): bool {
+        if ( '' !== (string) get_post_meta( $member_id, '_swimclma_gender', true ) ) {
+            return false;
+        }
+        $born = (int) substr( (string) get_post_meta( $member_id, '_swimclma_date_of_birth', true ), 0, 4 );
+        foreach ( Norms::all() as $n ) {
+            if ( $n['pool'] !== $pool || $born < $n['from'] || $born > $n['to'] ) {
+                continue;
+            }
+            if ( empty( $n['points'] ) ? $n['event'] === $event : isset( Norms::base_times()[ $pool ]['f'][ $event ] ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** What to say in place of a norm when the gender is missing: only to staff and the member's own parent. */
+    private static function gender_note( int $member_id ): string {
+        if ( current_user_can( Capabilities::CAP_MANAGE_MEMBERS ) ) {
+            return __( 'Enter the gender to show the norm.', 'swim-club-manager' );
+        }
+        $user_id = get_current_user_id();
+        if ( $user_id && $user_id === (int) get_post_meta( $member_id, '_swimclma_linked_user_id', true ) ) {
+            return __( 'The norm will show once the club enters the gender.', 'swim-club-manager' );
+        }
+        return '';
+    }
+
     /** @param array<int, array<string,mixed>> $bests */
     public static function bests_table( int $member_id, array $bests ): void {
         if ( ! $bests ) {
             echo '<p class="sc-sw-note">' . esc_html__( 'No results yet.', 'swim-club-manager' ) . '</p>';
             return;
         }
-        $with_norms = (bool) Norms::all();
-        $gender     = (string) get_post_meta( $member_id, '_swimclma_gender', true );
+        $with_norms  = (bool) Norms::all();
+        $gender      = (string) get_post_meta( $member_id, '_swimclma_gender', true );
+        $gender_note = $with_norms && ! $gender ? self::gender_note( $member_id ) : '';
         ?>
         <div class="sc-sw-table-wrap">
             <table class="sc-sw-table">
@@ -280,7 +310,9 @@ class SwimmerProfile {
                                 $norm = null !== $best['seconds'] ? Norms::status( $member_id, $best['slug'], $best['pool'], (float) $best['seconds'] ) : null;
                                 ?>
                                 <td class="sc-sw-norm">
-                                    <?php if ( ! $norm ) : ?>
+                                    <?php if ( ! $norm && $gender_note && null !== $best['seconds'] && self::needs_gender( $member_id, $best['slug'], $best['pool'] ) ) : ?>
+                                        <small><?php echo esc_html( $gender_note ); ?></small>
+                                    <?php elseif ( ! $norm ) : ?>
                                         <span class="sc-sw-dash">—</span>
                                     <?php elseif ( $norm['met'] ) : ?>
                                         <span class="sc-sw-pill sc-sw-pill--ok">✓ <?php echo esc_html( $norm['name'] ); ?></span>
