@@ -181,23 +181,6 @@ class Norms {
         return $found;
     }
 
-    /** Whether a norm exists for this event, but can't be picked because the member's gender is not entered. */
-    public static function needs_gender( int $member_id, string $event, string $pool ): bool {
-        if ( '' !== (string) get_post_meta( $member_id, '_swimclma_gender', true ) ) {
-            return false;
-        }
-        $born = (int) substr( (string) get_post_meta( $member_id, '_swimclma_date_of_birth', true ), 0, 4 );
-        foreach ( self::all() as $n ) {
-            if ( $n['pool'] !== $pool || $born < $n['from'] || $born > $n['to'] ) {
-                continue;
-            }
-            if ( empty( $n['points'] ) ? $n['event'] === $event : isset( self::base_times()[ $pool ]['f'][ $event ] ) ) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     /** @return array<string, array<string, array<string,float>>> */
     public static function base_times(): array {
         static $base = null;

@@ -241,6 +241,23 @@ class SwimmerProfile {
         return (string) ob_get_clean();
     }
 
+    /** Whether a norm exists for this event, but can't be picked because the member's gender is not entered. */
+    private static function needs_gender( int $member_id, string $event, string $pool ): bool {
+        if ( '' !== (string) get_post_meta( $member_id, '_swimclma_gender', true ) ) {
+            return false;
+        }
+        $born = (int) substr( (string) get_post_meta( $member_id, '_swimclma_date_of_birth', true ), 0, 4 );
+        foreach ( Norms::all() as $n ) {
+            if ( $n['pool'] !== $pool || $born < $n['from'] || $born > $n['to'] ) {
+                continue;
+            }
+            if ( empty( $n['points'] ) ? $n['event'] === $event : isset( Norms::base_times()[ $pool ]['f'][ $event ] ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** What to say in place of a norm when the gender is missing: only to staff and the member's own parent. */
     private static function gender_note( int $member_id ): string {
         if ( current_user_can( Capabilities::CAP_MANAGE_MEMBERS ) ) {
@@ -293,7 +310,7 @@ class SwimmerProfile {
                                 $norm = null !== $best['seconds'] ? Norms::status( $member_id, $best['slug'], $best['pool'], (float) $best['seconds'] ) : null;
                                 ?>
                                 <td class="sc-sw-norm">
-                                    <?php if ( ! $norm && $gender_note && null !== $best['seconds'] && Norms::needs_gender( $member_id, $best['slug'], $best['pool'] ) ) : ?>
+                                    <?php if ( ! $norm && $gender_note && null !== $best['seconds'] && self::needs_gender( $member_id, $best['slug'], $best['pool'] ) ) : ?>
                                         <small><?php echo esc_html( $gender_note ); ?></small>
                                     <?php elseif ( ! $norm ) : ?>
                                         <span class="sc-sw-dash">—</span>

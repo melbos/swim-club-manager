@@ -59,7 +59,7 @@ msgstr "Vrijeme radnim danom"
 
 #: admin/Admin.php:64
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:192
-#: includes/SwimmerProfile.php:270
+#: includes/SwimmerProfile.php:287
 #: public/partials/swimclma-public-member-results.php:204
 msgid "Time"
 msgstr "Vrijeme"
@@ -167,6 +167,8 @@ msgstr "Nadzorna ploča"
 #: admin/Controllers/EquipmentOrderController.php:54
 #: admin/Controllers/EquipmentOrderController.php:75
 #: admin/Controllers/EquipmentOrderController.php:78
+#: admin/Controllers/FederationCalendarController.php:24
+#: admin/Controllers/FederationCalendarController.php:36
 #: admin/Controllers/GroupController.php:16
 #: admin/Controllers/MemberController.php:16
 #: admin/Controllers/MemberImportController.php:33
@@ -406,11 +408,12 @@ msgid "— Select group —"
 msgstr "— Odaberite grupu —"
 
 #: admin/partials/attendance/swimclma-admin-attendance-log.php:90
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:537
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:547
+#: admin/partials/competitions/_federation-calendar.php:85
 #: admin/partials/members/_member-attendance-section.php:89
 #: admin/partials/members/_member-equipment-section.php:71
 #: admin/partials/orders/swimclma-admin-orders.php:124
-#: includes/SwimmerProfile.php:275
+#: includes/SwimmerProfile.php:292
 #: public/partials/swimclma-public-competition-calendar.php:44
 #: public/partials/swimclma-public-competition-calendar.php:87
 #: public/partials/swimclma-public-competition-list.php:99
@@ -563,36 +566,37 @@ msgid "Mandatory meet"
 msgstr "Obavezno natjecanje"
 
 #: admin/partials/competitions/swimclma-admin-competitions-calendar.php:117
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:179
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:361
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:189
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:371
 #: includes/PostTypes/Competition.php:134
 msgid "Add Competition"
 msgstr "Dodaj natjecanje"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:121
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:126
 #: admin/partials/competitions/_results-import.php:148
 msgid "Import results"
 msgstr "Uvoz rezultata"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:138
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:148
 msgid "Competition saved successfully."
 msgstr "Natjecanje je spremljeno."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:144
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:154
 msgid "Competition deleted."
 msgstr "Natjecanje je izbrisano."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:178
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:188
 #: includes/PostTypes/Competition.php:136
 msgid "Edit Competition"
 msgstr "Uredi natjecanje"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:190
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:200
 msgid "Competition Information"
 msgstr "Podaci o natjecanju"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:195
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:538
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:205
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:548
+#: admin/partials/competitions/_federation-calendar.php:86
 #: admin/partials/equipment/swimclma-admin-equipment.php:150
 #: admin/partials/equipment/swimclma-admin-equipment.php:471
 #: admin/partials/members/_member-list.php:207
@@ -601,8 +605,8 @@ msgstr "Podaci o natjecanju"
 msgid "Name"
 msgstr "Naziv"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:206
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:542
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:216
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:552
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:144
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:455
 #: admin/partials/members/_member-fee-section.php:114
@@ -611,7 +615,7 @@ msgstr "Naziv"
 msgid "Season"
 msgstr "Sezona"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:209
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:219
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:147
 #: admin/partials/members/_member-form.php:383
 #: admin/partials/members/_member-form.php:432
@@ -619,14 +623,14 @@ msgstr "Sezona"
 msgid "— None —"
 msgstr "— Ništa —"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:220
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:540
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:230
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:550
 #: public/partials/swimclma-public-competition-calendar.php:47
 #: public/partials/swimclma-public-competition-calendar.php:90
 msgid "Type"
 msgstr "Vrsta"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:223
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:233
 #: admin/partials/members/_member-competition-section.php:248
 #: admin/partials/members/_member-equipment-section.php:148
 #: public/partials/swimclma-public-equipment-catalog.php:132
@@ -634,62 +638,62 @@ msgstr "Vrsta"
 msgid "— Select —"
 msgstr "— Odaberite —"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:234
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:244
 #: admin/partials/members/_member-competition-section.php:265
 msgid "Pool Length"
 msgstr "Duljina bazena"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:237
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:247
 msgid "— Not specified —"
 msgstr "— Nije navedeno —"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:244
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:543
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:254
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:553
 #: public/partials/swimclma-public-competition-calendar.php:48
 #: public/partials/swimclma-public-competition-calendar.php:99
 msgid "Obligation"
 msgstr "Obaveznost"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:258
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:268
 msgid "Matches the club calendar legend: not obligatory, mandatory for all eligible competitors, or a mandatory meet co-funded by the club for qualifying results."
 msgstr "Odgovara legendi klupskog kalendara: nije obavezno, obavezno za sve natjecatelje s pravom nastupa ili obavezno natjecanje koje klub sufinancira za postignute rezultate."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:263
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:273
 #: includes/Taxonomies/Age_Category.php:50
 msgid "Age Categories"
 msgstr "Dobne kategorije"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:266
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:276
 msgid "No age categories defined yet."
 msgstr "Još nema dobnih kategorija."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:276
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:286
 msgid "Leave all unchecked if the competition is open to all categories."
 msgstr "Ako je natjecanje otvoreno za sve kategorije, ne označavajte nijednu."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:284
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:294
 msgid "Dates"
 msgstr "Datumi"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:287
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:297
 msgid "Start date"
 msgstr "Datum početka"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:294
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:304
 msgid "End date"
 msgstr "Datum završetka"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:298
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:308
 msgid "Leave blank or same as start for a single-day event."
 msgstr "Za jednodnevno natjecanje ostavite prazno ili upišite datum početka."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:304
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:314
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:291
 msgid "Details"
 msgstr "Detalji"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:307
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:539
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:317
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:549
 #: admin/partials/members/_member-form.php:217
 #: includes/ApplicationForm.php:107
 #: includes/MemberImport.php:63
@@ -702,38 +706,38 @@ msgstr "Detalji"
 msgid "City"
 msgstr "Grad"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:315
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:325
 msgid "Venue"
 msgstr "Mjesto održavanja"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:320
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:330
 msgid "e.g. Sports centre, Pool B"
 msgstr "npr. Sportski centar, bazen B"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:324
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:541
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:334
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:551
 #: public/partials/swimclma-public-competition-list.php:104
 msgid "Organizer"
 msgstr "Organizator"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:332
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:342
 msgid "Entry Fee — Full (EUR)"
 msgstr "Startnina — puna (EUR)"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:337
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:347
 msgid "What a member owes when they apply to this competition."
 msgstr "Iznos koji član plaća kad se prijavi na ovo natjecanje."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:341
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:351
 msgid "Entry Fee — Reduced (EUR)"
 msgstr "Startnina — umanjena (EUR)"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:346
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:356
 msgid "Used instead of the full fee when the obligation above is set to \"Mandatory meet — club co-funded\"."
 msgstr "Koristi se umjesto pune startnine kad je gore odabrano „Obavezno natjecanje — klub sufinancira”."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:350
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:545
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:360
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:555
 #: admin/partials/equipment/swimclma-admin-equipment.php:297
 #: admin/partials/equipment/swimclma-admin-equipment.php:479
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:313
@@ -747,15 +751,15 @@ msgstr "Koristi se umjesto pune startnine kad je gore odabrano „Obavezno natje
 msgid "Notes"
 msgstr "Napomene"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:354
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:364
 msgid "Use for non-standard eligibility rules (e.g. a birth-year cutoff from an external calendar) or any other remarks."
 msgstr "Za posebna pravila nastupa (npr. ograničenje godine rođenja iz vanjskog kalendara) ili druge napomene."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:361
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:371
 msgid "Update Competition"
 msgstr "Ažuriraj natjecanje"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:366
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:376
 #: admin/partials/equipment/swimclma-admin-equipment.php:312
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:328
 #: admin/partials/members/_member-form.php:450
@@ -763,27 +767,27 @@ msgstr "Ažuriraj natjecanje"
 msgid "Cancel"
 msgstr "Odustani"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:450
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:460
 #: admin/partials/equipment/swimclma-admin-equipment.php:387
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:378
 #: admin/partials/members/_member-list.php:110
 msgid "Search by name…"
 msgstr "Traži po nazivu…"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:456
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:466
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:396
 msgid "All seasons"
 msgstr "Sve sezone"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:467
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:477
 msgid "All types"
 msgstr "Sve vrste"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:477
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:487
 msgid "All obligations"
 msgstr "Sve obaveznosti"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:487
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:497
 #: admin/partials/equipment/swimclma-admin-equipment.php:424
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:407
 #: admin/partials/members/_member-list.php:157
@@ -791,12 +795,12 @@ msgstr "Sve obaveznosti"
 msgid "Filter"
 msgstr "Filtriraj"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:493
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:503
 msgid "Show all"
 msgstr "Prikaži sve"
 
 #. translators: %d: competition count
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:502
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:512
 #, php-format
 msgid "%d competition"
 msgid_plural "%d competitions"
@@ -804,7 +808,7 @@ msgstr[0] "%d natjecanje"
 msgstr[1] "%d natjecanja"
 msgstr[2] "%d natjecanja"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:507
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:517
 #: admin/partials/equipment/swimclma-admin-equipment.php:442
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:425
 #: admin/partials/members/_member-list.php:175
@@ -812,34 +816,36 @@ msgstr[2] "%d natjecanja"
 msgid "show all"
 msgstr "prikaži sve"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:520
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:530
 msgid "No competitions match your filters."
 msgstr "Nijedno natjecanje ne odgovara filtrima."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:521
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:531
 msgid "No competitions yet."
 msgstr "Još nema natjecanja."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:526
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:536
 msgid "Add first competition"
 msgstr "Dodaj prvo natjecanje"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:544
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:554
+#: admin/partials/competitions/_federation-calendar.php:88
 #: public/partials/swimclma-public-competition-calendar.php:49
 #: public/partials/swimclma-public-competition-calendar.php:104
 #: public/partials/swimclma-public-competition-list.php:103
 msgid "Categories"
 msgstr "Kategorije"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:591
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:601
 msgid "Name inferred — original not visible in source PDF"
 msgstr "Naziv je pretpostavljen — izvorni se ne vidi u PDF-u"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:593
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:603
 msgid "(inferred)"
 msgstr "(pretpostavljeno)"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:599
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:609
+#: admin/partials/competitions/_federation-calendar.php:115
 #: admin/partials/equipment/swimclma-admin-equipment.php:535
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:537
 #: admin/partials/members/_member-competition-section.php:201
@@ -847,26 +853,27 @@ msgstr "(pretpostavljeno)"
 msgid "Edit"
 msgstr "Uredi"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:606
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:616
 msgid "Email the entry fee slip to every parent who has not paid it for this competition?"
 msgstr "Poslati uplatnicu kotizacije svim roditeljima koji je za ovo natjecanje još nisu platili?"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:607
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:617
 msgid "Send entry fee slips"
 msgstr "Pošalji uplatnice kotizacije"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:615
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:625
 msgid "Delete this competition? This cannot be undone."
 msgstr "Izbrisati ovo natjecanje? To se ne može poništiti."
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:616
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:626
 #: admin/partials/equipment/swimclma-admin-equipment.php:543
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:545
 #: admin/partials/members/_member-list.php:277
 msgid "Delete"
 msgstr "Izbriši"
 
-#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:644
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:654
+#: admin/partials/competitions/_federation-calendar.php:111
 #: admin/partials/equipment/swimclma-admin-equipment.php:393
 #: public/partials/swimclma-public-competition-calendar.php:105
 msgid "All categories"
@@ -3809,7 +3816,7 @@ msgid "Recent competitions"
 msgstr "Nedavna natjecanja"
 
 #: includes/SwimmerProfile.php:222
-#: includes/SwimmerProfile.php:259
+#: includes/SwimmerProfile.php:276
 msgid "No results yet."
 msgstr "Još nema rezultata."
 
@@ -3817,44 +3824,45 @@ msgstr "Još nema rezultata."
 msgid "The page is public only with the family's consent. Results come from the club's records and the swimming federation's results database."
 msgstr "Stranica je javna samo uz privolu obitelji. Rezultati dolaze iz evidencije kluba i baze rezultata plivačkog saveza."
 
-#: includes/SwimmerProfile.php:269
+#: includes/SwimmerProfile.php:286
 msgid "Event"
 msgstr "Disciplina"
 
-#: includes/SwimmerProfile.php:272
+#: includes/SwimmerProfile.php:289
 msgid "World Aquatics points"
 msgstr "World Aquatics bodovi"
 
-#: includes/SwimmerProfile.php:272
+#: includes/SwimmerProfile.php:289
 msgid "Points"
 msgstr "Bodovi"
 
-#: includes/SwimmerProfile.php:274
+#: admin/partials/competitions/_federation-calendar.php:87
+#: includes/SwimmerProfile.php:291
 #: public/partials/swimclma-public-competition-list.php:101
 #: public/partials/swimclma-public-member-results.php:200
 msgid "Pool"
 msgstr "Bazen"
 
-#: includes/SwimmerProfile.php:277
+#: includes/SwimmerProfile.php:294
 msgid "Norm"
 msgstr "Norma"
 
 #. translators: %s: time still needed, e.g. 1.32 s
-#: includes/SwimmerProfile.php:306
+#: includes/SwimmerProfile.php:323
 #, php-format
 msgid "%s to go"
 msgstr "fali %s"
 
-#: includes/SwimmerProfile.php:344
+#: includes/SwimmerProfile.php:361
 msgid "No competitors to show yet."
 msgstr "Još nema natjecatelja za prikaz."
 
-#: includes/SwimmerProfile.php:351
+#: includes/SwimmerProfile.php:368
 msgid "Other competitors"
 msgstr "Ostali natjecatelji"
 
 #. translators: %d: number of personal bests
-#: includes/SwimmerProfile.php:365
+#: includes/SwimmerProfile.php:382
 #, php-format
 msgid "%d personal best"
 msgid_plural "%d personal bests"
@@ -4395,10 +4403,95 @@ msgstr "Pristajem da klub koristi ove podatke za obradu prijave. *"
 msgid "Privacy policy"
 msgstr "Pravila privatnosti"
 
-#: includes/SwimmerProfile.php:247
+#: includes/SwimmerProfile.php:264
 msgid "Enter the gender to show the norm."
 msgstr "Upišite spol da se prikaže norma."
 
-#: includes/SwimmerProfile.php:251
+#: includes/SwimmerProfile.php:268
 msgid "The norm will show once the club enters the gender."
 msgstr "Norma će se prikazati kad klub upiše spol."
+
+#: admin/Controllers/FederationCalendarController.php:31
+msgid "The federation's calendar was fetched."
+msgstr "Kalendar Saveza je dohvaćen."
+
+#. translators: %s: competition name
+#: admin/Controllers/FederationCalendarController.php:44
+#, php-format
+msgid "\"%s\" is in the club calendar. Add the place and the entry fee."
+msgstr "„%s” je u klupskom kalendaru. Dodajte mjesto i startninu."
+
+#: admin/partials/competitions/swimclma-admin-competitions-calendar.php:121
+#: admin/partials/competitions/_federation-calendar.php:33
+msgid "Federation calendar"
+msgstr "Kalendar Saveza"
+
+#: admin/partials/competitions/_federation-calendar.php:25
+msgid "Edit competition"
+msgstr "Uredi natjecanje"
+
+#: admin/partials/competitions/_federation-calendar.php:35
+msgid "Fetch the competitions of the Croatian Swimming Federation from croswim.org and add the ones your club enters. An added competition appears at once in the club calendar on your website."
+msgstr "Dohvatite natjecanja Hrvatskog plivačkog saveza s croswim.org i dodajte ona na koja klub ide. Dodano natjecanje odmah se vidi u klupskom kalendaru na vašoj stranici."
+
+#: admin/partials/competitions/_federation-calendar.php:42
+msgid "Fetch again"
+msgstr "Dohvati ponovno"
+
+#: admin/partials/competitions/_federation-calendar.php:42
+msgid "Fetch the calendar"
+msgstr "Dohvati kalendar"
+
+#. translators: %s: date and time
+#: admin/partials/competitions/_federation-calendar.php:48
+#, php-format
+msgid "Fetched %s"
+msgstr "Dohvaćeno %s"
+
+#: admin/partials/competitions/_federation-calendar.php:62
+msgid "The federation has no upcoming competitions in its calendar."
+msgstr "Savez u kalendaru nema nadolazećih natjecanja."
+
+#: admin/partials/competitions/_federation-calendar.php:89
+msgid "Club calendar"
+msgstr "Klupski kalendar"
+
+#: admin/partials/competitions/_federation-calendar.php:107
+msgid "Rules (PDF)"
+msgstr "Propozicije (PDF)"
+
+#: admin/partials/competitions/_federation-calendar.php:114
+msgid "Added"
+msgstr "Dodano"
+
+#: admin/partials/competitions/_federation-calendar.php:117
+msgid "The date in your calendar is different. Check it."
+msgstr "Datum u vašem kalendaru je drukčiji. Provjerite ga."
+
+#: admin/partials/competitions/_federation-calendar.php:121
+msgid "Add to club calendar"
+msgstr "Dodaj u klupski kalendar"
+
+#. translators: %s: names of competitions
+#: admin/partials/competitions/_federation-calendar.php:127
+#, php-format
+msgid "On that day you already have: %s"
+msgstr "Taj dan već imate: %s"
+
+#: includes/FederationCalendar.php:92
+msgid "croswim.org did not answer. Please try again later."
+msgstr "croswim.org ne odgovara. Pokušajte ponovno kasnije."
+
+#: includes/FederationCalendar.php:155
+msgid "The federation's calendar could not be read, so nothing was changed. Its page may have changed."
+msgstr "Kalendar Saveza nije moguće pročitati, pa ništa nije promijenjeno. Možda se promijenila njihova stranica."
+
+#: includes/FederationCalendar.php:186
+msgid "This competition is no longer in the fetched calendar. Fetch the calendar again."
+msgstr "Ovog natjecanja više nema u dohvaćenom kalendaru. Dohvatite kalendar ponovno."
+
+#. translators: %s: web address of the PDF with the rules of a competition
+#: includes/FederationCalendar.php:195
+#, php-format
+msgid "Rules: %s"
+msgstr "Propozicije: %s"

@@ -116,6 +116,11 @@ if ( is_wp_error( $all_age_categories ) ) {
            class="page-title-action">
             <?php esc_html_e( 'Add Competition', 'swim-club-manager' ); ?>
         </a>
+        <?php if ( 'federation' !== $action && \SwimClub\FederationCalendar::is_offered() ) : ?>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-competitions&action=federation' ) ); ?>" class="page-title-action">
+                <?php esc_html_e( 'Federation calendar', 'swim-club-manager' ); ?>
+            </a>
+        <?php endif; ?>
         <?php if ( 'results' !== $action && current_user_can( 'manage_swimclma_members' ) ) : ?>
             <a href="<?php echo esc_url( admin_url( 'admin.php?page=swimclma-competitions&action=results' ) ); ?>" class="page-title-action">
                 <?php esc_html_e( 'Import results', 'swim-club-manager' ); ?>
@@ -126,6 +131,11 @@ if ( is_wp_error( $all_age_categories ) ) {
     <hr class="wp-header-end">
 
     <?php
+    if ( 'federation' === $action && \SwimClub\FederationCalendar::is_offered() ) {
+        require __DIR__ . '/_federation-calendar.php';
+        echo '</div>';
+        return;
+    }
     if ( 'results' === $action && current_user_can( 'manage_swimclma_members' ) ) {
         require __DIR__ . '/_results-import.php';
         echo '</div>';
