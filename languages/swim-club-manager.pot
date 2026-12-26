@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T18:20:00+00:00\n"
+"POT-Creation-Date: 2026-12-26T10:42:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: swim-club-manager\n"
@@ -59,7 +59,7 @@ msgstr ""
 
 #: admin/Admin.php:64
 #: admin/partials/groups/swimclma-admin-groups-schedule.php:192
-#: includes/SwimmerProfile.php:257
+#: includes/SwimmerProfile.php:270
 #: public/partials/swimclma-public-member-results.php:204
 msgid "Time"
 msgstr ""
@@ -406,7 +406,7 @@ msgstr ""
 #: admin/partials/members/_member-attendance-section.php:89
 #: admin/partials/members/_member-equipment-section.php:71
 #: admin/partials/orders/swimclma-admin-orders.php:124
-#: includes/SwimmerProfile.php:262
+#: includes/SwimmerProfile.php:275
 #: public/partials/swimclma-public-competition-calendar.php:44
 #: public/partials/swimclma-public-competition-calendar.php:87
 #: public/partials/swimclma-public-competition-list.php:99
@@ -3791,7 +3791,7 @@ msgid "Recent competitions"
 msgstr ""
 
 #: includes/SwimmerProfile.php:222
-#: includes/SwimmerProfile.php:247
+#: includes/SwimmerProfile.php:259
 msgid "No results yet."
 msgstr ""
 
@@ -3799,44 +3799,52 @@ msgstr ""
 msgid "The page is public only with the family's consent. Results come from the club's records and the swimming federation's results database."
 msgstr ""
 
-#: includes/SwimmerProfile.php:256
+#: includes/SwimmerProfile.php:247
+msgid "Enter the gender to show the norm."
+msgstr ""
+
+#: includes/SwimmerProfile.php:251
+msgid "The norm will show once the club enters the gender."
+msgstr ""
+
+#: includes/SwimmerProfile.php:269
 msgid "Event"
 msgstr ""
 
-#: includes/SwimmerProfile.php:259
+#: includes/SwimmerProfile.php:272
 msgid "World Aquatics points"
 msgstr ""
 
-#: includes/SwimmerProfile.php:259
+#: includes/SwimmerProfile.php:272
 msgid "Points"
 msgstr ""
 
-#: includes/SwimmerProfile.php:261
+#: includes/SwimmerProfile.php:274
 #: public/partials/swimclma-public-competition-list.php:101
 #: public/partials/swimclma-public-member-results.php:200
 msgid "Pool"
 msgstr ""
 
-#: includes/SwimmerProfile.php:264
+#: includes/SwimmerProfile.php:277
 msgid "Norm"
 msgstr ""
 
 #. translators: %s: time still needed, e.g. 1.32 s
-#: includes/SwimmerProfile.php:291
+#: includes/SwimmerProfile.php:306
 #, php-format
 msgid "%s to go"
 msgstr ""
 
-#: includes/SwimmerProfile.php:329
+#: includes/SwimmerProfile.php:344
 msgid "No competitors to show yet."
 msgstr ""
 
-#: includes/SwimmerProfile.php:336
+#: includes/SwimmerProfile.php:351
 msgid "Other competitors"
 msgstr ""
 
 #. translators: %d: number of personal bests
-#: includes/SwimmerProfile.php:350
+#: includes/SwimmerProfile.php:365
 #, php-format
 msgid "%d personal best"
 msgid_plural "%d personal bests"
